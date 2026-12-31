@@ -154,11 +154,9 @@ export const VESTIDOS: Vestido[] = [
 
 export const vestido = (slug: string) => VESTIDOS.find((v) => v.slug === slug);
 
-/** Los tres detalles que la portada muestra a gran tamaño. */
-const AMPLIADAS = ['azahar-bod', 'granada-hem', 'obsidiana-hem'];
-/** Anchos publicados de cada fotografía: el primer color llega más lejos que las variantes. */
+/** Anchos publicados de cada fotografía: el primer color llega más lejos que las variantes, y los primeros planos más que el vestido entero. */
 export const anchosDe = (slug: string, color: Color, vista: Vista): readonly number[] =>
-  vestido(slug)?.colores[0] !== color ? [480, 810] : AMPLIADAS.includes(`${slug}-${vista}`) ? [480, 810, 1080, 1620] : [480, 810, 1080];
+  vestido(slug)?.colores[0] !== color ? [480, 810] : vista === 'bod' || vista === 'hem' ? [480, 810, 1080, 1620] : [480, 810, 1080];
 export const vecinos = (slug: string): [Vestido, Vestido] => {
   const i = VESTIDOS.findIndex((v) => v.slug === slug);
   const n = VESTIDOS.length;

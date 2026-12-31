@@ -358,7 +358,7 @@ prueba('pago: recorre los tres pasos, no cobra y deja el pedido en el panel', as
   await expect(resumen).toContainText('$2,225');
   await p.getByRole('button', { name: 'Continuar' }).last().click();
   assert.equal(await p.locator('main input:not([type=radio])').evaluateAll((l) => l.filter((x) => /card|cvc|tarjeta/i.test(x.id + x.name + x.autocomplete)).length), 0, 'no debe haber campos de tarjeta');
-  await p.getByText('Apartar con 30 %').click();
+  await p.getByText('Apartar con 30%').click();
   await expect(resumen).toContainText('$668');
   await p.getByRole('button', { name: 'Completar compra de demostración' }).click();
   await expect(p.getByRole('heading', { level: 1, name: 'Compra de demostración completada' })).toBeVisible({ timeout: 8000 });

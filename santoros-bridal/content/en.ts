@@ -50,7 +50,7 @@ export const en: Diccionario = {
     galeria: 'Photographs of {nombre}', ampliar: 'Enlarge photograph', soloFrente: 'This color is shown from the front only.',
     elige: 'Choose a size', guia: 'Size guide', disponible: 'Available', ultimas: '1 left', agotada: 'Sold out', nota: 'Simulated stock',
     agregar: 'Add to bag', probar: 'Try it on in store', atelier: 'Customize it in the atelier', verBolsa: 'View bag',
-    confeccion: 'How it’s made', tela: 'Fabric', corpino: 'Bodice', bajo: 'Hem', espalda: 'Back',
+    tela: 'Fabric', corpino: 'Bodice', bajo: 'Hem', espalda: 'Back',
     recorrido: 'A closer look at the gown', otros: 'Next on the rail',
     guiaTitulo: 'Find your size', guiaTexto: 'Enter your measurements and we’ll suggest a size. They are never stored or sent.', busto: 'Bust', cintura: 'Waist', cadera: 'Hips',
     pulgadas: 'Inches', centimetros: 'Centimeters', sugerida: 'Suggested size: {t}', usar: 'Use size {t}', fuera: 'Your measurements fall outside the chart. It’s best to measure in store.', faltan: 'Enter all three measurements to see a suggestion.', tabla: 'Sample chart. The store will use each maker’s own.',

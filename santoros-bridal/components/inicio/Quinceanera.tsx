@@ -9,7 +9,7 @@ export function Quinceanera() {
   return (
     <span className={e.palabra}>
       <span className="oculto-visual">quinceañera</span>
-      <span aria-hidden="true" className={e.letras}>
+      <span aria-hidden="true">
         <span className={e.mitad}>quince</span>
         <span className={e.mitad}>
           a

@@ -75,7 +75,7 @@ export function LaVuelta() {
         </label>
         <p className={e.lugar}>
           <span>{NEGOCIO.calle}, {NEGOCIO.ciudad}</span>
-          <span className={e.ilustrativa}>{t.comun.ilustrativa}</span>
+          <span>{t.comun.ilustrativa}</span>
         </p>
         <div className={e.encaje} aria-hidden="true" />
       </div>

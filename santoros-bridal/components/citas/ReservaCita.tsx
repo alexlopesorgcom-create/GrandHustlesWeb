@@ -172,7 +172,7 @@ export function ReservaCita() {
             <p className="nota">{t.home.visita}</p>
             <p className="t-xl">{c.motivos[m].t}{v && <>, <i>{v.nombre}</i></>}{prenda === 'diseno' && <>, <i>{t.atelier.nombre.toLowerCase()}</i></>}</p>
             <dl>
-              <div><dt>{t.panel.fecha}</dt><dd className={e.fecha}>{fecha ? fechaCompleta(fecha, lang) : c.dia}</dd></div>
+              <div><dt>{t.panel.fecha}</dt><dd>{fecha ? fechaCompleta(fecha, lang) : c.dia}</dd></div>
               <div><dt>{c.horaCorta}</dt><dd>{h ? hora(h, lang) : c.horaT}</dd></div>
               <div><dt>{c.lugar}</dt><dd>{NEGOCIO.calle}<br />{NEGOCIO.ciudad}</dd></div>
             </dl>

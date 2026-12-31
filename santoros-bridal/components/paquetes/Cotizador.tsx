@@ -51,7 +51,7 @@ export function Cotizador() {
           <p className="nota">{p.demo} {p.llama} <a href={NEGOCIO.tel} className="cifra">{NEGOCIO.telefono}</a>.</p>
         </header>
 
-        <div role="group" aria-labelledby="p-punto" className={e.fila}>
+        <div role="group" aria-labelledby="p-punto">
           <h2 id="p-punto" className={e.rotulo}>{p.punto}</h2>
           <div className={e.presets}>
             {(Object.keys(PRESETS) as Preset[]).map((k) => (
@@ -75,7 +75,7 @@ export function Cotizador() {
           <p id="p-aqui" className="nota">{p.aqui}</p>
         </div>
 
-        <div className={e.fila}>
+        <div>
           <label htmlFor="p-inv" className={e.rotulo}>{p.invitados}</label>
           <div className={e.deslizador}>
             <output htmlFor="p-inv" className="t-2xl cifra">{c.invitados}</output>
@@ -88,7 +88,7 @@ export function Cotizador() {
           <p className="nota" role="status">{!cabe && con(p.aforo, { s: SALONES[c.salon][lang].toLowerCase(), a: minimo, b: maximo })}</p>
         </div>
 
-        <div className={`${e.fila} ${e.presupuesto}`}>
+        <div className={e.presupuesto}>
           <div>
             <label htmlFor="p-pres" className={e.rotulo}>{p.presupuesto}</label>
             <div className={e.monto}>
@@ -106,7 +106,7 @@ export function Cotizador() {
           </blockquote>
         </div>
 
-        <fieldset className={e.fila}>
+        <fieldset>
           <legend className={e.rotulo}>{p.salon}</legend>
           <div className={e.salones}>
             {LUGARES.map((s) => (
@@ -120,7 +120,7 @@ export function Cotizador() {
           {!c.servicios.includes('salon') && <p className="nota">{p.noSalon}</p>}
         </fieldset>
 
-        <div role="group" aria-labelledby="p-serv" className={e.fila}>
+        <div role="group" aria-labelledby="p-serv">
           <h2 id="p-serv" className={e.rotulo}>{p.servicios}</h2>
           <div className={e.servicios}>
             {LISTA_SERVICIOS.map((id) => (

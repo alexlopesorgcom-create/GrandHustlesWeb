@@ -15,7 +15,7 @@ export function Controles({ b, cambia, id }: { b: Busqueda; cambia: (b: Busqueda
   const { t, lang } = useT();
   return (
     <div className={e.controles}>
-      <div role="group" aria-labelledby={`${id}-color`} className={e.color}>
+      <div role="group" aria-labelledby={`${id}-color`}>
         <h2 id={`${id}-color`} className={e.rotulo}>{t.catalogo.color}<span>{b.colores.map((c) => COLORES[c][lang]).join(', ')}</span></h2>
         <div className={e.muestrario}>
           {LISTA_COLORES.map((c) => <Muestra key={c} color={c} tam="grande" activo={b.colores.includes(c)} alElegir={() => cambia({ ...b, colores: alterna(b.colores, c) })} />)}

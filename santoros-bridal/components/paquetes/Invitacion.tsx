@@ -41,7 +41,7 @@ export function Invitacion({ c }: { c: Cotizacion }) {
         <p className="t-s suave">{SALONES[c.salon][lang]}, {con(p.personas, { n: c.invitados })}</p>
       </div>
       <Cordon />
-      <div className={e.abajo}>
+      <div>
         <ul className={e.partidas}>
           {LISTA_SERVICIOS.map((id) => {
             const on = c.servicios.includes(id);
