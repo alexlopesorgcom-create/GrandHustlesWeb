@@ -24,11 +24,13 @@
 .rejilla > [data-col='3'] { grid-column: span 3; }
 .rejilla > [data-col='4'] { grid-column: span 4; }
 .rejilla > [data-col='6'] { grid-column: span 6; }
-.rejilla > [data-grande] { grid-area: var(--fila) / 1 / span 2 / span 6; }
-.rejilla > [data-grande='der'] { grid-column: 7 / span 6; }
-.rejilla > [data-grande] article > :first-child { flex: 1; min-height: 0; }
-.rejilla > [data-grande] article > :first-child > a,
-.rejilla > [data-grande] article > :first-child > a > div { height: 100%; aspect-ratio: auto; }
+@media (min-width: 901px) {
+  .rejilla > [data-grande] { grid-area: var(--fila) / 1 / span 2 / span 6; }
+  .rejilla > [data-grande='der'] { grid-column: 7 / span 6; }
+  .rejilla > [data-grande] article > :first-child { flex: 1; min-height: 0; }
+  .rejilla > [data-grande] article > :first-child > a,
+  .rejilla > [data-grande] article > :first-child > a > div { height: 100%; aspect-ratio: auto; }
+}
 
 .vacio { display: grid; justify-items: start; gap: 1rem; padding: clamp(2rem, 7vw, 6rem) 0; }
 .vacio button { margin-top: .8rem; }
@@ -49,14 +51,34 @@
   /* La nota baja a su propia línea y el orden se queda junto al recuento. */
   .aviso { order: 1; flex-basis: 100%; padding-top: 0; }
 }
+/* Portátiles y tabletas acostadas: los filtros se recogen para que los vestidos asomen en la primera vista. */
+@media (min-width: 961px) and (max-height: 860px) {
+  .pagina { padding-top: calc(var(--cabecera) + 1rem); }
+  .cabeza { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-bottom: 1.5rem; }
+  .enLinea .controles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 2.5rem; }
+  .barra { margin: .5rem 0 1rem; padding-top: .5rem; min-height: 0; }
+}
+@media (min-width: 1200px) and (max-height: 860px) {
+  .enLinea .controles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3rem; }
+  .enLinea .estilo { grid-column: auto; display: block; }
+  .enLinea .estilos { gap: 0 1.3rem; }
+}
 /* Dos columnas en vertical. Acostada, la tableta usa la rejilla de escritorio: un vestido a todo lo ancho no cabría en la pantalla. */
 @media (max-width: 900px) {
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1rem; }
-  .rejilla > [data-col] { grid-column: span 1; grid-row: auto; }
+  .rejilla > [data-col] { grid-column: span 1; }
   .rejilla > [data-ancho] { grid-column: 1 / -1; }
-  .rejilla > [data-grande] article > :first-child > a > div { aspect-ratio: 3 / 3.6; }
+  .rejilla > [data-ancho] article > :first-child > a > div { aspect-ratio: 3 / 3.6; }
 }
-@media (max-width: 760px) {
+/* Teléfono acostado: fichas iguales, para que cada vestido quepa entero en la pantalla. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 2rem 1rem; }
+  .rejilla > [data-col] { grid-area: auto; }
+  .rejilla > [data-col] article > :first-child { flex: none; }
+  .rejilla > [data-col] article > :first-child > a > div { height: auto; aspect-ratio: 3 / 4; }
+}
+/* Donde el alto o el ancho escasean, los filtros esperan tras su botón. */
+@media (max-width: 760px), (max-height: 500px) and (orientation: landscape) {
   .enLinea { height: 0; overflow: hidden; visibility: hidden; }
   .flota { opacity: 1; visibility: visible; transform: none; }
   .barra { margin-top: 0; }

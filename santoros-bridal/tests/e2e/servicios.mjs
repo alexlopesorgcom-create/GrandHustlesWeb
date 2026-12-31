@@ -48,6 +48,33 @@ prueba('atelier: corpiño de otro color, volantes y sorpresa', async ({ p, ir })
   await expect(p.locator('main [data-estado=error]')).toHaveCount(0);
 });
 
+prueba('atelier: al cambiar de vestido no queda rastro del anterior', async ({ p, ir }) => {
+  // Los bordes del lienzo se funden con la pared: por ahí asomaba la capa del diseño previo.
+  const foto = async () => {
+    const c = await p.locator('main [role=img]').first().boundingBox();
+    return (await p.screenshot({ clip: { x: c.x, y: c.y + c.height * 0.12, width: c.width, height: c.height * 0.7 } })).toString('base64');
+  };
+  const distancia = (a, b) => p.evaluate(async (fotos) => {
+    const [x, y] = await Promise.all(fotos.map(async (f) => {
+      const i = new Image(); i.src = `data:image/png;base64,${f}`; await i.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), t = c.getContext('2d');
+      t.drawImage(i, 0, 0); return t.getImageData(0, 0, i.width, i.height).data;
+    }));
+    let d = Math.abs(x.length - y.length); for (let i = 0; i < x.length; i++) d = Math.max(d, Math.abs(x[i] - y[i])); return d;
+  }, [a, b]);
+  await ir('/es/atelier?f=volantes&cf=lavanda&cc=lavanda&capa=1');
+  await quieto(p);
+  for (const n of ['Línea A', 'Esmeralda']) await p.getByRole('radio', { name: n }).click();
+  await p.getByRole('checkbox', { name: /Capa de tul/ }).click();
+  await quieto(p);
+  await p.mouse.move(5, 5);
+  const cambiado = await foto();
+  await p.reload();
+  await quieto(p);
+  const deCero = await foto(), d = await distancia(cambiado, deCero);
+  assert.ok(d <= 6, `tras cambiar de vestido, la imagen difiere hasta ${d} de abrir ese diseño de cero`);
+});
+
 prueba('atelier: guarda, copia, descarga y lleva a la bolsa con su imagen', async ({ p, ir, demo }) => {
   await ir('/es/atelier?f=saten&e=recto&m=caidas&cf=negro&cc=negro&b=roleos&cb=oro');
   await quieto(p);

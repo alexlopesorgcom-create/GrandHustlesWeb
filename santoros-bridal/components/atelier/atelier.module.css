@@ -1,8 +1,8 @@
 .atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 38vw); background: #e6d8c5; }
 .escena { position: sticky; top: var(--cinta); height: calc(100svh - var(--cinta)); overflow: hidden; }
-/* El estudio sigue a los lados: cada mitad estira la columna del borde de la misma fotografía. */
-.lienzo::before, .lienzo::after { content: ''; position: absolute; inset: 0; background: var(--fondo) 0 0 / 5000% 100% no-repeat; }
-.lienzo::after { background-position: 100% 0; -webkit-mask: linear-gradient(90deg, transparent 40%, #000 60%); mask: linear-gradient(90deg, transparent 40%, #000 60%); }
+/* El estudio sigue a los lados: cada mitad repite el degradado de la pared en ese borde de la fotografía (pared.ts). */
+.lienzo::before, .lienzo::after { content: ''; position: absolute; inset: 0; background: var(--izq); }
+.lienzo::after { background: var(--der); -webkit-mask: linear-gradient(90deg, transparent 40%, #000 60%); mask: linear-gradient(90deg, transparent 40%, #000 60%); }
 .lienzo { --aviso: 5.6rem; width: 100%; height: 100%; aspect-ratio: auto; text-align: center; }
 .lienzo canvas { z-index: 1; left: 50%; right: auto; width: auto; height: 100%; max-width: none; aspect-ratio: 3 / 4; translate: -50% 0; -webkit-mask: linear-gradient(90deg, transparent, #000 13% 87%, transparent); mask: linear-gradient(90deg, transparent, #000 13% 87%, transparent); }
 .sobre { position: absolute; z-index: 4; left: var(--margen); right: clamp(1rem, 2vw, 2rem); bottom: 1.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #1c1612; }

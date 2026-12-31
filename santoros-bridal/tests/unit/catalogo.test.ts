@@ -75,6 +75,9 @@ test('la cuadrícula no deja huecos y la fotografía grande solo tiene al lado l
       if (fichas.some((x) => x.grande)) assert.deepEqual(fichas.filter((x) => !x.grande).map((x) => x.col), [3, 3], `${n} vestidos, fila ${f + 1}`);
     }
     assert.equal(h.filter((x) => !x.ancho).length % 2, 0, `${n} vestidos: en móvil van de dos en dos`);
+    // La grande enseña sobre todo pared al asomar por abajo: nunca abre la página.
+    assert.ok(filas[0]!.every((i) => !h[i!]!.grande), `${n} vestidos: la primera fila no lleva la grande`);
+    if (n >= 3) assert.ok(new Set(filas[0]).size >= 3, `${n} vestidos: la primera fila enseña al menos tres`);
   }
 });
 

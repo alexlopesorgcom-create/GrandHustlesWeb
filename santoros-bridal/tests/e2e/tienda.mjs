@@ -83,6 +83,33 @@ prueba('portada: el perchero se recorre y abre la ficha', async ({ p, ir }) => {
 });
 
 /* --- Catálogo --- */
+prueba('portátil y tableta acostada: la primera vista enseña cuatro vestidos y, en la ficha, el botón de la bolsa', async ({ p, ir }) => {
+  for (const [w, h] of [[1440, 774], [1366, 657], [1280, 720], [1024, 768]]) {
+    await p.setViewportSize({ width: w, height: h });
+    await ir('/es/vestidos');
+    const asoman = await p.locator('main article').evaluateAll((l) => l.filter((x) => innerHeight - x.getBoundingClientRect().top >= 150).length);
+    assert.ok(asoman >= 4, `${w}×${h}: al entrar en el catálogo se ven ${asoman} vestidos`);
+    for (const v of ['laurel', 'castilla']) {
+      await ir(`/es/vestidos/${v}`);
+      const b = await p.getByRole('button', { name: 'Añadir a la bolsa' }).boundingBox();
+      assert.ok(b.y + b.height <= h, `${w}×${h}: el botón de la bolsa de ${v} acaba en ${Math.round(b.y + b.height)}`);
+    }
+  }
+});
+
+prueba('catálogo móvil con el teléfono acostado: cada vestido cabe entero en la pantalla', async ({ p, ir }) => {
+  for (const [w, h] of [[844, 390], [932, 430], [667, 375], [568, 320]]) {
+    await p.setViewportSize({ width: w, height: h });
+    await ir('/es/vestidos');
+    const { altos, tope } = await p.evaluate(() => ({
+      altos: [...document.querySelectorAll('main article a > div')].map((x) => x.getBoundingClientRect().height),
+      tope: innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 72,
+    }));
+    assert.ok(altos.length >= 12 && Math.max(...altos) <= tope, `${w}×${h}: la fotografía más alta mide ${Math.round(Math.max(...altos))} de ${Math.round(tope)}`);
+    await expect(p.getByRole('button', { name: /^Filtros/ })).toBeInViewport();
+  }
+}, { movil: true });
+
 const cuenta = (p) => p.getByRole('status').filter({ hasText: /vestido/ });
 prueba('catálogo: color, talla y estilo se combinan y quedan en la dirección', async ({ p, ir }) => {
   await ir('/es/vestidos');

@@ -30,8 +30,8 @@ export const aBusqueda = (b: Busqueda): string => {
 export const cuantos = (b: Busqueda) => b.colores.length + b.tallas.length + b.estilos.length;
 
 /**
- * Ritmo de la cuadrícula: grupos de cinco con una fotografía grande que alterna de lado.
- * Lo que sobra al final se reparte para no dejar huecos.
+ * Ritmo de la cuadrícula. Abre una fila de cuatro, para ver varios vestidos al entrar; siguen grupos de
+ * cinco con una fotografía grande que alterna de lado, y lo que sobra se reparte sin dejar huecos.
  */
 export interface Hueco {
   /** Columnas de doce en escritorio. */
@@ -43,22 +43,32 @@ export interface Hueco {
   /** En móvil ocupa todo el ancho. */
   ancho: boolean;
 }
-const RESTO: Record<number, Hueco['col']> = { 1: 6, 2: 6, 3: 4, 4: 3, 6: 4 };
+const COLUMNAS: Record<number, Hueco['col']> = { 1: 6, 2: 6, 3: 4, 4: 3 };
+const enFila = (n: number): Omit<Hueco, 'ancho'>[] => Array.from({ length: n }, () => ({ col: COLUMNAS[n]! }));
+
+const escritorio = (n: number): Omit<Hueco, 'ancho'>[] => {
+  if (n <= 4) return enFila(n);
+  // Una sola de sobra quedaría suelta: entonces la primera fila es de tres.
+  const cabeza = (n - 4) % 5 === 1 ? 3 : 4;
+  const r = enFila(cabeza);
+  for (let g = 0; n - r.length >= 5; g++) {
+    const der = g % 2 === 1;
+    for (let i = 0; i < 5; i++) r.push(i === (der ? 4 : 0) ? { col: 6, grande: der ? 'der' : 'izq', fila: 2 + g * 2 } : { col: 3 });
+  }
+  return [...r, ...enFila(n - r.length)];
+};
+
+/** En móvil van de dos en dos: la primera y otra de cada cinco ocupan todo el ancho, sin dejar una suelta. */
+const anchas = (n: number): Set<number> => {
+  const grupos = Math.floor(n / 5) - (n > 5 && n % 5 === 1 ? 1 : 0);
+  const r = new Set(Array.from({ length: grupos }, (_, g) => g * 5 + (g % 2 ? 4 : 0)));
+  if ((n - grupos * 5) % 2) r.add(grupos * 5);
+  return r;
+};
 
 export const disposicion = (n: number): Hueco[] => {
-  const r: Hueco[] = [];
-  // Una sola de sobra quedaría suelta: el último grupo se reparte con ella en dos filas de tres.
-  const grupos = Math.floor(n / 5) - (n > 5 && n % 5 === 1 ? 1 : 0);
-  for (let g = 0; g < grupos; g++) {
-    const der = g % 2 === 1;
-    for (let i = 0; i < 5; i++) {
-      const grande = der ? i === 4 : i === 0;
-      r.push(grande ? { col: 6, grande: der ? 'der' : 'izq', fila: g * 2 + 1, ancho: true } : { col: 3, ancho: false });
-    }
-  }
-  const resto = n - grupos * 5;
-  for (let i = 0; i < resto; i++) r.push({ col: RESTO[resto]!, ancho: resto % 2 === 1 && i === 0 });
-  return r;
+  const a = anchas(n);
+  return escritorio(n).map((h, i) => ({ ...h, ancho: a.has(i) }));
 };
 
 /** `sizes` de la fotografía de cada hueco. La grande es más alta que 3:4: se dibuja más ancha de lo que se ve. */

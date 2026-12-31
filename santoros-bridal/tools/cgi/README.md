@@ -19,6 +19,7 @@ pip install -r requirements.txt
 | `studio.py` | Estudio de día y ajustes de render |
 | `night.py` | Salón de noche y giro completo de la portada |
 | `layers.py`, `comp.py` | Capas separadas para el simulador del atelier |
+| `pared.py` | Color de la pared a los lados del simulador (`components/atelier/pared.ts`) |
 | `decor.py`, `venues.py` | Mesas, candelabros, pastel, corona y los salones |
 | `batch_cat.py`, `sheet.py` | Lotes del catálogo |
 | `exportar.py` | Revelado y exportación a AVIF y WebP |

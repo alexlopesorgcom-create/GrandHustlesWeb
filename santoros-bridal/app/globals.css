@@ -132,6 +132,11 @@
 
   .t-3xl { font: 400 var(--t-3xl) / 1.03 var(--serif); letter-spacing: -.035em; }
   .t-2xl { font: 400 var(--t-2xl) / 1.04 var(--serif); letter-spacing: -.026em; }
+  /* Portátiles: pantallas anchas y bajas. El título de la página cede alto a lo que presenta. */
+  @media (min-width: 961px) and (max-height: 860px) {
+    h1.t-3xl { font-size: clamp(3.6rem, 1rem + 6vw, 7rem); }
+    h1.t-2xl { font-size: clamp(2.6rem, 1.4rem + 2.9vw, 4.4rem); }
+  }
   .t-xl { font: 400 var(--t-xl) / 1.1 var(--serif); letter-spacing: -.016em; }
   .t-l { font: 400 var(--t-l) / 1.32 var(--serif); letter-spacing: -.004em; }
   .t-s { font-size: var(--t-s); line-height: 1.5; }

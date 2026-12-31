@@ -5,6 +5,7 @@ import { useT } from '@/components/base/Textos';
 import { aConsulta, capas, describe, type Diseno, type Lado } from '@/lib/atelier';
 import { con } from '@/lib/i18n';
 import { componer, precargar, type Receta } from './composicion';
+import { pared } from './pared';
 import e from './lienzo.module.css';
 
 export interface LienzoApi {
@@ -14,7 +15,7 @@ export interface LienzoApi {
 
 const receta = (d: Diseno, lado: Lado): Receta => ({ lado, falda: d.falda, capas: capas(d, lado) });
 
-/** Dos lienzos superpuestos: cada cambio se dibuja en el de atrás y aparece encima. */
+/** Dos lienzos superpuestos: cada cambio se dibuja en el de atrás, aparece encima y el anterior se retira. */
 export function LienzoVestido({ diseno, lado, ref, clase }: { diseno: Diseno; lado: Lado; ref?: Ref<LienzoApi>; clase?: string }) {
   const { lang, t } = useT();
   const caja = useRef<HTMLDivElement>(null);
@@ -25,6 +26,7 @@ export function LienzoVestido({ diseno, lado, ref, clase }: { diseno: Diseno; la
   const [intento, setIntento] = useState(0);
   const [cerca, setCerca] = useState(false);
   const consulta = aConsulta(diseno);
+  const [izq, der] = pared(lado, diseno.falda);
 
   // En la portada queda varias pantallas abajo: no se descarga ni se dibuja hasta acercarse.
   useEffect(() => {
@@ -45,13 +47,22 @@ export function LienzoVestido({ diseno, lado, ref, clase }: { diseno: Diseno; la
     componer(c, r, vigente)
       .then((hecho) => {
         if (!hecho) return;
-        const otro = lienzos.current[frente.current];
+        const previo = frente.current;
+        const otro = lienzos.current[previo];
+        const dura = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 480;
+        for (const a of c.getAnimations()) a.cancel();
         c.style.zIndex = '2';
         c.style.visibility = 'visible';
-        if (otro) otro.style.zIndex = '1';
-        const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: quieto ? 1 : 480, easing: 'ease-in-out' });
+        c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dura, easing: 'ease-in-out' });
         frente.current = atras;
+        if (otro) {
+          // Con toques seguidos, el que queda debajo termina de aparecer: el vestido nunca se transparenta.
+          for (const a of otro.getAnimations()) a.finish();
+          otro.style.zIndex = '1';
+          // Los bordes del lienzo se funden con la pared: por ahí asomaría el vestido anterior si no se retirase.
+          otro.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dura / 2, delay: dura * 0.7, easing: 'ease-in-out', fill: 'forwards' })
+            .finished.then(() => { if (frente.current !== previo) otro.style.visibility = 'hidden'; }, () => {});
+        }
         setEstado('listo');
         // El otro lado queda listo para el giro.
         precargar(receta(diseno, lado === 'f' ? 'b' : 'f'));
@@ -77,7 +88,7 @@ export function LienzoVestido({ diseno, lado, ref, clase }: { diseno: Diseno; la
   }));
 
   return (
-    <div ref={caja} className={`${e.lienzo} ${clase ?? ''}`} data-estado={estado} style={{ '--fondo': `url(/img/atelier/${lado}-sombra-${diseno.falda}.webp)` } as CSSProperties}>
+    <div ref={caja} className={`${e.lienzo} ${clase ?? ''}`} data-estado={estado} style={{ '--izq': izq, '--der': der } as CSSProperties}>
       <div role="img" aria-label={con(t.atelier.lienzo, { d: describe(diseno, lang) })}>
         {[0, 1].map((i) => <canvas key={i} ref={(c) => { lienzos.current[i] = c; }} width={900} height={1200} aria-hidden="true" />)}
       </div>
