@@ -128,6 +128,29 @@ prueba('idioma: cambia la misma página y conserva filtros y datos', async ({ p,
   await expect(p).toHaveURL(/\/es\/vestidos\?color=vino$/);
 });
 
+prueba('idioma: a media cotización cambian las palabras, no lo elegido ni el sitio', async ({ p, ir }) => {
+  await ir('/es/paquetes');
+  await p.getByRole('button', { name: /^Gran gala/ }).click();
+  await p.getByLabel('Nombre de la quinceañera').fill('Sofía');
+  await p.getByRole('radio', { name: 'Invernadero' }).check({ force: true });
+  await p.getByRole('checkbox', { name: /Banquete/ }).click();
+  await p.waitForTimeout(900);
+  await p.evaluate(() => { window.mismaVisita = true; scrollTo({ top: 760, behavior: 'instant' }); });
+  const alto = () => p.locator('label[for=p-inv]').evaluate((x) => Math.round(x.getBoundingClientRect().top));
+  const total = (await p.locator('#invitacion').innerText()).match(/\$\d\d,\d{3}/)?.[0];
+  const antes = await alto();
+  await p.getByRole('link', { name: 'English' }).first().evaluate((x) => x.click());
+  await expect(p.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(p.getByRole('heading', { level: 1, name: 'Build your night' })).toBeAttached();
+  assert.equal(await p.evaluate(() => window.mismaVisita), true, 'cambiar de idioma recargó la página');
+  assert.ok(Math.abs(await alto() - antes) <= 40, 'la página se movió');
+  const inv = p.locator('#invitacion');
+  await expect(inv).toContainText('Sofía');
+  await expect(inv).toContainText('Glasshouse, 200 guests');
+  assert.equal((await inv.innerText()).match(/\$\d\d,\d{3}/)?.[0], total);
+  await expect(p.getByRole('checkbox', { name: /Catering/ })).not.toBeChecked();
+});
+
 prueba('direcciones sin idioma y página inexistente', async ({ p, ir }) => {
   await ir('/');
   await expect(p).toHaveURL(/\/es$/);
@@ -193,6 +216,11 @@ prueba('sin JavaScript el contenido se lee igual', async ({ p, ir }) => {
   await expect(p.getByText('$2,180').first()).toBeVisible();
   await ir('/es/vestidos');
   assert.ok(await p.getByRole('link', { name: 'Jacaranda' }).count() > 0);
+  // En las páginas de noche la cabecera es clara desde el primer momento, antes de que llegue el código.
+  for (const r of ['', '/eventos', '/paquetes']) {
+    await ir(`/es${r}`);
+    assert.equal(await p.locator('header').first().evaluate((x) => getComputedStyle(x).color), 'rgb(245, 238, 226)', `cabecera de /es${r}`);
+  }
 }, { js: false });
 
 for (const movil of [false, true]) prueba(`reduced motion ${movil ? 'en móvil' : 'en escritorio'}: nada se mueve solo y todo queda a la vista`, async ({ p, ir }) => {

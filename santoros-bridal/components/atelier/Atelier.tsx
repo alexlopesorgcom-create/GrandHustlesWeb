@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Casilla } from '@/components/base/Casilla';
 import { CintaMetrica } from '@/components/base/CintaMetrica';
 import { Icono } from '@/components/base/Icono';
@@ -20,6 +20,7 @@ import { ponerConsulta, useConsulta } from '@/lib/consulta';
 import { dinero } from '@/lib/i18n';
 import { abrirBolsa, avisar } from '@/lib/interfaz';
 import { ruta } from '@/lib/rutas';
+import { useBorrador } from '@/lib/traduccion';
 import { Carrete } from './Carrete';
 import { Croquis } from './Croquis';
 import { LienzoVestido, type LienzoApi } from './LienzoVestido';
@@ -48,10 +49,10 @@ export function Atelier() {
   const a = t.atelier;
   const consulta = useConsulta();
   const d = consulta ? deConsulta(consulta) : DISENO_INICIAL;
-  const [lado, setLado] = useState<Lado>('f');
-  const [paso, setPaso] = useState<Paso>('silueta');
-  const [talla, setTalla] = useState<Talla>(8);
-  const [pasado, setPasado] = useState<string[]>([]);
+  const [lado, setLado] = useBorrador<Lado>('atelier.lado', 'f');
+  const [paso, setPaso] = useBorrador<Paso>('atelier.paso', 'silueta');
+  const [talla, setTalla] = useBorrador<Talla>('atelier.talla', 8);
+  const [pasado, setPasado] = useBorrador<string[]>('atelier.pasado', []);
   const lienzo = useRef<LienzoApi>(null);
   const panel = useRef<HTMLDivElement>(null);
 

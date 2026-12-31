@@ -67,6 +67,13 @@
 .menu nav li + li { border-top: 1px solid var(--linea); }
 .menu nav a { display: block; padding: .32em 0 .38em; font: 400 clamp(2.4rem, 11.5vw, 4.4rem) / 1 var(--serif); letter-spacing: -.03em; text-decoration: none; }
 .menu nav a[aria-current] { font-style: italic; }
+/* Si la página tarda, el hilo va cosiendo la palabra pulsada. */
+.menu nav a > span { position: relative; }
+.menu nav a > span:first-child::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -.16em; height: 12px; clip-path: inset(0 100% 0 0);
+  background: var(--hilo); -webkit-mask: var(--onda) 0 50% / 48px 12px repeat-x; mask: var(--onda) 0 50% / 48px 12px repeat-x;
+}
+.menu nav a:has([data-espera]) > span:first-child::after { clip-path: inset(0); transition: clip-path 1.4s .12s var(--tela); }
 .menuPie { display: grid; gap: 1.2rem; font-size: var(--t-s); }
 .menuPie p { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; }
 .menuPie address { font-style: normal; color: var(--fg-2); }

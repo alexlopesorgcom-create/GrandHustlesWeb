@@ -56,7 +56,8 @@
   --etq-hilo: var(--hilo-noche);
   color-scheme: light;
 }
-[data-tono='noche'] {
+/* La cabecera nace sin tono y toma el de la página por la que empieza: así se lee antes de que llegue el código. */
+:is([data-tono='noche'], [data-capa='cabecera']:not([data-tono]):has(~ main[data-tono='noche'], ~ main > [data-tono='noche']:first-child)) {
   --bg: var(--noche);
   --bg-2: #18120e;
   --fg: var(--marfil);
@@ -190,8 +191,8 @@
     .hilo:hover::before { transform: scaleX(0); }
     .hilo:hover::after { clip-path: inset(0); }
   }
-  .hilo[aria-current='page']::before, .hilo[aria-pressed='true']::before { transform: scaleX(0); }
-  .hilo[aria-current='page']::after, .hilo[aria-pressed='true']::after { clip-path: inset(0); }
+  .hilo:is([aria-current='page'], [aria-pressed='true'], :has([data-espera]))::before { transform: scaleX(0); }
+  .hilo:is([aria-current='page'], [aria-pressed='true'], :has([data-espera]))::after { clip-path: inset(0); }
 
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 
@@ -248,6 +249,8 @@ html:not([data-dialogo]) [data-flotante] { view-transition-name: flotante; }
 /* La página se va deprisa y la nueva sube como una tela que se recoge. Al fondo espera ya su luz, sin destellos entre las dos. */
 ::view-transition-old(.pagina-sale) { animation: sale .2s ease-in both; }
 ::view-transition-new(.pagina-entra) { animation: luz .36s .14s ease-out both, sube .8s .14s var(--tela) both; }
+/* Otro idioma: la misma página, en el mismo sitio, cambia de palabras. */
+::view-transition-old(.idioma), ::view-transition-new(.idioma) { animation-duration: .35s; }
 ::view-transition-old(root) { z-index: 1; animation: sale-luz .2s ease-in both; }
 ::view-transition-new(root) { animation: none; }
 @keyframes luz { from { opacity: 0; } }

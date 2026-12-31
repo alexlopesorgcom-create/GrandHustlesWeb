@@ -6,9 +6,10 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Dialogo } from '@/components/base/Dialogo';
 import { useT } from '@/components/base/Textos';
 import { Marca } from '@/components/marco/Marca';
+import { OtroIdioma } from '@/components/marco/OtroIdioma';
 import { reiniciar } from '@/lib/almacen';
 import { avisar } from '@/lib/interfaz';
-import { cambiaIdioma, ruta } from '@/lib/rutas';
+import { ruta } from '@/lib/rutas';
 import e from './panel.module.css';
 
 const SECCIONES = { resumen: '', pedidos: '/pedidos', citas: '/citas', inventario: '/inventario', cotizaciones: '/cotizaciones' } as const;
@@ -27,7 +28,6 @@ export function Carcasa({ children }: { children: ReactNode }) {
     if (activa) tira.scrollLeft += (activa.left + activa.right) / 2 - innerWidth / 2;
   }, [camino]);
   const base = ruta(lang, 'panel');
-  const otro = lang === 'es' ? 'en' : 'es';
   return (
     <div className={e.carcasa}>
       <header className={e.lado} data-tono="noche" data-capa="costado">
@@ -46,7 +46,7 @@ export function Carcasa({ children }: { children: ReactNode }) {
         <div className={e.ladoPie}>
           <p>
             <Link href={ruta(lang, 'inicio')} className="hilo">{p.tienda}</Link>
-            <a href={cambiaIdioma(camino, otro)} hrefLang={otro} lang={otro} className="hilo">{t.nav.otro}</a>
+            <OtroIdioma />
             <button type="button" className="hilo" onClick={() => setPregunta(true)}>{p.reiniciar}</button>
           </p>
         </div>

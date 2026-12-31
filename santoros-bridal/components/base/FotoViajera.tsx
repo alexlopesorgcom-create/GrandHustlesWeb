@@ -48,5 +48,8 @@ export function FotoViajera({ slug, y = .5, children }: { slug: string; y?: numb
   useLayoutEffect(() => {
     encuadres.set(slug, { antes: encuadres.get(slug)?.ahora ?? y, ahora: y });
   }, [slug, y]);
-  return <ViewTransition name={`vestido-${slug}`} share="vestido" default="none" onShare={(foto) => casar(foto, slug)}>{children}</ViewTransition>;
+  return (
+    // Al cambiar de idioma nadie viaja: la foto se queda en su página.
+    <ViewTransition name={`vestido-${slug}`} share={{ idioma: 'none', default: 'vestido' }} default="none" onShare={(foto) => casar(foto, slug)}>{children}</ViewTransition>
+  );
 }

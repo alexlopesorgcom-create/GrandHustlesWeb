@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import { LienzoVestido } from '@/components/atelier/LienzoVestido';
 import { Muestra } from '@/components/base/Muestra';
 import { Radios } from '@/components/base/Radios';
@@ -9,6 +8,7 @@ import { useT } from '@/components/base/Textos';
 import { aConsulta, DISENO_INICIAL, HILOS, type Diseno, type Hilo, type Lado } from '@/lib/atelier';
 import type { Color } from '@/lib/colores';
 import { ruta } from '@/lib/rutas';
+import { useBorrador } from '@/lib/traduccion';
 import { Carrete } from '@/components/atelier/Carrete';
 import e from './prueba.module.css';
 
@@ -17,8 +17,8 @@ const TELAS: Color[] = ['champan', 'marfil', 'rosa', 'vino', 'noche', 'esmeralda
 /** El atelier en pequeño: dos decisiones bastan para entender de qué se trata. */
 export function PruebaColor() {
   const { t, lang } = useT();
-  const [d, setD] = useState<Diseno>(DISENO_INICIAL);
-  const [lado, setLado] = useState<Lado>('f');
+  const [d, setD] = useBorrador<Diseno>('portada.diseno', DISENO_INICIAL);
+  const [lado, setLado] = useBorrador<Lado>('portada.lado', 'f');
   return (
     <section className={e.prueba} aria-labelledby="prueba">
       <LienzoVestido diseno={d} lado={lado} clase={e.lienzo} />

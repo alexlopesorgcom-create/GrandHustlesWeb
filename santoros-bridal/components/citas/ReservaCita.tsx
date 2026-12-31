@@ -13,6 +13,7 @@ import { con } from '@/lib/i18n';
 import { avisar } from '@/lib/interfaz';
 import { NEGOCIO } from '@/lib/negocio';
 import { ruta } from '@/lib/rutas';
+import { useBorrador } from '@/lib/traduccion';
 import { Calendario } from './Calendario';
 import e from './citas.module.css';
 
@@ -30,15 +31,15 @@ export function ReservaCita() {
   const vigentes = citas.filter((x) => x.estado !== 'cancelada');
   const ocupadas = vigentes.map((x) => `${x.fecha} ${x.hora}`);
 
-  const [motivo, setMotivo] = useState<Motivo | null>(null);
-  const [dia, setDia] = useState<string | null>(null);
-  const [h, setH] = useState<string | null>(null);
-  const [nombre, setNombre] = useState('');
-  const [tel, setTel] = useState('');
-  const [notas, setNotas] = useState('');
-  const [traje, setTraje] = useState<string | null>(null);
+  const [motivo, setMotivo] = useBorrador<Motivo | null>('cita.motivo', null);
+  const [dia, setDia] = useBorrador<string | null>('cita.dia', null);
+  const [h, setH] = useBorrador<string | null>('cita.hora', null);
+  const [nombre, setNombre] = useBorrador('cita.nombre', '');
+  const [tel, setTel] = useBorrador('cita.tel', '');
+  const [notas, setNotas] = useBorrador('cita.notas', '');
+  const [traje, setTraje] = useBorrador<string | null>('cita.traje', null);
   const [error, setError] = useState<'dia' | 'hora' | 'nombre' | null>(null);
-  const [hecha, setHecha] = useState<Cita | null>(null);
+  const [hecha, setHecha] = useBorrador<Cita | null>('cita.hecha', null);
   const aviso = useRef<HTMLHeadingElement>(null);
 
   // La dirección puede traer el motivo, el día o el vestido ya elegidos.

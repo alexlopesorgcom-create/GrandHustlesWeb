@@ -21,7 +21,13 @@
 
 .datos { display: grid; gap: .2rem; padding-top: .95rem; }
 .nombre { font: 400 clamp(1.5rem, 1.25rem + .7vw, 2rem) / 1.05 var(--serif); letter-spacing: -.015em; }
-.nombre a { text-decoration: none; }
+.nombre a { position: relative; text-decoration: none; }
+/* Al pulsar la foto o el nombre, el hilo cose mientras llega la ficha. */
+.nombre a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 8px; clip-path: inset(0 100% 0 0);
+  background: var(--hilo); -webkit-mask: var(--onda) 0 50% / 32px 8px repeat-x; mask: var(--onda) 0 50% / 32px 8px repeat-x;
+}
+.tarjeta:has([data-espera]) .nombre a::after { clip-path: inset(0); transition: clip-path .8s .1s var(--tela); }
 .nombre a:hover { text-decoration: underline; text-decoration-color: var(--hilo); text-decoration-thickness: 1px; }
 .linea { font-size: var(--t-s); line-height: 1.4; color: var(--fg-2); }
 /* Si precio y colores no caben juntos, los colores bajan a su propia línea. */

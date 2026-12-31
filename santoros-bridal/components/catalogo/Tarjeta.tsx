@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { Espera } from '@/components/base/Espera';
 import { FotoVestido } from '@/components/base/Foto';
 import { FotoViajera } from '@/components/base/FotoViajera';
 import { Muestra } from '@/components/base/Muestra';
@@ -41,12 +42,13 @@ export function Tarjeta({ v, sizes, prioridad, color: pedido }: Props) {
               {asomada && principal && <span className={e.vuelta}><FotoVestido slug={v.slug} color={color} vista="back" alt="" sizes={sizes} /></span>}
             </div>
           </FotoViajera>
+          <Espera />
         </Link>
         <Favorito slug={v.slug} nombre={v.nombre} />
       </div>
       <div className={e.datos}>
         <h3 className={e.nombre}>
-          <Link href={href} aria-label={`${v.nombre}. ${altVestido(v, color, 'front', lang, t)}`}>{v.nombre}</Link>
+          <Link href={href} aria-label={`${v.nombre}. ${altVestido(v, color, 'front', lang, t)}`}>{v.nombre}<Espera /></Link>
         </h3>
         <p className={e.linea}>{v.linea[lang]}</p>
         <div className={e.ultima}>

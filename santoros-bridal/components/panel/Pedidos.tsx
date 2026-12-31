@@ -10,6 +10,7 @@ import { fechaCompleta, fechaCorta } from '@/lib/fechas';
 import { con, dinero } from '@/lib/i18n';
 import { avisar } from '@/lib/interfaz';
 import { ENVIO } from '@/lib/negocio';
+import { useBorrador } from '@/lib/traduccion';
 import { ponerEstado, useHoy, usePedidos } from './datos';
 import e from './panel.module.css';
 
@@ -26,10 +27,10 @@ function Contenido({ hoy }: { hoy: Date }) {
   const { t, lang } = useT();
   const p = t.panel;
   const todos = usePedidos(hoy);
-  const [busca, setBusca] = useState('');
-  const [estado, setEstado] = useState<EstadoPedido | null>(null);
+  const [busca, setBusca] = useBorrador('pedidos.busca', '');
+  const [estado, setEstado] = useBorrador<EstadoPedido | null>('pedidos.estado', null);
   const [cuantos, setCuantos] = useState(TANDA);
-  const [abierto, setAbierto] = useState<string | null>(null);
+  const [abierto, setAbierto] = useBorrador<string | null>('pedidos.abierto', null);
   const q = sinTildes(busca.trim());
   const hallados = todos.filter((x) => !q || sinTildes(`${x.id} ${x.nombre} ${x.articulos.map((a) => nombreArticulo(a, t)).join(' ')}`).includes(q));
   const lista = hallados.filter((x) => !estado || x.estado === estado);

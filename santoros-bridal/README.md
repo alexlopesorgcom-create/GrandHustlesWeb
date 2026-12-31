@@ -39,6 +39,9 @@ npm run dev        # http://localhost:3000
 | Panel | `/es/panel` | Resumen, pedidos, citas, existencias y cotizaciones, conectado con la tienda |
 | Qué es real | `/es/prototipo` | Lista clara de lo real y lo simulado, y botón para borrar los datos |
 
+El idioma se cambia desde cualquier página sin recargar: la lectura sigue en el mismo punto y lo que se estaba
+llenando (una cotización, una cita, un diseño) no se pierde.
+
 La tienda y el panel comparten los mismos datos: una compra, una cita o una cotización hechas en la tienda
 aparecen en el panel, y una talla puesta en cero en el panel sale agotada en la ficha.
 

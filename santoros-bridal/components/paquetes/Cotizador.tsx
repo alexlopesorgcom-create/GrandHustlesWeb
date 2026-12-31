@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
 import { Casilla } from '@/components/base/Casilla';
 import { Cuenta } from '@/components/base/Cuenta';
 import { Foto } from '@/components/base/Foto';
@@ -16,6 +15,7 @@ import { avisar } from '@/lib/interfaz';
 import { NEGOCIO } from '@/lib/negocio';
 import { importe, INVITADOS, LISTA_SERVICIOS, PRESETS, saldo, SALONES, SERVICIOS, total, type Cotizacion, type SalonId, type ServicioId } from '@/lib/paquetes';
 import { ruta } from '@/lib/rutas';
+import { useBorrador } from '@/lib/traduccion';
 import { Invitacion, textoSaldo } from './Invitacion';
 import e from './paquetes.module.css';
 
@@ -35,8 +35,8 @@ export function Cotizador() {
   const p = t.paquetes;
   const enNavegador = useMontado();
   const pedido = new URLSearchParams(useConsulta()).get('salon');
-  const [salon, setSalon] = useState<SalonId | null>(null);
-  const [resto, setResto] = useState<Omit<Cotizacion, 'salon'>>({ nombre: '', fecha: '', ...PRESETS.clasico });
+  const [salon, setSalon] = useBorrador<SalonId | null>('paquete.salon', null);
+  const [resto, setResto] = useBorrador<Omit<Cotizacion, 'salon'>>('paquete', { nombre: '', fecha: '', ...PRESETS.clasico });
   const c: Cotizacion = { ...resto, salon: salon ?? LUGARES.find((s) => s === pedido) ?? 'arcos' };
   const pon = (x: Partial<Omit<Cotizacion, 'salon'>>) => setResto((r) => ({ ...r, ...x }));
   const resta = saldo(c);

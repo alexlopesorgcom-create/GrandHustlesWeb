@@ -9,6 +9,7 @@ import { AFORO, ESCENAS, MOMENTOS } from '@/lib/eventos';
 import { con } from '@/lib/i18n';
 import { SALONES, type SalonId } from '@/lib/paquetes';
 import { ruta } from '@/lib/rutas';
+import { useBorrador } from '@/lib/traduccion';
 import e from './eventos.module.css';
 
 const LUGARES = Object.keys(SALONES) as SalonId[];
@@ -17,7 +18,7 @@ const LUGARES = Object.keys(SALONES) as SalonId[];
 export function Galeria() {
   const { t, lang } = useT();
   const x = t.eventos;
-  const [abierto, setAbierto] = useState<SalonId>('arcos');
+  const [abierto, setAbierto] = useBorrador<SalonId>('eventos.salon', 'arcos');
   const [visor, setVisor] = useState<number | null>(null);
   const cotizar = (s: SalonId) => `${ruta(lang, 'paquetes')}?salon=${s}`;
 

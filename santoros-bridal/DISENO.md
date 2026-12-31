@@ -31,7 +31,8 @@ eventos y los paquetes ocurren de noche, en negro, a la luz de las velas. El enc
   detalle, la foto de la tarjeta crece hasta la ficha, la cuadrícula se reacomoda, las cifras ruedan. Sin
   librerías: View Transitions, Web Animations y CSS.
 - **Entre páginas.** Viaja un solo vestido, por encima de las dos páginas y por debajo de la cabecera. El menú y la
-  bolsa siguen puestos hasta que llega la página nueva. El orden de las capas está en `app/globals.css`, y
+  bolsa siguen puestos hasta que llega la página nueva y, si tarda, el hilo cose la palabra pulsada. Al cambiar de
+  idioma solo se funden las palabras. El orden de las capas está en `app/globals.css`, y
   `tests/e2e/transiciones.mjs` lo vigila.
 - **Movimiento reducido.** El vestido no gira solo, nada entra deslizándose y todo el contenido está a la vista.
   El mando manual sigue funcionando.

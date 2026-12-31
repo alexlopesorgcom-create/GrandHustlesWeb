@@ -4,14 +4,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Dialogo } from '@/components/base/Dialogo';
+import { Espera } from '@/components/base/Espera';
 import { Icono } from '@/components/base/Icono';
 import { useT } from '@/components/base/Textos';
 import { useDemo } from '@/lib/almacen';
-import { useConsulta } from '@/lib/consulta';
 import { abrirBolsa } from '@/lib/interfaz';
 import { NEGOCIO } from '@/lib/negocio';
-import { cambiaIdioma, ruta, type Ruta } from '@/lib/rutas';
+import { ruta, type Ruta } from '@/lib/rutas';
 import { Marca } from './Marca';
+import { OtroIdioma } from './OtroIdioma';
 import e from './marco.module.css';
 
 const ENLACES = ['vestidos', 'atelier', 'eventos', 'paquetes'] as const satisfies Ruta[];
@@ -21,7 +22,6 @@ const ZONAS = 'main, main section[data-tono], main ~ footer';
 export function Cabecera() {
   const { t, lang } = useT();
   const camino = usePathname();
-  const consulta = useConsulta();
   const [menu, setMenu] = useState(false);
   const [antes, setAntes] = useState(camino);
   const ref = useRef<HTMLElement>(null);
@@ -77,25 +77,23 @@ export function Cabecera() {
     };
   }, [camino]);
 
-  const otro = lang === 'es' ? 'en' : 'es';
-  const otroIdioma = `${cambiaIdioma(camino, otro)}${consulta ? `?${consulta}` : ''}`;
   const aqui = (r: Ruta) => (camino.startsWith(ruta(lang, r)) ? 'page' as const : undefined);
 
   return (
-    <header ref={ref} className={e.cabecera} data-capa="cabecera" data-tono="dia" data-arriba="">
+    <header ref={ref} className={e.cabecera} data-capa="cabecera" data-arriba="">
       <button type="button" className={`${e.boton} ${e.soloMovil}`} onClick={() => setMenu(true)} aria-label={t.nav.menu} aria-haspopup="dialog">
         <Icono de="menu" tam={26} />
       </button>
       <nav aria-label={t.nav.principal} className={e.nav}>
         <ul>
           {ENLACES.map((r) => (
-            <li key={r}><Link href={ruta(lang, r)} className="hilo" aria-current={aqui(r)}>{t.nav[r]}</Link></li>
+            <li key={r}><Link href={ruta(lang, r)} className="hilo" aria-current={aqui(r)}>{t.nav[r]}<Espera /></Link></li>
           ))}
         </ul>
       </nav>
       <Link href={ruta(lang, 'inicio')} className={e.inicio} aria-label={`${NEGOCIO.nombre}, ${t.nav.inicio.toLowerCase()}`}><Marca /></Link>
       <div className={e.utiles}>
-        <a href={otroIdioma} hrefLang={otro} lang={otro} className={`hilo ${e.soloAncho}`}>{t.nav.otro}</a>
+        <OtroIdioma clase={e.soloAncho} />
         <Link href={ruta(lang, 'favoritos')} className={`${e.boton} ${e.soloAncho}`} aria-label={`${t.nav.favoritos}: ${favoritos}`}>
           <Icono de="corazon" />{favoritos > 0 && <span className={e.cuenta} aria-hidden="true">{favoritos}</span>}
         </Link>
@@ -111,7 +109,7 @@ export function Cabecera() {
             <ul>
               {([...ENLACES, 'citas'] as const).map((r, i) => (
                 <li key={r} style={{ '--i': i } as React.CSSProperties}>
-                  <Link href={ruta(lang, r)} aria-current={aqui(r)}>{t.nav[r]}</Link>
+                  <Link href={ruta(lang, r)} aria-current={aqui(r)}><span>{t.nav[r]}</span><Espera /></Link>
                 </li>
               ))}
             </ul>
@@ -119,7 +117,7 @@ export function Cabecera() {
           <div className={e.menuPie}>
             <p>
               <Link href={ruta(lang, 'favoritos')} className="hilo">{t.nav.favoritos}{favoritos > 0 && ` (${favoritos})`}</Link>
-              <a href={otroIdioma} hrefLang={otro} lang={otro} className="hilo">{t.nav.otro}</a>
+              <OtroIdioma />
               <Link href={ruta(lang, 'panel')} className="hilo">{t.nav.panel}</Link>
             </p>
             <address>

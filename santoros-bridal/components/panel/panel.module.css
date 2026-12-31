@@ -1,6 +1,7 @@
 .carcasa { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100svh - var(--cinta)); background: var(--marfil); }
 
 /* --- Costado: sigue la franja negra y su puntada --- */
+@media (min-width: 761px) { :global([data-capa='cinta']):has(+ .carcasa) { padding-inline: 1.6rem clamp(1.4rem, 3.4vw, 3.6rem); } }
 .lado { position: sticky; top: var(--cinta); display: flex; flex-direction: column; gap: 2.6rem; height: calc(100svh - var(--cinta)); padding: 1.8rem 1.6rem 1.4rem; overflow-y: auto; background: repeating-linear-gradient(0deg, var(--hilo-noche) 0 7px, transparent 7px 12px) calc(100% - 4px) 0 / 1px auto repeat-y, var(--negro); }
 .rotulo a { text-decoration: none; }
 .rotulo p { display: grid; gap: .2rem; margin-top: .6rem; font-size: var(--t-s); }

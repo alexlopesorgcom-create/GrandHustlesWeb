@@ -106,6 +106,18 @@ prueba('transición móvil: el menú y la bolsa esperan a la página nueva y lue
   await expect(p.getByRole('dialog')).toHaveCount(0);
 }, { movil: true, inicio: { bolsa: [{ id: 'A-1', tipo: 'vestido', slug: 'granada', color: 'vino', talla: 8, cantidad: 1, precio: 2180 }] } });
 
+prueba('transición móvil: en una red lenta, el hilo cose la palabra pulsada hasta que llega la página', async ({ p, ir }) => {
+  await p.route(/\/eventos\b.*_rsc/, async (r) => { await new Promise((x) => setTimeout(x, 1500)); await r.continue(); });
+  await ir('/es/vestidos');
+  await p.getByRole('button', { name: 'Menú' }).tap();
+  const enlace = p.getByRole('dialog', { name: 'Menú' }).getByRole('link', { name: 'Eventos' });
+  await enlace.tap();
+  await expect(enlace.locator('[data-espera]')).toHaveCount(1);
+  await expect.poll(() => enlace.locator('span').first().evaluate((x) => getComputedStyle(x, '::after').clipPath), { timeout: 1500 }).not.toBe('inset(0px 100% 0px 0px)');
+  await expect(p.getByRole('heading', { level: 1, name: 'La noche completa' })).toBeVisible();
+  await expect(p.getByRole('dialog')).toHaveCount(0);
+}, { movil: true });
+
 prueba('transición: del visor de salones a la cotización se funde, sin corte', async ({ p, contexto, ir }) => {
   await ir('/es/eventos');
   await p.getByRole('button', { name: 'Ampliar: Salón de los arcos' }).click();
