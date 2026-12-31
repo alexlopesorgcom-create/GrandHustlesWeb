@@ -95,7 +95,8 @@ Las decisiones visuales están en [DISENO.md](DISENO.md).
 - Lo que se escribe se guarda solo en ese navegador (`localStorage`) y se borra desde «Qué es real».
 - La política de seguridad de contenido (`next.config.ts`) impide que la página hable con otro dominio.
 - No hay claves, variables de entorno, cookies, analítica ni llamadas a servicios.
-- `robots` y cabeceras piden a los buscadores que no la indexen.
+- La cabecera `X-Robots-Tag` y la etiqueta `robots` piden a los buscadores que no la indexen. `robots.txt` no los
+  bloquea a propósito: si no pueden entrar, tampoco leen esa orden.
 
 ## Vista previa en Vercel
 

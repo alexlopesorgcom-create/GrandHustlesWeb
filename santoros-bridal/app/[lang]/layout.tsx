@@ -16,14 +16,15 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 
 export async function generateMetadata({ params }: ConIdioma): Promise<Metadata> {
   const lang = await idiomaDe(params);
-  const { meta, cinta } = diccionario(lang);
+  const { meta } = diccionario(lang);
   return {
     metadataBase: new URL(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
     title: { default: meta.titulo, template: `%s | Santoro’s Bridal` },
     description: meta.descripcion,
     robots: { index: false, follow: false },
     authors: [{ name: 'SHINOVARE' }],
-    openGraph: { title: meta.titulo, description: `${cinta.marca}. ${meta.descripcion}`, images: [{ url: '/img/og.jpg', width: 1200, height: 630 }], locale: lang === 'es' ? 'es_US' : 'en_US' },
+    // Al compartir un enlace, el título y la descripción son los de esa página.
+    openGraph: { images: [{ url: '/img/og.jpg', width: 1200, height: 630 }], locale: lang === 'es' ? 'es_US' : 'en_US' },
   };
 }
 

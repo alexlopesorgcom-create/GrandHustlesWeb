@@ -18,6 +18,15 @@ prueba('panel: resumen con cifras, gráfica con teclado y tabla', async ({ p, ir
   await expect(p).toHaveURL(/\/es\/panel\/citas$/);
 });
 
+prueba('panel: si las ventas no cambian, lo dice con palabras y no con un «0%»', async ({ p, ir }) => {
+  await p.clock.setFixedTime(new Date(2027, 0, 2, 12));
+  await ir('/es/panel');
+  await expect(p.getByRole('heading', { level: 1 })).toHaveText(/^sábado, 2 de enero$/i);
+  await expect(p.getByText('Igual que los 30 anteriores')).toBeVisible();
+  await ir('/en/panel');
+  await expect(p.getByText('Same as the previous 30')).toBeVisible();
+});
+
 prueba('panel: busca, filtra y mueve un pedido por el taller', async ({ p, ir, demo }) => {
   await ir('/es/panel/pedidos');
   const filas = p.locator('tbody tr');

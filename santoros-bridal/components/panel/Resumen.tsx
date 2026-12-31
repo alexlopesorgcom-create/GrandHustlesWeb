@@ -34,7 +34,7 @@ function Contenido({ hoy }: { hoy: Date }) {
   const bajas = VESTIDOS.flatMap((v) => { const talla = TALLAS.find((x) => x >= 4 && existencia(v.slug, x) === 1); return talla === undefined ? [] : [{ v, talla }]; }).slice(0, 6);
   const ir = (s: string) => ruta(lang, 'panel', s);
   const cifras = [
-    { n: p.kpis.ventas, v: dinero(ahora), d: con(p.contra, { p: porcentaje(cambio, lang) }), s: '/pedidos' },
+    { n: p.kpis.ventas, v: dinero(ahora), d: Math.round(cambio * 100) ? con(p.contra, { p: porcentaje(cambio, lang) }) : p.sinCambio, s: '/pedidos' },
     { n: p.kpis.citas, v: String(semana.length), d: con(p.pendientes, { n: semana.filter((c) => c.estado === 'pendiente').length }), s: '/citas' },
     { n: p.kpis.pedidos, v: String(pedidos.filter((x) => x.estado === 'taller').length), d: p.enTaller, s: '/pedidos' },
     { n: p.kpis.cotizaciones, v: String(cotizaciones.filter((c) => c.estado !== 'aceptada').length), d: p.abiertas, s: '/cotizaciones' },

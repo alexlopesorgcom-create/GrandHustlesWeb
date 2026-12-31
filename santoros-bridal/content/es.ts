@@ -115,7 +115,7 @@ export const es = {
   panel: {
     titulo: 'Panel de la tienda', demo: 'Datos simulados. Personas ficticias.', reiniciar: 'Reiniciar la demo', reiniciada: 'La demo volvió a su estado inicial', confirmar: '¿Borrar citas, pedidos y cambios hechos en este navegador?', si: 'Sí, reiniciar', no: 'No, conservar', tienda: 'Ver la tienda',
     secciones: { resumen: 'Resumen', pedidos: 'Pedidos', citas: 'Citas', inventario: 'Vestidos', cotizaciones: 'Cotizaciones' },
-    ventas: 'Ventas por semana', ventasNota: 'Últimas doce semanas, en dólares. La última sigue en curso', semana: 'Semana del {f}', kpis: { ventas: 'Ventas, últimos 30 días', citas: 'Citas, próximos 7 días', pedidos: 'Pedidos en taller', cotizaciones: 'Cotizaciones abiertas' }, contra: '{p} frente a los 30 anteriores',
+    ventas: 'Ventas por semana', ventasNota: 'Últimas doce semanas, en dólares. La última sigue en curso', semana: 'Semana del {f}', kpis: { ventas: 'Ventas, últimos 30 días', citas: 'Citas, próximos 7 días', pedidos: 'Pedidos en taller', cotizaciones: 'Cotizaciones abiertas' }, contra: '{p} frente a los 30 anteriores', sinCambio: 'Igual que los 30 anteriores',
     proximas: 'Próximas citas', vistos: 'Lo más visto', visitas: '{n} visitas', bajos: 'Tallas por agotarse', verTodo: 'Ver todo',
     pedido: 'Pedido', clienta: 'Clienta', fecha: 'Fecha', articulos: 'Artículos', total: 'Total', estado: 'Estado', entrega: 'Entrega', tuyo: 'De esta demo',
     estadosPedido: { nuevo: 'Nuevo', taller: 'En taller', listo: 'Listo', entregado: 'Entregado' }, estadosCita: { pendiente: 'Pendiente', confirmada: 'Confirmada', realizada: 'Realizada', cancelada: 'Cancelada' }, estadosCot: { nueva: 'Nueva', enviada: 'Enviada', aceptada: 'Aceptada' },

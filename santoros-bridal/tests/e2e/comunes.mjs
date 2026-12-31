@@ -164,6 +164,21 @@ prueba('direcciones sin idioma y página inexistente', async ({ p, ir }) => {
   }
 }, { permite: /404/ });
 
+prueba('compartir el enlace: tarjeta con la marca, imagen que carga y fuera de buscadores', async ({ p, ir, contexto, base }) => {
+  for (const [ruta, titulo, marca] of [['/es', 'Santoro’s Bridal: vestidos de quinceañera en Santa Ana', MARCA.es], ['/es/vestidos/laurel', 'Laurel | Santoro’s Bridal', MARCA.es], ['/es/panel', 'Panel de la tienda | Santoro’s Bridal', MARCA.es], ['/en', 'Santoro’s Bridal: quinceañera gowns in Santa Ana', MARCA.en]]) {
+    await ir(ruta);
+    const og = (k) => p.locator(`meta[property="og:${k}"]`).getAttribute('content');
+    assert.equal(await og('title'), titulo);
+    assert.equal((await og('description')).split(marca).length, 2, `${ruta}: la marca aparece una sola vez`);
+    const imagen = new URL(await og('image'));
+    if (!base.includes('localhost')) assert.notEqual(imagen.hostname, 'localhost', 'La imagen necesita la dirección pública');
+    const r = await contexto.request.get(`${base}${imagen.pathname}`);
+    assert.equal(r.status(), 200); assert.match(r.headers()['content-type'], /image\/jpeg/);
+  }
+  // Los buscadores solo obedecen «noindex» si se les deja leer la página.
+  assert.doesNotMatch(await (await contexto.request.get(`${base}/robots.txt`)).text(), /Disallow: \//);
+});
+
 prueba('cabeceras de seguridad', async ({ ir }) => {
   const h = (await ir('/es')).headers();
   assert.match(h['content-security-policy'], /default-src 'self'/);

@@ -116,7 +116,7 @@ export const en: Diccionario = {
   panel: {
     titulo: 'Store dashboard', demo: 'Simulated data. Fictional people.', reiniciar: 'Reset the demo', reiniciada: 'The demo is back to its starting state', confirmar: 'Delete the bookings, orders and changes made in this browser?', si: 'Yes, reset', no: 'No, keep them', tienda: 'View the store',
     secciones: { resumen: 'Overview', pedidos: 'Orders', citas: 'Bookings', inventario: 'Gowns', cotizaciones: 'Quotes' },
-    ventas: 'Weekly sales', ventasNota: 'Last twelve weeks, in dollars. The latest is still in progress', semana: 'Week of {f}', kpis: { ventas: 'Sales, last 30 days', citas: 'Bookings, next 7 days', pedidos: 'Orders in the workshop', cotizaciones: 'Open quotes' }, contra: '{p} vs. the previous 30',
+    ventas: 'Weekly sales', ventasNota: 'Last twelve weeks, in dollars. The latest is still in progress', semana: 'Week of {f}', kpis: { ventas: 'Sales, last 30 days', citas: 'Bookings, next 7 days', pedidos: 'Orders in the workshop', cotizaciones: 'Open quotes' }, contra: '{p} vs. the previous 30', sinCambio: 'Same as the previous 30',
     proximas: 'Upcoming bookings', vistos: 'Most viewed', visitas: '{n} views', bajos: 'Sizes running low', verTodo: 'See all',
     pedido: 'Order', clienta: 'Customer', fecha: 'Date', articulos: 'Items', total: 'Total', estado: 'Status', entrega: 'Delivery', tuyo: 'Made in this demo',
     estadosPedido: { nuevo: 'New', taller: 'In workshop', listo: 'Ready', entregado: 'Delivered' }, estadosCita: { pendiente: 'Pending', confirmada: 'Confirmed', realizada: 'Completed', cancelada: 'Canceled' }, estadosCot: { nueva: 'New', enviada: 'Sent', aceptada: 'Accepted' },
