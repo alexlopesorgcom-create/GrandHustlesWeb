@@ -6,7 +6,8 @@
 .cabeza :global(.nota) { margin-top: -.3rem; }
 .rotulo { display: block; margin-bottom: 1rem; font: 400 var(--t-xl) / 1.05 var(--serif); letter-spacing: -.016em; }
 
-.presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Cada columna mide al menos lo que su nombre: «Grand gala» no se parte. */
+.presets { display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
 .presets button { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: .3rem; padding: .9rem .5rem 1rem 0; border-top: 1px solid var(--linea); color: var(--fg-2); transition: color .3s; }
 .presets button::after { content: ''; position: absolute; left: 0; right: 1rem; top: -4px; height: 8px; background: var(--hilo); -webkit-mask: var(--onda) 0 50% / 32px 8px repeat-x; mask: var(--onda) 0 50% / 32px 8px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--tela); }
 .presets button:is(:hover, [aria-pressed='true']) { color: var(--fg); }
