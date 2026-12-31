@@ -18,7 +18,8 @@
   transform: translateY(calc(var(--p) * -9vh));
   opacity: calc(1 - max(0, var(--p) - .06) * 5);
 }
-.palabra { display: block; font-size: min(19.5vw, 36svh); line-height: .74; white-space: nowrap; }
+/* Ya ocupa todo el ancho: no crece con el tamaño de letra del teléfono, que la cortaría. */
+.palabra { display: block; font-size: min(19.5vw, 36svh); line-height: .74; white-space: nowrap; -webkit-text-size-adjust: none; text-size-adjust: none; -webkit-text-zoom: reset; }
 .antes, .despues { position: absolute; font-size: clamp(1.3rem, 2.6vw, 2.9rem); font-style: italic; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 .antes { left: max(3.2vw, env(safe-area-inset-left)); bottom: calc(100% + .5em); }
 .despues { right: max(3.2vw, env(safe-area-inset-right)); top: calc(100% + 1.15em); }

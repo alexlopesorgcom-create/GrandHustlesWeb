@@ -63,4 +63,4 @@ export const disposicion = (n: number): Hueco[] => {
 
 /** `sizes` de la fotografía de cada hueco. La grande es más alta que 3:4: se dibuja más ancha de lo que se ve. */
 export const tamanos = ({ col, grande, ancho }: Hueco) =>
-  `(max-width: 1040px) ${ancho ? '92vw' : '46vw'}, ${grande ? '54vw' : col === 6 ? '46vw' : col === 4 ? '30vw' : '22vw'}`;
+  `(max-width: 900px) ${ancho ? '92vw' : '46vw'}, ${grande ? '54vw' : col === 6 ? '46vw' : col === 4 ? '30vw' : '22vw'}`;

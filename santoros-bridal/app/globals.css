@@ -29,7 +29,7 @@
   --t-2xl: clamp(2.6rem, 1.7rem + 3.9vw, 5.6rem);
   --t-3xl: clamp(3.6rem, 1.6rem + 9vw, 10.5rem);
 
-  --cinta: 34px;
+  --cinta: max(34px, 2.125rem);
   --cabecera: 72px;
   /* Con el teléfono acostado, el margen crece hasta librar la muesca. */
   --margen: max(clamp(1.25rem, 4.6vw, 5.5rem), env(safe-area-inset-left), env(safe-area-inset-right));

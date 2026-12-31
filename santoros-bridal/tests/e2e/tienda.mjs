@@ -126,8 +126,10 @@ prueba('catálogo móvil: el botón de filtros y los avisos quedan centrados', a
   await p.getByRole('button', { name: 'Guardar en favoritos: Azahar' }).tap();
   const aviso = p.locator('[popover]:popover-open');
   await centrado(aviso);
-  const [a, b] = [await aviso.boundingBox(), await p.getByRole('button', { name: /^Filtros/ }).boundingBox()];
-  assert.ok(a.y + a.height < b.y, 'el aviso no tapa el botón de filtros');
+  await expect.poll(async () => {
+    const [a, b] = [await aviso.boundingBox(), await p.getByRole('button', { name: /^Filtros/ }).boundingBox()];
+    return a.y + a.height < b.y;
+  }, 'el aviso no tapa el botón de filtros').toBe(true);
 }, { movil: true });
 
 prueba('catálogo móvil: precio y colores caben en cada ficha sin tocar la vecina', async ({ p, ir }) => {

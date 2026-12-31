@@ -52,6 +52,11 @@
 .mas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; }
 .mas > * { font-size: .875rem; }
 
+/* La descripción ocupa todo el ancho y deja más sitio a las opciones. */
+@media (min-width: 961px) {
+  .suma { display: contents; }
+  .resumen { grid-column: 1 / -1; }
+}
 @media (max-width: 960px) {
   .atelier { display: flex; flex-direction: column; padding-top: var(--cabecera); background: linear-gradient(90deg, #e8dbcb, #efe6d6 50%, #ece4d2); }
   .escena { z-index: 2; flex: none; height: min(54svh, 118vw); }

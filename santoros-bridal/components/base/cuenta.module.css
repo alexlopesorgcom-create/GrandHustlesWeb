@@ -1,6 +1,8 @@
 .cuenta { display: inline-block; font-variant-numeric: lining-nums tabular-nums; }
 .signos { display: inline-flex; line-height: 1.1; }
-.cifra { display: inline-block; height: 1.1em; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 12% 88%, transparent); mask: linear-gradient(transparent, #000 12% 88%, transparent); }
-.cifra > span { display: grid; transform: translateY(calc(var(--d) * -1.1em)); transition: transform .8s var(--tela); }
-.cifra i { height: 1.1em; font-style: normal; text-align: center; }
+/* La ventana mide un renglón real, no `em`: así no corta la cifra cuando el teléfono agranda la letra. */
+.cifra { position: relative; display: inline-block; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 12% 88%, transparent); mask: linear-gradient(transparent, #000 12% 88%, transparent); }
+.cifra::before { content: '0'; visibility: hidden; }
+.cifra > span { position: absolute; inset: 0 0 auto; display: grid; transform: translateY(calc(var(--d) * -10%)); transition: transform .8s var(--tela); }
+.cifra i { font-style: normal; text-align: center; }
 @media print { .cifra > span { transition: none; } }

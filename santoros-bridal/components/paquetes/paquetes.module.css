@@ -7,7 +7,7 @@
 .rotulo { display: block; margin-bottom: 1rem; font: 400 var(--t-xl) / 1.05 var(--serif); letter-spacing: -.016em; }
 
 .presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.presets button { position: relative; display: grid; gap: .3rem; padding: .9rem 1rem 1rem 0; border-top: 1px solid var(--linea); color: var(--fg-2); transition: color .3s; }
+.presets button { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: .3rem; padding: .9rem .5rem 1rem 0; border-top: 1px solid var(--linea); color: var(--fg-2); transition: color .3s; }
 .presets button::after { content: ''; position: absolute; left: 0; right: 1rem; top: -4px; height: 8px; background: var(--hilo); -webkit-mask: var(--onda) 0 50% / 32px 8px repeat-x; mask: var(--onda) 0 50% / 32px 8px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--tela); }
 .presets button:is(:hover, [aria-pressed='true']) { color: var(--fg); }
 .presets button[aria-pressed='true']::after { clip-path: inset(0); }
@@ -16,8 +16,9 @@
 .dos > :last-child { grid-column: 1 / -1; }
 
 /* Hilo con una perla: a la izquierda va cosido, a la derecha todavía suelto. */
-.deslizador { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr); align-items: center; gap: 1.4rem; }
-.deslizador output { font-size: clamp(2.6rem, 4.2vw, 3.8rem); }
+/* La columna del número mide siempre tres cifras: ni se parte ni empuja el deslizador. */
+.deslizador { --num: clamp(2.6rem, 4.2vw, 3.8rem); display: grid; grid-template-columns: max(5.4rem, var(--num) * 1.66) minmax(0, 1fr); align-items: center; gap: 1.4rem; }
+.deslizador output { font-size: var(--num); white-space: nowrap; }
 .deslizador input {
   appearance: none; width: 100%; height: 48px; background: transparent; cursor: grab;
 }
@@ -29,7 +30,7 @@
 .deslizador input:active::-webkit-slider-thumb { scale: 1.12; }
 .deslizador + :global(.nota) { min-height: 1.45em; margin-top: .3rem; }
 
-.presupuesto { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem clamp(1.5rem, 3vw, 3rem); align-items: end; }
+.presupuesto { display: grid; grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr); gap: 1rem clamp(1.5rem, 3vw, 3rem); align-items: end; }
 .monto { display: flex; align-items: baseline; gap: .3rem; border-bottom: 1px solid var(--fg); font: 400 clamp(2rem, 3vw, 2.7rem) / 1.2 var(--serif); font-variant-numeric: lining-nums; }
 .monto input { width: 100%; min-width: 0; min-height: 52px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: inherit; outline: 0; }
 .monto:focus-within { box-shadow: 0 1px 0 var(--hilo); border-color: var(--hilo); }

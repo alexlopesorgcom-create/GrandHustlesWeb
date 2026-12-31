@@ -1,3 +1,4 @@
+.grafica { container-type: inline-size; }
 .grafica figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
 .grafica figcaption > button { flex: none; }
 .grafica h2 { margin-bottom: .4rem; }
@@ -25,7 +26,7 @@
 .tabla th, .tabla td { padding: .5rem 0; border-bottom: 1px solid var(--linea); font-weight: 400; }
 .tabla thead th { font-size: var(--t-nota); color: var(--fg-2); }
 .tabla :is(th, td):not(:first-child) { text-align: end; }
-@media (max-width: 700px) {
-  .plano { height: 15rem; }
-  .plano li:not(:nth-child(3n + 1)) > span, .plano li [data-parcial] b { display: none; }
-}
+@media (max-width: 700px) { .plano { height: 15rem; } }
+/* Las fechas se saltan cuando no caben lado a lado; la tabla las trae todas. */
+@container (max-width: 640px) { .plano li:nth-child(even) > span, .plano li [data-parcial] b { display: none; } }
+@container (max-width: 420px) { .plano li:not(:nth-child(3n + 1)) > span { display: none; } .plano li:nth-child(6n + 4) > span { display: inline; } }

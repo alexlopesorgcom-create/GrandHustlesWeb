@@ -103,3 +103,11 @@
   .resumen { position: static; }
   .pago > .resumen { order: -1; }
 }
+
+/* Pantallas mínimas, plegables y letra muy grande: el importe baja junto a la cantidad. */
+@media (max-width: 340px) {
+  .linea, .resumen .linea, .lineasGrandes .linea { grid-template-columns: 64px minmax(0, 1fr); gap: .3rem .9rem; }
+  .lineaFoto { grid-row: 1 / span 2; }
+  .importe { grid-column: 2; padding: 0; }
+  .resumen { padding: 1.4rem 1.2rem; }
+}

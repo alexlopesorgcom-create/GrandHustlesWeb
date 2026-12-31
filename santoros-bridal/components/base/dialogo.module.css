@@ -6,7 +6,7 @@
 }
 .dialogo:focus-visible { outline: none; }
 .dialogo::backdrop {
-  background: linear-gradient(transparent 34px, rgb(11 8 7 / .58) 34px);
+  background: linear-gradient(transparent max(34px, 2.125rem), rgb(11 8 7 / .58) 0);
   opacity: 0; transition: opacity .45s ease, overlay .6s allow-discrete, display .6s allow-discrete;
 }
 .dialogo[open]::backdrop { opacity: 1; }
@@ -14,7 +14,7 @@
 
 .caja { display: flex; flex-direction: column; height: 100%; }
 .titulo, .sinTitulo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: none; padding: 1.1rem var(--px) .9rem; }
-.sinTitulo { position: absolute; z-index: 3; top: 0; right: 0; padding: .7rem; }
+.sinTitulo { position: absolute; z-index: 3; top: 0; right: env(safe-area-inset-right); padding: .7rem; }
 .cerrar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; margin-right: -11px; transition: rotate .5s var(--tela); }
 .sinTitulo .cerrar { margin: 0; }
 @media (hover: hover) { .cerrar:hover { rotate: 90deg; } }

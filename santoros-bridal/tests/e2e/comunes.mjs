@@ -1,6 +1,15 @@
 import { assert, expect, prueba } from './marco.mjs';
 
 const RUTAS = ['', '/vestidos', '/vestidos/azahar', '/atelier', '/eventos', '/paquetes', '/citas', '/favoritos', '/bolsa', '/checkout', '/prototipo', '/panel', '/panel/pedidos', '/panel/citas', '/panel/inventario', '/panel/cotizaciones'];
+/** Una demo ya usada: dos vestidos y un diseño en la bolsa, y dos favoritos. */
+const LLENA = {
+  favoritos: ['castilla', 'bugambilia'],
+  bolsa: [
+    { id: 'A-1', tipo: 'vestido', slug: 'castilla', color: 'rosa', talla: 12, cantidad: 2, precio: 1560 },
+    { id: 'A-2', tipo: 'vestido', slug: 'bugambilia', color: 'fucsia', talla: 16, cantidad: 1, precio: 1490 },
+    { id: 'A-3', tipo: 'diseno', color: 'champan', talla: 8, cantidad: 1, precio: 1740, diseno: 'falda=tul' },
+  ],
+};
 const MARCA = { es: 'Prototipo desarrollado por SHINOVARE', en: 'Prototype developed by SHINOVARE' };
 /** La franja se ve de verdad: está en pantalla y nada la tapa. */
 const franja = (p, texto) => p.evaluate((texto) => {
@@ -32,10 +41,10 @@ for (const lang of ['es', 'en']) for (const movil of [false, true]) {
   }, { movil });
 }
 
-prueba('anchos de 320 a 1920 sin desbordes', async ({ p, ir }) => {
-  for (const r of ['', '/vestidos', '/vestidos/castilla', '/atelier', '/eventos', '/paquetes', '/citas', '/panel', '/panel/pedidos', '/panel/citas', '/panel/inventario']) {
+prueba('anchos de 280 a 1920 sin desbordes', async ({ p, ir }) => {
+  for (const r of ['', '/vestidos', '/vestidos/castilla', '/atelier', '/eventos', '/paquetes', '/citas', '/bolsa', '/checkout', '/panel', '/panel/pedidos', '/panel/citas', '/panel/inventario']) {
     await ir(`/es${r}`);
-    for (const w of [320, 360, 600, 768, 932, 961, 1024, 1240, 1920]) {
+    for (const w of [280, 320, 360, 600, 768, 932, 961, 1024, 1240, 1920]) {
       await p.setViewportSize({ width: w, height: 800 });
       await p.waitForTimeout(90);
       const d = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -43,6 +52,43 @@ prueba('anchos de 320 a 1920 sin desbordes', async ({ p, ir }) => {
     }
   }
 });
+
+/** Palabras y cifras que se parten a media palabra por falta de sitio. Tras un guion sí pueden saltar, salvo en códigos y teléfonos. */
+const partidas = () => {
+  const malas = new Set();
+  const trozo = document.createRange();
+  const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = textos.nextNode());) {
+    const e = n.parentElement;
+    if (!n.textContent.trim() || e.closest('script, style, noscript, svg, option, .oculto-visual, dialog:not([open]), [popover]:not(:popover-open)')) continue;
+    if (!e.getClientRects().length || getComputedStyle(e).visibility === 'hidden') continue;
+    for (const m of n.textContent.matchAll(/(?=\S*\d)\S+|[^\s\-–—/]+[-–—/]?/g)) {
+      trozo.setStart(n, m.index);
+      trozo.setEnd(n, m.index + m[0].length);
+      const alturas = [...trozo.getClientRects()].filter((r) => r.width > 0.5).map((r) => r.top);
+      if (Math.max(...alturas) - Math.min(...alturas) > 4) malas.add(m[0]);
+    }
+  }
+  return [...malas];
+};
+for (const lang of ['es', 'en']) {
+  prueba(`textos ${lang}: ninguna palabra ni cifra se parte por falta de sitio`, async ({ p, ir }) => {
+    for (const r of [...RUTAS, '/vestidos/castilla', '/vestidos/bugambilia']) {
+      await ir(`/${lang}${r}`);
+      if (r === '/paquetes') {
+        // El caso más ancho: tres cifras de invitados y todos los servicios.
+        await p.getByRole('slider').fill('300');
+        while (await p.getByRole('checkbox', { checked: false }).count()) await p.getByRole('checkbox', { checked: false }).first().click();
+      }
+      for (const w of [280, 320, 390, 768, 961, 1024, 1241, 1440]) {
+        await p.setViewportSize({ width: w, height: 900 });
+        await p.waitForTimeout(80);
+        assert.deepEqual(await p.evaluate(partidas), [], `/${lang}${r} a ${w}px`);
+      }
+      await p.setViewportSize({ width: 1440, height: 900 });
+    }
+  }, { inicio: LLENA });
+}
 
 prueba('el encaje del pie no tapa botones ni enlaces', async ({ p, ir }) => {
   for (const ancho of [390, 1024, 1920]) {
@@ -91,6 +137,7 @@ prueba('direcciones sin idioma y página inexistente', async ({ p, ir }) => {
     const r = await ir(ruta);
     assert.equal(r.status(), 404);
     await expect(p.getByRole('heading', { level: 1 })).toHaveText(titulo);
+    await expect(p).toHaveTitle(`${titulo} | Santoro’s Bridal`);
   }
 }, { permite: /404/ });
 

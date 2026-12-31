@@ -1,13 +1,13 @@
 /* --- Franja --- */
 .cinta {
   position: sticky; z-index: 100; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  height: var(--cinta); padding-inline: var(--margen); view-transition-name: cinta;
-  font-size: .78rem; line-height: 1; white-space: nowrap; color: var(--marfil);
+  min-height: var(--cinta); padding: 2px var(--margen) 5px; view-transition-name: cinta;
+  font-size: .78rem; line-height: 1.15; white-space: nowrap; color: var(--marfil);
   background: repeating-linear-gradient(90deg, var(--hilo-noche) 0 7px, transparent 7px 12px) 0 calc(100% - 3px) / auto 1px repeat-x, var(--negro);
 }
 :global(html:has(dialog[open])) .cinta { margin-right: calc(var(--barra, 0px) * -1); padding-right: calc(var(--margen) + var(--barra, 0px)); }
 .cinta p { font-weight: 500; }
-.cinta a { display: inline-flex; align-items: center; height: 100%; color: #dccdb6; text-decoration-color: rgb(220 205 182 / .5); }
+.cinta a { display: inline-flex; align-items: center; align-self: stretch; color: #dccdb6; text-decoration-color: rgb(220 205 182 / .5); }
 .cinta a:hover { color: var(--marfil); text-decoration-color: currentColor; }
 .cinta a:focus-visible { outline-color: var(--marfil); outline-offset: -3px; }
 .corto { display: none; }
@@ -52,10 +52,14 @@
   .corto { display: inline; }
   .marca { font-size: 1.5rem; }
 }
-@media (max-width: 350px) { .cinta { font-size: .7rem; } }
+@media (max-width: 350px) {
+  .cinta { font-size: .7rem; }
+  .cabecera { gap: .25rem; }
+  .marca { font-size: min(1.5rem, 7.5vw); }
+}
 /* En papel, la identificación va en tinta: los fondos no siempre se imprimen. */
 @media print {
-  .cinta { position: static; height: auto; padding: 0 0 7mm; color: #1c1612; background: none; }
+  .cinta { position: static; min-height: 0; padding: 0 0 7mm; color: #1c1612; background: none; }
   .cinta::before, .cinta::after, .cinta a { display: none; }
 }
 
@@ -88,6 +92,6 @@ dialog[open] .menu nav li { animation: sube .7s calc(var(--i) * 55ms + 90ms) var
 .legal { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.2rem; border-top: 1px solid var(--linea); max-width: none; }
 @media (max-width: 960px) {
   .pieRejilla { grid-template-columns: 1fr 1fr; }
-  .pieMarca { grid-column: 1 / -1; font-size: 23vw; }
+  .pieMarca { grid-column: 1 / -1; font-size: 23vw; white-space: nowrap; -webkit-text-size-adjust: none; text-size-adjust: none; -webkit-text-zoom: reset; }
 }
 @media (pointer: coarse) { .pie :is(address, li) a { padding-block: .62rem; } }

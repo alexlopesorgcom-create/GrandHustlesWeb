@@ -45,13 +45,16 @@
 
 @media (max-width: 1040px) {
   .cabeza { grid-template-columns: minmax(0, 1fr); }
+  .controles { grid-template-columns: minmax(0, 1fr); }
+  /* La nota baja a su propia línea y el orden se queda junto al recuento. */
+  .aviso { order: 1; flex-basis: 100%; padding-top: 0; }
+}
+/* Dos columnas en vertical. Acostada, la tableta usa la rejilla de escritorio: un vestido a todo lo ancho no cabría en la pantalla. */
+@media (max-width: 900px) {
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1rem; }
   .rejilla > [data-col] { grid-column: span 1; grid-row: auto; }
   .rejilla > [data-ancho] { grid-column: 1 / -1; }
   .rejilla > [data-grande] article > :first-child > a > div { aspect-ratio: 3 / 3.6; }
-  .controles { grid-template-columns: minmax(0, 1fr); }
-  /* La nota baja a su propia línea y el orden se queda junto al recuento. */
-  .aviso { order: 1; flex-basis: 100%; padding-top: 0; }
 }
 @media (max-width: 760px) {
   .enLinea { height: 0; overflow: hidden; visibility: hidden; }

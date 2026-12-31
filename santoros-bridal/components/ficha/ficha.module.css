@@ -5,7 +5,7 @@
 .ficha { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4.5vw, 7rem); padding-right: var(--margen); align-items: start; }
 .galeria { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 1rem; padding-left: var(--margen); position: sticky; top: calc(var(--cinta) + 1rem); }
 .tomas { display: grid; gap: .7rem; align-content: start; }
-.toma { display: grid; gap: .3rem; font-size: var(--t-nota); line-height: 1.2; color: var(--fg-2); }
+.toma { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; font-size: var(--t-nota); line-height: 1.2; color: var(--fg-2); }
 .toma img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; opacity: .62; transition: opacity .3s; }
 .toma:hover img, .toma[aria-pressed='true'] img { opacity: 1; }
 .toma span { position: relative; justify-self: start; padding-bottom: 7px; }
@@ -103,3 +103,4 @@
   .tomas { padding-right: 0; }
   .datos { padding: 0; }
 }
+@media (max-width: 319px) { .tomas { overflow-x: auto; scrollbar-width: none; } .toma { flex: none; width: 3.5rem; } }

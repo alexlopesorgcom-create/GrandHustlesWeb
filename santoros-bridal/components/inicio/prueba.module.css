@@ -8,6 +8,7 @@
 .rotulo { margin-bottom: .6rem; font: 500 var(--t-s) / 1.2 var(--sans); letter-spacing: 0; }
 .telas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 .35rem; max-width: 34rem; min-height: 100px; }
 .fila { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.2rem 3rem; width: 100%; max-width: 34rem; }
+.telas > * { min-width: 0; }
 .hilos { display: flex; gap: .4rem; margin-left: -.7rem; }
 .lados { display: flex; gap: 1.6rem; }
 @media (max-width: 860px) {
@@ -16,3 +17,4 @@
   .texto { padding: 2.2rem var(--margen) 4rem; }
   .telas { gap: 0 .2rem; }
 }
+@media (max-width: 350px) { .telas { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: .5rem; } }

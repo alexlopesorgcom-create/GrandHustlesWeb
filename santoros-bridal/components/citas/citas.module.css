@@ -25,7 +25,7 @@
 .calendario th { padding: .4rem 0; font-size: var(--t-nota); font-weight: 400; color: var(--fg-2); text-align: center; }
 .calendario td { padding: 0; border-top: 1px solid var(--linea); }
 .calendario td button { display: grid; justify-items: center; align-content: center; gap: .3rem; width: 100%; height: clamp(54px, 5.4vw, 72px); font: 400 1.4rem / 1 var(--serif); font-variant-numeric: lining-nums; transition: background-color .25s, color .25s; }
-.calendario td i { display: block; height: 7px; width: calc(var(--n) * 5px - 3px); background: repeating-linear-gradient(90deg, var(--hilo) 0 2px, transparent 2px 5px); }
+.calendario td i { display: block; height: 7px; width: min(var(--n) * 5px - 3px, 82%); background: repeating-linear-gradient(90deg, var(--hilo) 0 2px, transparent 2px 5px); }
 .calendario td button:disabled { color: rgb(28 22 18 / .42); }
 .calendario td button:disabled i { visibility: hidden; }
 .calendario td button:focus-visible { outline-offset: -3px; }
