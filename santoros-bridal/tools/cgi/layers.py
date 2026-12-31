@@ -96,15 +96,18 @@ def make(job, view, w, spp, q, d):
         [setattr(o, 'hide_render', True) for o in _]
         show = [grid_mesh('gl', B2 + normals(B2) * 0.003, mat=only_glitter(0.16))]
         hold = f + bo
+    # El lazo y la corsetería se dibujan sobre la falda: sin ella en la escena, no les hace sombra desde dentro.
     elif job == 'mono':
         show = mono(W, [0, 0.098, 1.02], [0, 1, 0.10], 1.2, 0.8, rng, q)
         hold = []
+        [setattr(o, 'hide_render', True) for o in so]
     elif job == 'cinturon':
         show = cinturon(zl, mats.metal('m', W, 0.28), 0.0034, 3, 0.0125)
         hold = bo
     elif job == 'lazada':
-        show = lazada(W, zl)
+        show = lazada(W, zl, tails=False)
         hold = []
+        [setattr(o, 'hide_render', True) for o in so]
     elif job.startswith('bajo-floral'):
         show = cenefa(P, tex('hem'), W, W=1.15, H=0.64, trans=0, lift=0.007)
         hold = so

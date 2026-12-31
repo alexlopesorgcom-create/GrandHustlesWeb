@@ -103,8 +103,8 @@ export const describe = (d: Diseno, lang: Idioma): string => {
 
 /** Tono de tela al multiplicarse por la capa de luz (más claro que la muestra en telas translúcidas). */
 export const TINTE: Record<Color, string> = {
-  marfil: '#fbf3e4', champan: '#efd9b3', rosa: '#eebfb6', fucsia: '#c22a78', rojo: '#b3182e', vino: '#7a1429',
-  lavanda: '#bba6e0', cielo: '#b4d0e2', noche: '#1b2f60', esmeralda: '#12654d', dorado: '#d3a453', negro: '#1d1a1e',
+  marfil: '#fbf3e4', champan: '#efd9b3', rosa: '#eebfb6', fucsia: '#b81d68', rojo: '#ae1120', vino: '#6f1124',
+  lavanda: '#bba6e0', cielo: '#b4d0e2', noche: '#14275a', esmeralda: '#0a563f', dorado: '#cf9d49', negro: '#19161a',
 };
 
 export interface Capa {

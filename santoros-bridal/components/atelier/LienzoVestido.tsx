@@ -17,14 +17,24 @@ const receta = (d: Diseno, lado: Lado): Receta => ({ lado, falda: d.falda, capas
 /** Dos lienzos superpuestos: cada cambio se dibuja en el de atrás y aparece encima. */
 export function LienzoVestido({ diseno, lado, ref, clase }: { diseno: Diseno; lado: Lado; ref?: Ref<LienzoApi>; clase?: string }) {
   const { lang, t } = useT();
+  const caja = useRef<HTMLDivElement>(null);
   const lienzos = useRef<(HTMLCanvasElement | null)[]>([null, null]);
   const frente = useRef(0);
   const turno = useRef(0);
   const [estado, setEstado] = useState<'cargando' | 'listo' | 'error'>('cargando');
   const [intento, setIntento] = useState(0);
+  const [cerca, setCerca] = useState(false);
   const consulta = aConsulta(diseno);
 
+  // En la portada queda varias pantallas abajo: no se descarga ni se dibuja hasta acercarse.
   useEffect(() => {
+    const io = new IntersectionObserver((x) => x.some((y) => y.isIntersecting) && setCerca(true), { rootMargin: '100% 0px' });
+    io.observe(caja.current!);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!cerca) return;
     const mio = ++turno.current;
     const vigente = () => mio === turno.current;
     const atras = 1 - frente.current;
@@ -51,7 +61,7 @@ export function LienzoVestido({ diseno, lado, ref, clase }: { diseno: Diseno; la
     return () => clearTimeout(lento);
     // `consulta` resume el diseño completo.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [consulta, lado, intento]);
+  }, [cerca, consulta, lado, intento]);
 
   useImperativeHandle(ref, () => ({
     foto: (ancho, tipo, calidad) => {
@@ -67,7 +77,7 @@ export function LienzoVestido({ diseno, lado, ref, clase }: { diseno: Diseno; la
   }));
 
   return (
-    <div className={`${e.lienzo} ${clase ?? ''}`} data-estado={estado} style={{ '--fondo': `url(/img/atelier/${lado}-sombra-${diseno.falda}.webp)` } as CSSProperties}>
+    <div ref={caja} className={`${e.lienzo} ${clase ?? ''}`} data-estado={estado} style={{ '--fondo': `url(/img/atelier/${lado}-sombra-${diseno.falda}.webp)` } as CSSProperties}>
       <div role="img" aria-label={con(t.atelier.lienzo, { d: describe(diseno, lang) })}>
         {[0, 1].map((i) => <canvas key={i} ref={(c) => { lienzos.current[i] = c; }} width={900} height={1200} aria-hidden="true" />)}
       </div>

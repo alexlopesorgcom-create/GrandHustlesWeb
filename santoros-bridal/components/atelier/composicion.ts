@@ -57,14 +57,19 @@ const lienzo = (w: number, h: number) => {
   return c;
 };
 
-/** Carga lo necesario y dibuja la receta en `destino`. Devuelve false si dejó de hacer falta. */
+/** Devuelve el turno al navegador: dibujar un vestido no debe congelar el desplazamiento. */
+const respiro = (): Promise<void> => ('scheduler' in window && 'yield' in scheduler ? scheduler.yield() : new Promise((sigue) => setTimeout(sigue)));
+
+/** Carga lo necesario y dibuja la receta en `destino`, capa a capa. Devuelve false si dejó de hacer falta. */
 export async function componer(destino: HTMLCanvasElement, receta: Receta, vigente: () => boolean = () => true): Promise<boolean> {
   const nombres = archivos(receta);
   const cargadas = await Promise.all(nombres.map(imagen));
   if (!vigente()) return false;
   const im = new Map(nombres.map((n, i) => [n, cargadas[i]!]));
   const { width: w, height: h } = destino;
-  const cx = destino.getContext('2d')!;
+  // Se apila aparte y se copia al final: a medio hacer no se ve.
+  const pila = lienzo(w, h);
+  const cx = pila.getContext('2d')!;
   const tmp = lienzo(w, h);
   const t = tmp.getContext('2d')!;
   const aux = lienzo(w, h);
@@ -76,6 +81,8 @@ export async function componer(destino: HTMLCanvasElement, receta: Receta, vigen
   cx.drawImage(im.get(nombres[0]!)!, 0, 0, w, h);
 
   for (const c of receta.capas) {
+    await respiro();
+    if (!vigente()) return false;
     cx.globalCompositeOperation = 'source-over';
     if (c.id === 'form') {
       cx.drawImage(im.get(`${lado}-form`)!, 0, 0, w, h);
@@ -116,6 +123,8 @@ export async function componer(destino: HTMLCanvasElement, receta: Receta, vigen
     if (c.soloBrillo) cx.globalCompositeOperation = 'lighter';
     cx.drawImage(tmp, 0, 0);
   }
-  cx.globalCompositeOperation = 'source-over';
+  const final = destino.getContext('2d')!;
+  final.globalCompositeOperation = 'copy';
+  final.drawImage(pila, 0, 0);
   return true;
 }

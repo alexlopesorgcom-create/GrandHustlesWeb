@@ -120,9 +120,25 @@ def giro(a):
     return 1
 
 
-GAN = {  # tope de normalización por tipo de capa (percentil 90 hacia .92)
-    'falda-tul': 1.75, 'falda-linea': 1.75, 'falda-volantes': 1.5, 'capa': 1.6, 'flores': 1.45, 'mangas-globo': 1.5,
+# Claridad a la que va la mediana de cada pieza sobre tela blanca. Faldas y capas piden más: dejan ver el fondo.
+CLARO = {
+    'falda': .82, 'capa': .82, 'flores': .82, 'corpino': .77, 'mangas': .76, 'mono': .78, 'lazada': .78,
+    'bajo': .76, 'ribete': .78, 'encaje': .78,
 }
+
+
+def aclara(d, dentro, tipo):
+    """Abre la luz de una pieza para que los tonos claros no salgan grises al teñirla."""
+    y = (d * LUMA).sum(-1, keepdims=True)
+    alto = np.percentile(y[dentro], 90)
+    meta = CLARO.get(tipo.split('-')[0])
+    if meta is None or alto < .02:
+        return d
+    n = y * .955 / alto
+    g = np.clip(np.log(meta) / np.log(min(float(np.median(n[dentro])), .985)), .35, 1)
+    n = np.clip(n, 1e-4, 1.15) ** g
+    n = np.where(n < .86, n, .86 + .14 * (1 - np.exp((.86 - n) / .14)))  # hombro suave en las altas luces
+    return d / np.maximum(y, 1e-4) * n
 
 
 def capa(a):
@@ -141,12 +157,9 @@ def capa(a):
         if dentro.sum() < 40:
             dentro = al > .05
         tipo = base[2:]
-        tope = next((v for k, v in GAN.items() if tipo.startswith(k)), 1.25)
-        k = 1.0
-        if dentro.any() and not tipo.startswith('brillo'):
-            p = np.percentile(D[..., :3][dentro].max(-1), 90)
-            k = float(np.clip(.92 / max(p, 1e-3), 1, tope))
-        d = np.clip(dilata(D[..., :3], al) * k, 0, 1)
+        d = dilata(D[..., :3], al)
+        if dentro.any():
+            d = aclara(d, dentro, tipo)
         g = np.clip(G[..., :3], 0, 1)
         # La capa de luz va opaca; el recorte lo pone el alfa de la capa de brillo.
         img(d).save(d1, quality=86, method=5)

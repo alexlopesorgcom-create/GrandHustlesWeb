@@ -46,6 +46,11 @@
 .entrada p { font: 400 var(--t-l) / 1.28 var(--serif); }
 .actos li { bottom: clamp(4rem, 16svh, 11rem); visibility: hidden; opacity: 0; translate: 0 26px; display: grid; gap: .6rem; }
 .actos li p { color: #d9ccb8; font-size: var(--t-s); }
+/* Una penumbra suave detrás del texto: al girar, la capa del vestido llega hasta aquí. */
+@media (min-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference) {
+  .actos li::before, .mando::before { content: ''; position: absolute; z-index: -1; inset: -3.5rem -4.5rem; background: radial-gradient(closest-side, rgb(11 8 7 / .74), rgb(11 8 7 / .5) 55%, transparent); pointer-events: none; }
+  .mando::before { inset: -2rem -3.5rem -1.5rem; }
+}
 .actos li:nth-child(odd) { left: var(--margen); }
 .actos li:nth-child(even) { right: var(--margen); }
 .vuelta:not([data-acto='0']) .entrada { visibility: hidden; opacity: 0; translate: 0 -20px; }
