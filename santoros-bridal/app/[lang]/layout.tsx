@@ -14,11 +14,14 @@ export const generateStaticParams = () => IDIOMAS.map((lang) => ({ lang }));
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#120e0b' };
 
+/** Dirección que llevan los enlaces compartidos: la fija de la muestra y, si no hay, la de esta publicación. */
+const DIRECCION = process.env.DIRECCION_PUBLICA ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
+
 export async function generateMetadata({ params }: ConIdioma): Promise<Metadata> {
   const lang = await idiomaDe(params);
   const { meta } = diccionario(lang);
   return {
-    metadataBase: new URL(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000'),
+    metadataBase: new URL(DIRECCION),
     title: { default: meta.titulo, template: `%s | Santoro’s Bridal` },
     description: meta.descripcion,
     robots: { index: false, follow: false },
