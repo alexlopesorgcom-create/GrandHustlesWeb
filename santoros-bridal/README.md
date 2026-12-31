@@ -100,14 +100,25 @@ Las decisiones visuales están en [DISENO.md](DISENO.md).
 
 ## Vista previa en Vercel
 
-El proyecto está listo, pero no está conectado ni desplegado. Para publicarlo solo como Preview:
+Está publicada solo como Preview en el proyecto `santoros-bridal`, separado de cualquier otro. Su dirección fija aparece
+en Vercel, en la publicación marcada como **Preview**.
 
-1. En Vercel, crear un proyecto nuevo desde este repositorio, separado de cualquier otro.
-2. En **Settings › Build and Deployment › Root Directory**, escribir `santoros-bridal`. La carpeta está por ahora solo en
-   la rama de trabajo, así que el asistente inicial puede no mostrarla. Next.js se detecta solo y no hacen falta variables.
-3. Subir cambios a una rama distinta de `main`: cada subida crea una Preview con su propia dirección.
+- **Se abre sin cuenta de Vercel**, para poder enseñarla. Para cerrarla: **Settings › Deployment Protection › Vercel
+  Authentication**.
+- **Producción está vacía a propósito.** Vercel manda a producción la primera publicación de un proyecto nuevo, aunque se
+  pida Preview. Esa primera se canceló y por eso figura como «Canceled».
+- **No está conectada al repositorio**: subir cambios a GitHub no publica nada.
 
-`vercel.json` desactiva los despliegues automáticos de `main`, así que producción no se toca.
+Para actualizar la muestra, desde la raíz del repositorio y con la CLI de Vercel iniciada:
+
+```bash
+carpeta=$(mktemp -d)
+git archive HEAD:santoros-bridal | tar -x -C "$carpeta"     # solo lo confirmado en git
+vercel deploy "$carpeta" --project santoros-bridal --environment preview
+vercel alias set <dirección-nueva> <dirección-fija>
+```
+
+Si algún día se conecta al repositorio, `vercel.json` desactiva los despliegues automáticos de `main`.
 
 ## De la demostración al producto
 
