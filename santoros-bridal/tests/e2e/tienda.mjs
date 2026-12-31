@@ -50,6 +50,19 @@ prueba('portada: el texto, la palabra y el mando nunca se pisan, sea cual sea la
   }
 });
 
+prueba('portada móvil: «quinceañera» se lee entera por encima de la falda, con y sin las barras del navegador', async ({ p, ir }) => {
+  for (const [width, height] of [[390, 664], [360, 640], [430, 740], [412, 785], [390, 844], [820, 1180]]) {
+    await p.setViewportSize({ width, height });
+    await ir('/es');
+    const { palabra, marco } = await p.evaluate(() => {
+      const r = (x) => { const { left, right, top, bottom } = x.getBoundingClientRect(); return { left, right, top, bottom, alto: bottom - top }; };
+      return { palabra: r(document.querySelector('h1 [aria-hidden=true]').parentElement), marco: r(document.querySelector('[data-frente]').closest('div')) };
+    });
+    assert.ok(palabra.left >= -1 && palabra.right <= width + 1, `${width}×${height}: la palabra cabe a lo ancho`);
+    assert.ok(palabra.bottom <= marco.top + marco.alto * 0.37, `${width}×${height}: la falda no tapa la palabra (${Math.round(palabra.bottom)} frente a ${Math.round(marco.top + marco.alto * 0.37)})`);
+  }
+}, { movil: true });
+
 prueba('portada: cambiar tela e hilo redibuja el vestido y viaja al atelier', async ({ p, ir }) => {
   await ir('/es');
   const s = p.getByRole('region', { name: 'Cámbiale el color aquí mismo' });

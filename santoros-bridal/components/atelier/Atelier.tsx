@@ -133,7 +133,7 @@ export function Atelier() {
 
         <div ref={panel} className={e.pasos}>
           <section id="paso-silueta" {...seccion('silueta')}>
-            <h2 id="t-falda">{a.falda}</h2>
+            <h2 id="t-falda" data-eco="">{a.falda}</h2>
             <Radios de="t-falda" clase={e.opciones}>
               {claves(FALDAS).map((x: Falda) => <Opcion key={x} nombre={FALDAS[x][lang]} activo={d.falda === x} alElegir={() => pon({ falda: x })}><Croquis parte="falda" de={x} /></Opcion>)}
             </Radios>
@@ -157,7 +157,7 @@ export function Atelier() {
           </section>
 
           <section id="paso-bordado" {...seccion('bordado')}>
-            <h2 id="t-bordado">{a.bordado}</h2>
+            <h2 id="t-bordado" data-eco="">{a.bordado}</h2>
             <Radios de="t-bordado" clase={e.opciones}>
               {claves(BORDADOS).map((x: Bordado) => <Opcion key={x} nombre={BORDADOS[x][lang]} activo={d.bordado === x} alElegir={() => pon({ bordado: x })}><Croquis parte="bordado" de={x} /></Opcion>)}
             </Radios>

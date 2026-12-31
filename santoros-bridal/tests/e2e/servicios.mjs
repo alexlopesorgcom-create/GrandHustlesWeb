@@ -103,6 +103,16 @@ prueba('atelier móvil: los pasos se cambian con un toque', async ({ p, ir }) =>
   await expect(p).toHaveURL(/cinturon=1/);
 }, { movil: true });
 
+prueba('atelier móvil: vestido y opciones caben juntos en la primera vista, también con las barras del navegador', async ({ p, ir }) => {
+  for (const [width, height] of [[390, 664], [360, 640], [405, 720], [430, 740]]) {
+    await p.setViewportSize({ width, height });
+    await ir('/es/atelier');
+    for (const n of ['Princesa de tul', 'Línea A']) await expect(p.getByRole('radio', { name: n })).toBeInViewport({ ratio: 0.7 });
+    const v = await p.locator('main [role=img]').first().boundingBox();
+    assert.ok(v.y >= 0 && v.height >= height * 0.5, `${width}×${height}: el vestido sigue siendo el protagonista`);
+  }
+}, { movil: true });
+
 prueba('atelier con el teléfono acostado: el vestido entero junto a las opciones, sin que nada las tape', async ({ p, ir }) => {
   for (const [width, height] of [[740, 360], [844, 390], [915, 412], [932, 430], [956, 440]]) {
     await p.setViewportSize({ width, height });

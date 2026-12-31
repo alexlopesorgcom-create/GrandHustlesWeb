@@ -81,16 +81,13 @@
 }
 .vuelta[data-acto='4'] :is(.mando, .lugar) { opacity: 0; pointer-events: none; }
 
-/* --- Vertical: el vestido al centro, la palabra en dos renglones y el texto sobre el piso --- */
+/* --- Vertical: el vestido al centro, la palabra detrás de la percha y el texto sobre el piso --- */
 @media (max-aspect-ratio: 13/10) {
   /* El salón se escala para que su horizonte quede a la altura del horizonte del vestido. */
   .escena { --w: min(196vw, 108svh); --suelo: calc(var(--h) * .225); --fondo: calc(var(--h) * .9 + var(--w) * .912); }
   .salon { inset: auto auto 0 50%; width: var(--fondo); height: calc(var(--fondo) / 1.6); max-width: none; translate: -50% 0; }
   .escena::before { background: linear-gradient(rgb(10 7 6 / .78), rgb(10 7 6 / .3) 22%, transparent 48%), linear-gradient(to top, rgb(10 7 6 / .96) 14%, rgb(10 7 6 / .55) 30%, transparent 44%); }
-  .titulo { top: calc(var(--cabecera) + 1.2svh); }
-  .palabra { font-size: min(33vw, 21svh); line-height: .79; }
-  .mitad { display: block; }
-  .mitad:first-child { margin-left: -.06em; }
+  .titulo { top: max(var(--cabecera) + 1.2svh, var(--h) - var(--suelo) - var(--w) * .5 - 14.4vw + 4px); }
   .antes { position: static; display: block; font-size: 1.35rem; margin-bottom: .1rem; }
   .despues { display: none; }
   .entrada, .actos li { left: var(--margen); right: var(--margen); width: auto; }
@@ -103,6 +100,13 @@
   .mando { left: var(--margen); right: var(--margen); bottom: .5rem; width: auto; display: flex; align-items: center; gap: 1rem; }
   .mando span { flex: none; }
   .lugar { display: none; }
+}
+/* Solo en pantallas muy altas cabe en dos renglones sin que la falda tape el segundo. */
+@media (max-aspect-ratio: 47/100) {
+  .titulo { top: calc(var(--cabecera) + 1.2svh); }
+  .palabra { font-size: min(33vw, 21svh); line-height: .79; }
+  .mitad { display: block; }
+  .mitad:first-child { margin-left: -.06em; }
 }
 @media (max-aspect-ratio: 4/5) {
   .salon { bottom: calc(var(--suelo) - var(--w) * .2625); width: calc(var(--w) * .72); height: calc(var(--w) * 1.125); }

@@ -58,15 +58,19 @@
   .resumen { grid-column: 1 / -1; }
 }
 @media (max-width: 960px) {
-  .atelier { display: flex; flex-direction: column; padding-top: var(--cabecera); background: linear-gradient(90deg, #e8dbcb, #efe6d6 50%, #ece4d2); }
-  .escena { z-index: 2; flex: none; height: min(54svh, 118vw); }
-  .ilustrativa { top: .6rem; }
+  .atelier { --alto: min(54svh, 118vw); --subida: calc(var(--alto) * .08); display: flex; flex-direction: column; padding-top: var(--cabecera); background: linear-gradient(90deg, #e8dbcb, #efe6d6 50%, #ece4d2); }
+  /* La pared vacía sobre la percha queda bajo la cabecera: así las opciones entran en la primera vista. */
+  .escena { z-index: 2; flex: none; height: var(--alto); margin-top: calc(var(--subida) * -1); }
+  .ilustrativa { top: calc(var(--subida) + .4rem); }
   .sobre { bottom: .3rem; }
   .sorpresa span { display: none; }
   .mesa { min-height: 0; padding: 1.1rem var(--margen) 0; }
   .cabeza { gap: 0 1rem; }
   .cabeza h1 { font-size: 2.1rem; }
-  .pestanas { position: sticky; z-index: 3; top: calc(var(--cinta) + min(54svh, 118vw)); display: flex; gap: 1.5rem; margin-inline: calc(var(--margen) * -1); padding: .3rem var(--margen); overflow-x: auto; scrollbar-width: none; background: var(--marfil); box-shadow: 0 1px 0 var(--linea); }
+  .cabeza p { font-size: clamp(.875rem, 3.9vw, var(--t-m)); }
+  /* La pestaña ya dice el nombre del paso; el título queda para quien escucha la página. */
+  .paso > [data-eco] { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pestanas { position: sticky; z-index: 3; top: calc(var(--cinta) + var(--alto)); display: flex; gap: 1.5rem; margin-inline: calc(var(--margen) * -1); padding: .3rem var(--margen); overflow-x: auto; scrollbar-width: none; background: var(--marfil); box-shadow: 0 1px 0 var(--linea); }
   .pestanas::-webkit-scrollbar { display: none; }
   .pestanas button { flex: none; min-height: 46px; color: var(--fg-2); }
   .pestanas button::before { display: none; }
@@ -81,7 +85,7 @@
 /* Teléfono acostado: el vestido a un lado, a toda la altura, y los pasos al otro. */
 @media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   .atelier { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding-top: 0; }
-  .escena { height: calc(100svh - var(--cinta)); }
+  .escena { height: calc(100svh - var(--cinta)); margin-top: 0; }
   .ilustrativa { top: calc(var(--cabecera) + .2rem); }
   .mesa { padding-top: calc(var(--cabecera) + .2rem); }
   .pestanas { top: var(--cinta); }
