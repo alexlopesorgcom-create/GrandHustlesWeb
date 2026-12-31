@@ -1,0 +1,29 @@
+.grafica figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.plano { --eje: 2.6rem; --pie: 1.9rem; position: relative; height: 19rem; margin-top: 2.4rem; padding: 0 0 var(--pie) var(--eje); }
+.ejes { position: absolute; inset: 0 0 var(--pie) 0; font-size: .75rem; line-height: 1; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.ejes span { position: absolute; left: 0; right: 0; transform: translateY(50%); display: flex; align-items: center; }
+.ejes span::after { content: ''; position: absolute; left: var(--eje); right: 0; height: 1px; background: rgb(28 22 18 / .1); }
+.ejes span:first-child::after { background: rgb(28 22 18 / .45); }
+.area { position: relative; height: 100%; }
+.area ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 100%; }
+.plano li { position: relative; }
+.plano li button { position: absolute; inset: 0; width: 100%; }
+.plano li button:focus-visible { outline-offset: -2px; }
+.plano li i { position: absolute; bottom: 0; left: 50%; width: min(24px, 62%); translate: -50% 0; border-radius: 4px 4px 0 0; background: #4a3c31; transition: background-color .2s, height .8s var(--tela); }
+.plano li [data-parcial] i { background: #98805a; }
+.plano li [data-on] i { background: #120e0b; }
+.plano li [data-parcial][data-on] i { background: #7d6643; }
+.plano li b { position: absolute; left: 50%; translate: -50% -6px; font-size: .78rem; font-weight: 500; line-height: 1; white-space: nowrap; }
+.plano li > span { position: absolute; top: calc(100% + .6rem); left: 50%; translate: -50% 0; font-size: .75rem; line-height: 1; white-space: nowrap; color: var(--fg-2); }
+.globo { position: absolute; z-index: 2; display: grid; gap: .1rem; padding: .6rem .8rem; translate: -50% 0; font-size: .78rem; line-height: 1.35; white-space: nowrap; color: #dccdb6; background: #120e0b; pointer-events: none; }
+.globo strong { font-size: 1.05rem; font-weight: 500; color: var(--marfil); }
+.globo[data-lado='izq'] { translate: -1.2rem 0; }
+.globo[data-lado='der'] { translate: calc(-100% + 1.2rem) 0; }
+.tabla { font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { padding: .5rem 0; border-bottom: 1px solid var(--linea); font-weight: 400; }
+.tabla thead th { font-size: var(--t-nota); color: var(--fg-2); }
+.tabla :is(th, td):not(:first-child) { text-align: end; }
+@media (max-width: 700px) {
+  .plano { height: 15rem; }
+  .plano li:not(:nth-child(3n + 1)) > span, .plano li [data-parcial] b { display: none; }
+}

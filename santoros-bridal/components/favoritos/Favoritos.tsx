@@ -1,0 +1,96 @@
+'use client';
+
+import Link from 'next/link';
+import { startTransition, ViewTransition } from 'react';
+import { Precio } from '@/components/base/Precio';
+import { useT } from '@/components/base/Textos';
+import cuadricula from '@/components/catalogo/catalogo.module.css';
+import { Tarjeta } from '@/components/catalogo/Tarjeta';
+import { cambiar, useDemo, useMontado } from '@/lib/almacen';
+import { deConsulta, describe, precioDiseno } from '@/lib/atelier';
+import { vestido } from '@/lib/catalogo';
+import { disposicion } from '@/lib/filtros';
+import { avisar } from '@/lib/interfaz';
+import { ruta } from '@/lib/rutas';
+import e from './favoritos.module.css';
+
+export function Favoritos() {
+  const { t, lang } = useT();
+  const f = t.favoritos;
+  const montado = useMontado();
+  const favoritos = useDemo((d) => d.favoritos);
+  const disenos = useDemo((d) => d.disenos);
+  const lista = favoritos.map(vestido).filter((v) => v !== undefined);
+  const huecos = disposicion(lista.length);
+
+  if (montado && !lista.length && !disenos.length) {
+    return (
+      <div className={e.vacio}>
+        <h1 className="t-3xl">{f.vacio}</h1>
+        <p className="t-l suave">{f.vacioTexto}</p>
+        <p className="acciones">
+          <Link href={ruta(lang, 'vestidos')} className="etiqueta">{t.home.ver}</Link>
+          <Link href={ruta(lang, 'atelier')} className="hilo">{t.home.abrir}</Link>
+        </p>
+      </div>
+    );
+  }
+  const borrar = (id: string) => {
+    const antes = disenos;
+    startTransition(() => cambiar((d) => ({ ...d, disenos: d.disenos.filter((x) => x.id !== id) })));
+    avisar(f.borrado, { texto: t.comun.deshacer, alPulsar: () => cambiar((d) => ({ ...d, disenos: antes })) });
+  };
+
+  return (
+    <div className={e.todo} data-montado={montado || undefined}>
+      <header className={cuadricula.cabeza}>
+        <h1 className="t-3xl">{f.titulo}</h1>
+        <div>
+          <p className="t-l suave">{f.intro}</p>
+          {lista.length > 0 && <Link href={`${ruta(lang, 'citas')}?motivo=prueba&vestido=${lista[0]!.slug}`} className="hilo">{f.cita}</Link>}
+        </div>
+      </header>
+      {lista.length > 0 && (
+        <>
+          <p className={`nota ${e.aviso}`}>{t.comun.ilustrativas}</p>
+          <ul className={cuadricula.rejilla}>
+            {lista.map((v, i) => {
+              const h = huecos[i]!;
+              return (
+                <ViewTransition key={v.slug} default="none" update="reacomoda" enter="aparece" exit="desaparece">
+                  <li data-col={h.col} data-grande={h.grande} data-ancho={h.ancho || undefined}>
+                    <Tarjeta v={v} sizes={`(max-width: 1040px) ${h.ancho ? '92vw' : '46vw'}, ${h.col === 6 ? '46vw' : h.col === 4 ? '30vw' : '22vw'}`} />
+                  </li>
+                </ViewTransition>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      {disenos.length > 0 && (
+        <section className={e.disenos} aria-labelledby="disenos">
+          <h2 id="disenos" className="t-2xl">{f.disenos}</h2>
+          <ul>
+            {disenos.map((x) => {
+              const d = deConsulta(x.consulta);
+              const href = `${ruta(lang, 'atelier')}?${x.consulta}`;
+              return (
+                <li key={x.id}>
+                  <Link href={href} tabIndex={-1} aria-hidden="true" className={e.disenoFoto}>
+                    {x.miniatura ? <img src={x.miniatura} width={240} height={320} alt="" className="foto" /> : <span className="foto" />}
+                  </Link>
+                  <p>{describe(d, lang)}</p>
+                  <Precio n={precioDiseno(d)} nota={t.atelier.estimado} clase={e.precio} />
+                  <p className={e.enlaces}>
+                    <Link href={href} className="hilo">{f.abrir}</Link>
+                    <button type="button" className="hilo" onClick={() => borrar(x.id)}>{f.borrar}</button>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}

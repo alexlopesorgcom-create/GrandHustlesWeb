@@ -1,0 +1,12 @@
+.todo:not([data-montado]) { visibility: hidden; min-height: 60svh; }
+.aviso { margin-bottom: 1.6rem; }
+.vacio { display: grid; justify-items: start; align-content: center; gap: 1.4rem; min-height: 58svh; }
+.vacio h1 { max-width: 11ch; }
+.disenos { margin-top: var(--seccion); }
+.disenos ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 2.4rem var(--hueco); margin-top: 2rem; }
+.disenos li { display: grid; align-content: start; gap: .35rem; font-size: var(--t-s); line-height: 1.45; }
+.disenoFoto > * { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; margin-bottom: .6rem; }
+.precio { font-weight: 500; }
+.precio > :last-child { font-weight: 400; }
+.enlaces { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.todo:not(:has(ul + section, li[data-col])) .disenos { margin-top: 1rem; }

@@ -1,0 +1,17 @@
+.aviso {
+  position: fixed; inset: auto auto max(1.4rem, env(safe-area-inset-bottom)) 50%; margin: 0; translate: -50% 0;
+  width: max-content; max-width: min(34rem, calc(100vw - 2rem)); padding: .85rem 2.1rem; border: 0;
+  background: var(--negro); color: var(--marfil); font-size: var(--t-s); line-height: 1.35;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .3s, transform .5s var(--tela), overlay .5s allow-discrete, display .5s allow-discrete;
+}
+.aviso:popover-open { display: flex; align-items: center; gap: .3rem 1.6rem; opacity: 1; transform: none; }
+@starting-style { .aviso:popover-open { opacity: 0; transform: translateY(16px); } }
+.aviso::before, .aviso::after {
+  content: ''; position: absolute; top: 9px; bottom: 9px; width: 2px;
+  background: repeating-linear-gradient(180deg, var(--hilo-noche) 0 5px, transparent 5px 8px);
+}
+.aviso::before { left: 10px; }
+.aviso::after { right: 10px; }
+.aviso > * { flex: none; }
+.aviso > span { flex: 0 1 auto; }

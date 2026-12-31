@@ -1,0 +1,15 @@
+.encaje {
+  position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: var(--alto); pointer-events: none;
+  -webkit-mask: var(--encaje) 50% 100% / auto 100% repeat-x; mask: var(--encaje) 50% 100% / auto 100% repeat-x;
+}
+.medio { --alto: clamp(190px, 27vw, 430px); }
+.bajo { --alto: clamp(120px, 15vw, 240px); }
+.dia { background: var(--marfil); }
+.noche { background: var(--noche); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .encaje { animation: sube linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .bajo { animation-range: entry 0% entry 100%; }
+    @keyframes sube { from { transform: translateY(78%); } }
+  }
+}

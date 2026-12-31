@@ -1,0 +1,8 @@
+.todo { position: relative; display: grid; align-content: end; min-height: calc(100svh - var(--cinta)); padding: 16rem var(--margen) calc(var(--seccion) + clamp(110px, 14vw, 220px)); overflow: hidden; }
+.todo > div { display: grid; justify-items: start; gap: 1.4rem; }
+.todo h1 { max-width: 13ch; }
+.todo > div > :last-child { margin-top: .8rem; }
+.barra { position: absolute; top: var(--cabecera); left: 0; width: 100%; height: 460px; overflow: visible; }
+.gancho { transform-origin: 1159px 66px; animation: mece 5s var(--tela) both; }
+@keyframes mece { 0% { transform: rotate(-16deg); } 18% { transform: rotate(12deg); } 36% { transform: rotate(-8deg); } 54% { transform: rotate(5deg); } 72% { transform: rotate(-2.4deg); } 100% { transform: none; } }
+@media (max-width: 900px) { .barra { height: 300px; } }

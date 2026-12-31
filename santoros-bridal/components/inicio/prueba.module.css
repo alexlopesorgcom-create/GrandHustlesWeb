@@ -1,0 +1,18 @@
+.prueba { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; background: var(--marfil-2); }
+.lienzo { width: 100%; height: 100%; min-height: min(100svh, 60vw); aspect-ratio: auto; }
+.lienzo canvas { object-fit: cover; }
+.texto { display: grid; align-content: center; justify-items: start; gap: 1.5rem; padding: clamp(3.5rem, 7vw, 7rem) var(--margen) clamp(3.5rem, 7vw, 7rem) clamp(1.5rem, 6vw, 7rem); }
+.texto h2 { max-width: 10ch; }
+.texto > p:first-of-type { max-width: 30rem; color: var(--fg-2); }
+.grupo { width: 100%; }
+.rotulo { margin-bottom: .6rem; font: 500 var(--t-s) / 1.2 var(--sans); letter-spacing: 0; }
+.telas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 .35rem; max-width: 34rem; min-height: 100px; }
+.fila { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.2rem 3rem; width: 100%; max-width: 34rem; }
+.hilos { display: flex; gap: .4rem; margin-left: -.7rem; }
+.lados { display: flex; gap: 1.6rem; }
+@media (max-width: 860px) {
+  .prueba { grid-template-columns: minmax(0, 1fr); }
+  .lienzo { min-height: 0; height: auto; aspect-ratio: 3 / 3.7; }
+  .texto { padding: 2.2rem var(--margen) 4rem; }
+  .telas { gap: 0 .2rem; }
+}

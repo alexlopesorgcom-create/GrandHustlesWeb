@@ -1,0 +1,40 @@
+.perchero { padding-block: clamp(4rem, 8vw, 7rem) var(--seccion); }
+.cabeza { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.2rem 3rem; padding-inline: var(--margen); }
+.cabeza h2 { max-width: 11ch; }
+.lado { display: flex; align-items: center; gap: 1.6rem; }
+.flechas { display: flex; }
+.flechas button { display: grid; place-items: center; width: 48px; height: 48px; }
+@media (hover: none) { .flechas { display: none; } }
+
+.riel {
+  --vaiven: 0; position: relative; margin-top: clamp(1.8rem, 4vw, 3.4rem); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  scroll-snap-type: x proximity; scroll-padding-inline: var(--margen); cursor: grab;
+}
+.riel::-webkit-scrollbar { display: none; }
+.riel[data-arrastra] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.riel[data-arrastra] a { pointer-events: none; }
+.riel:focus-visible { outline-offset: -4px; }
+/* El hilo del que cuelga todo: tenso, de lado a lado. */
+.riel ul { position: relative; display: flex; align-items: flex-start; gap: clamp(1.4rem, 3.2vw, 3.4rem); width: max-content; padding: 2px var(--margen) 1.5rem; }
+.riel ul::before { content: ''; position: absolute; top: 2px; left: -50vw; right: -50vw; height: 1.5px; background: repeating-linear-gradient(105deg, var(--hilo) 0 3px, #e2c48a 3px 5px); }
+.riel li { flex: none; width: clamp(236px, 24vw, 350px); scroll-snap-align: start; }
+.cuelga { position: relative; padding-top: var(--hebra); transform-origin: 50% 0; transform: rotate(calc(var(--vaiven) * var(--k) * 1deg)); will-change: transform; }
+.riel li:nth-child(4n+1) { --hebra: 44px; --k: 1; }
+.riel li:nth-child(4n+2) { --hebra: 92px; --k: .8; }
+.riel li:nth-child(4n+3) { --hebra: 28px; --k: 1.12; }
+.riel li:nth-child(4n+4) { --hebra: 66px; --k: .9; }
+.gancho { position: absolute; top: 0; left: 50%; width: 1px; height: calc(var(--hebra) + 8px); background: var(--hilo); z-index: 1; }
+.gancho::before { content: ''; position: absolute; top: -4px; left: -4px; width: 7px; height: 7px; border: 1.5px solid var(--hilo); border-radius: 50%; background: var(--marfil); }
+.gancho::after { content: ''; position: absolute; bottom: -8px; left: -5px; width: 11px; height: 20px; background: linear-gradient(90deg, #8d6a32, #efd596 45%, #a67f3e); }
+.foto { display: block; }
+.marco { overflow: hidden; aspect-ratio: 3 / 4; background: #e4d6c3; }
+.marco img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--tela); }
+@media (hover: hover) { .foto:hover .marco img { transform: scale(1.03); } }
+.cuelga > button { top: calc(var(--hebra) + .4rem); }
+.cuelga h3 { margin-top: .9rem; }
+.cuelga h3 a { text-decoration: none; }
+.precio { margin-top: .25rem; font-size: var(--t-s); font-weight: 500; }
+.precio > :last-child { font-weight: 400; }
+.riel .final { align-self: center; display: grid; place-items: center; }
+.pie { padding: .4rem var(--margen) 0; }
+@media (prefers-reduced-motion: reduce) { .cuelga { transform: none; will-change: auto; } }

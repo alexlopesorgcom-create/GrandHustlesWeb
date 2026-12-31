@@ -1,0 +1,34 @@
+.seccion { padding-bottom: var(--seccion); }
+.titulo { max-width: 9ch; padding-inline: var(--margen); margin-bottom: clamp(2.5rem, 7vw, 6rem); }
+.detalle { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+.detalle + .detalle { margin-top: clamp(4rem, 9vw, 9rem); }
+.detalle:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.detalle:nth-of-type(even) .pista { order: 2; }
+.lupa { position: relative; overflow: hidden; aspect-ratio: 4 / 5; max-height: 118svh; width: 100%; background: #e4d6c3; }
+.detalle:nth-of-type(2) .lupa { aspect-ratio: 1; }
+.lupa > div { position: absolute; inset: 0; }
+.lupa img { width: 100%; height: 100%; object-fit: cover; }
+.lejos { display: none; }
+.texto { display: grid; justify-items: start; gap: 1.1rem; padding: 0 var(--margen) clamp(1rem, 4vw, 4rem) clamp(1.5rem, 5vw, 6rem); }
+.detalle:nth-of-type(even) .texto { padding: 0 clamp(1.5rem, 5vw, 6rem) clamp(1rem, 4vw, 4rem) var(--margen); }
+.texto > p:first-of-type { max-width: 25rem; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .detalle { view-timeline: --detalle block; }
+    .lejos { display: block; animation: aleja linear both; animation-timeline: --detalle; animation-range: entry 45% cover 52%; }
+    .lejos img { transform-origin: var(--origen); animation: acerca linear both; animation-timeline: --detalle; animation-range: entry 45% cover 52%; }
+    .cerca img { animation: asienta linear both; animation-timeline: --detalle; animation-range: entry 60% exit 20%; }
+    @keyframes aleja { 0%, 46% { opacity: 1; } 92%, 100% { opacity: 0; } }
+    @keyframes acerca { from { transform: scale(1); } to { transform: scale(3.1); } }
+    @keyframes asienta { from { transform: scale(1.22); } to { transform: scale(1.02); } }
+  }
+}
+
+@media (max-width: 800px) {
+  .detalle, .detalle:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .detalle:nth-of-type(even) .pista { order: 0; }
+  .detalle:nth-of-type(even) .lupa { width: 88%; margin-left: auto; }
+  .detalle:nth-of-type(3) .lupa { width: 94%; }
+  .texto, .detalle:nth-of-type(even) .texto { padding: 0 var(--margen); }
+}

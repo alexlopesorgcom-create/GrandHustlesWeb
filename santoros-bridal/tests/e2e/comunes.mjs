@@ -1,0 +1,143 @@
+import { assert, expect, prueba } from './marco.mjs';
+
+const RUTAS = ['', '/vestidos', '/vestidos/azahar', '/atelier', '/eventos', '/paquetes', '/citas', '/favoritos', '/bolsa', '/checkout', '/prototipo', '/panel', '/panel/pedidos', '/panel/citas', '/panel/inventario', '/panel/cotizaciones'];
+const MARCA = { es: 'Prototipo desarrollado por SHINOVARE', en: 'Prototype developed by SHINOVARE' };
+/** La franja se ve de verdad: está en pantalla y nada la tapa. */
+const franja = (p, texto) => p.evaluate((texto) => {
+  const n = [...document.querySelectorAll('body *')].find((x) => x.childElementCount === 0 && x.textContent.trim() === texto);
+  if (!n) return 'no está';
+  const r = n.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > innerHeight || r.width < 40) return `fuera de pantalla (${Math.round(r.top)})`;
+  const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return e === n || n.contains(e) || e?.contains(n) ? 'visible' : `tapada por ${e?.tagName}.${e?.className}`;
+}, texto);
+
+for (const lang of ['es', 'en']) for (const movil of [false, true]) {
+  prueba(`recorrido ${lang} ${movil ? 'móvil' : 'escritorio'}: identificación, títulos y sin desbordes`, async ({ p, ir }) => {
+    for (const r of RUTAS) {
+      const res = await ir(`/${lang}${r}`);
+      const donde = `/${lang}${r}`;
+      assert.equal(res.status(), 200, donde);
+      assert.equal(await p.evaluate(() => document.documentElement.lang), lang, donde);
+      await expect(p.locator('h1'), donde).toHaveCount(1);
+      assert.equal(await franja(p, MARCA[lang]), 'visible', `${donde} arriba`);
+      await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+      await p.waitForTimeout(120);
+      assert.equal(await franja(p, MARCA[lang]), 'visible', `${donde} abajo`);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${donde} se desborda a lo ancho`);
+      assert.match(await p.locator('meta[name=robots]').getAttribute('content'), /noindex/, donde);
+      const rotas = await p.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth && i.currentSrc).map((i) => i.currentSrc));
+      assert.deepEqual(rotas, [], donde);
+    }
+  }, { movil });
+}
+
+prueba('anchos de 320 a 1920 sin desbordes', async ({ p, ir }) => {
+  for (const r of ['', '/vestidos', '/vestidos/castilla', '/atelier', '/eventos', '/paquetes', '/citas', '/panel', '/panel/pedidos', '/panel/citas', '/panel/inventario']) {
+    await ir(`/es${r}`);
+    for (const w of [320, 360, 600, 768, 901, 1024, 1240, 1920]) {
+      await p.setViewportSize({ width: w, height: 800 });
+      await p.waitForTimeout(90);
+      const d = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      assert.ok(d <= 0, `/es${r} a ${w}px se desborda ${d}px`);
+    }
+  }
+});
+
+prueba('idioma: cambia la misma página y conserva filtros y datos', async ({ p, ir }) => {
+  await ir('/es/vestidos?color=vino');
+  await expect(p.getByRole('status').filter({ hasText: 'vestido' })).toHaveText('3 vestidos');
+  await p.getByRole('button', { name: 'Guardar en favoritos: Granada' }).click();
+  await p.getByRole('link', { name: 'English' }).first().click();
+  await expect(p).toHaveURL(/\/en\/vestidos\?color=vino$/);
+  await expect(p.getByRole('status').filter({ hasText: 'gown' })).toHaveText('3 gowns');
+  await expect(p.getByRole('button', { name: 'Remove from favorites: Granada' })).toHaveAttribute('aria-pressed', 'true');
+  await p.getByRole('link', { name: 'Español' }).first().click();
+  await expect(p).toHaveURL(/\/es\/vestidos\?color=vino$/);
+});
+
+prueba('direcciones sin idioma y página inexistente', async ({ p, ir }) => {
+  await ir('/');
+  await expect(p).toHaveURL(/\/es$/);
+  await ir('/vestidos/azahar');
+  await expect(p).toHaveURL(/\/es\/vestidos\/azahar$/);
+  for (const [ruta, titulo] of [['/es/no-existe', 'Esta página no está en el perchero'], ['/en/vestidos/no-existe', 'This page isn’t on the rail']]) {
+    const r = await ir(ruta);
+    assert.equal(r.status(), 404);
+    await expect(p.getByRole('heading', { level: 1 })).toHaveText(titulo);
+  }
+}, { permite: /404/ });
+
+prueba('cabeceras de seguridad', async ({ ir }) => {
+  const h = (await ir('/es')).headers();
+  assert.match(h['content-security-policy'], /default-src 'self'/);
+  assert.match(h['content-security-policy'], /form-action 'none'/);
+  assert.match(h['x-robots-tag'], /noindex/);
+  assert.equal(h['x-content-type-options'], 'nosniff');
+  assert.equal(h['x-powered-by'], undefined);
+});
+
+prueba('menú móvil: abre, atrapa el foco, cierra con Escape y navega', async ({ p, ir }) => {
+  await ir('/es');
+  const boton = p.getByRole('button', { name: 'Menú' });
+  await boton.tap();
+  const menu = p.getByRole('dialog', { name: 'Menú' });
+  await expect(menu).toBeVisible();
+  for (let i = 0; i < 14; i++) await p.keyboard.press('Tab');
+  assert.ok(await p.evaluate(() => document.activeElement === document.body || !!document.activeElement?.closest('dialog')), 'el foco salió del menú');
+  await p.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(boton).toBeFocused();
+  await boton.tap();
+  await menu.getByRole('link', { name: 'Atelier' }).tap();
+  await expect(p).toHaveURL(/\/es\/atelier$/);
+  await expect(p.getByRole('heading', { level: 1, name: 'Atelier' })).toBeVisible();
+}, { movil: true });
+
+prueba('teclado: el salto al contenido es lo primero', async ({ p, ir }) => {
+  await ir('/es/vestidos');
+  await p.keyboard.press('Tab');
+  await expect(p.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused();
+  await p.keyboard.press('Enter');
+  await p.keyboard.press('Tab');
+  assert.ok(await p.evaluate(() => !!document.activeElement?.closest('main')), 'el foco no llegó al contenido');
+});
+
+prueba('sin JavaScript el contenido se lee igual', async ({ p, ir }) => {
+  await ir('/es');
+  await expect(p.getByRole('heading', { name: 'Doce vestidos en el perchero' })).toBeVisible();
+  await ir('/es/vestidos/granada');
+  await expect(p.getByRole('heading', { level: 1, name: 'Granada' })).toBeVisible();
+  await expect(p.getByText('$2,180').first()).toBeVisible();
+  await ir('/es/vestidos');
+  assert.ok(await p.getByRole('link', { name: 'Jacaranda' }).count() > 0);
+}, { js: false });
+
+for (const movil of [false, true]) prueba(`reduced motion ${movil ? 'en móvil' : 'en escritorio'}: nada se mueve solo y todo queda a la vista`, async ({ p, ir }) => {
+  for (const r of ['', '/vestidos', '/vestidos/obsidiana', '/eventos', '/panel']) {
+    await ir(`/es${r}`);
+    const H = await p.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < H; y += 700) { await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(40); }
+    await p.waitForTimeout(400);
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `/es${r} no se desborda`);
+    const activas = await p.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.timeline === document.timeline && (a.effect?.getComputedTiming().duration ?? 0) > 50).map((a) => a.animationName ?? a.transitionProperty));
+    assert.deepEqual(activas, [], `/es${r}`);
+    const ocultos = await p.evaluate(() => [...document.querySelectorAll('main :is(h1, h2, h3, p, img)')].filter((x) => { const s = getComputedStyle(x); return x.checkVisibility() && (Number(s.opacity) < 0.5 || s.clipPath.startsWith('inset(100') ); }).map((x) => `${x.tagName} ${x.className} ${x.textContent.slice(0, 40)}`));
+    assert.deepEqual(ocultos, [], `/es${r}`);
+  }
+}, { quieto: true, movil });
+
+prueba('qué es real y qué es simulado: explica y borra los datos', async ({ p, ir, demo }) => {
+  await ir('/es/prototipo');
+  await expect(p.locator('main').getByText('1624 S Main St').first()).toBeVisible();
+  assert.deepEqual((await demo()).favoritos, ['azahar']);
+  await p.getByRole('button', { name: 'Borrar mis datos de la demo' }).click();
+  await expect(p.getByText('Datos borrados de este navegador').first()).toBeVisible();
+  assert.deepEqual((await demo()).favoritos, []);
+}, { inicio: { favoritos: ['azahar'] } });
+
+prueba('datos guardados dañados no rompen la demo', async ({ p, contexto, ir }) => {
+  await contexto.addInitScript(() => localStorage.setItem('santoros-demo-v1', '{"favoritos":'));
+  await ir('/es/favoritos');
+  await expect(p.getByRole('heading', { level: 1, name: 'Aún no hay favoritos' })).toBeVisible();
+});

@@ -1,0 +1,258 @@
+import { assert, expect, prueba } from './marco.mjs';
+
+const VESTIDO = (extra = {}) => ({ id: 'A-1', tipo: 'vestido', slug: 'granada', color: 'vino', talla: 8, cantidad: 1, precio: 2180, ...extra });
+/** Suma de un lienzo: sirve para saber si el dibujo cambió. */
+const huella = (p, sel) => p.locator(sel).first().evaluate((c) => {
+  const k = document.createElement('canvas'); k.width = 48; k.height = 48;
+  const x = k.getContext('2d', { willReadFrequently: true }); x.drawImage(c, 0, 0, 48, 48);
+  const d = x.getImageData(0, 0, 48, 48).data; let h = 0; for (let i = 0; i < d.length; i++) h = (h * 31 + d[i]) >>> 0; return h;
+});
+
+/* --- Portada --- */
+prueba('portada: el vestido gira con el arrastre, con el mando y al bajar', async ({ p, ir }) => {
+  await ir('/es');
+  const lienzo = '[data-lienzo]', mando = p.getByRole('slider', { name: 'Girar el vestido' });
+  await expect.poll(() => p.locator(lienzo).evaluate((c) => c.width), { timeout: 15000 }).not.toBe(300);
+  await p.waitForLoadState('networkidle');
+  const h0 = await huella(p, lienzo);
+  await p.mouse.move(700, 560); await p.mouse.down(); await p.mouse.move(1000, 560, { steps: 14 }); await p.mouse.up();
+  await p.waitForTimeout(1200);
+  const h1 = await huella(p, lienzo);
+  assert.notEqual(h1, h0, 'arrastrar no giró el vestido');
+  await mando.focus(); await p.keyboard.press('Home'); await p.waitForTimeout(700);
+  for (let i = 0; i < 20; i++) await p.keyboard.press('ArrowRight');
+  await expect(mando).toHaveAttribute('aria-valuetext', 'De espaldas');
+  await p.evaluate(() => { document.activeElement.blur(); scrollTo({ top: 1200, behavior: 'instant' }); });
+  await expect(p.getByRole('heading', { name: 'El paso' })).toBeVisible();
+});
+
+prueba('portada: cambiar tela e hilo redibuja el vestido y viaja al atelier', async ({ p, ir }) => {
+  await ir('/es');
+  const s = p.getByRole('region', { name: 'Cámbiale el color aquí mismo' });
+  await s.scrollIntoViewIfNeeded();
+  const visible = '[aria-labelledby=prueba] canvas[style*="visible"]';
+  await expect(p.locator(visible).first()).toBeAttached();
+  await p.waitForTimeout(700);
+  const antes = await huella(p, '[aria-labelledby=prueba] [role=img]:has(canvas) canvas');
+  await s.getByRole('radio', { name: 'Vino' }).click();
+  await expect(s.getByRole('img')).toHaveAccessibleName(/en vino/);
+  await s.getByRole('radio', { name: 'Oro', exact: true }).click();
+  await p.waitForTimeout(900);
+  assert.notEqual(await huella(p, '[aria-labelledby=prueba] [role=img]:has(canvas) canvas'), antes);
+  await s.getByRole('radio', { name: 'Vino' }).focus();
+  await p.keyboard.press('ArrowRight');
+  await expect(s.getByRole('radio', { name: 'Azul noche' })).toBeFocused();
+  await expect(s.getByRole('radio', { name: 'Azul noche' })).toBeChecked();
+  await s.getByRole('link', { name: 'Abrir el atelier' }).click();
+  await expect(p).toHaveURL(/\/es\/atelier\?.*cf=noche.*cb=oro/);
+});
+
+prueba('portada: el perchero se recorre y abre la ficha', async ({ p, ir }) => {
+  await ir('/es');
+  const r = p.getByRole('region', { name: 'Doce vestidos en el perchero' }).last();
+  await r.scrollIntoViewIfNeeded();
+  await p.getByRole('button', { name: 'Siguiente' }).first().click();
+  await expect.poll(() => r.evaluate((x) => x.scrollLeft)).toBeGreaterThan(300);
+  await r.getByRole('link', { name: 'Castilla' }).last().click();
+  await expect(p).toHaveURL(/\/es\/vestidos\/castilla$/);
+  await expect(p.getByRole('heading', { level: 1, name: 'Rosa de Castilla' })).toBeVisible();
+});
+
+/* --- Catálogo --- */
+const cuenta = (p) => p.getByRole('status').filter({ hasText: /vestido/ });
+prueba('catálogo: color, talla y estilo se combinan y quedan en la dirección', async ({ p, ir }) => {
+  await ir('/es/vestidos');
+  await expect(cuenta(p)).toHaveText('12 vestidos');
+  await p.getByRole('button', { name: 'Negro', exact: true }).click();
+  await expect(cuenta(p)).toHaveText('3 vestidos');
+  await p.getByRole('button', { name: 'Satén liso' }).click();
+  assert.ok(await p.waitForFunction(() => document.getAnimations().some((a) => a.effect?.pseudoElement?.includes('view-transition')), null, { timeout: 2000 }), 'la cuadrícula se reacomoda con animación');
+  await expect(cuenta(p)).toHaveText('2 vestidos');
+  await expect(p).toHaveURL(/color=negro&estilo=satin/);
+  await p.getByRole('group', { name: 'Talla (EE. UU.)' }).getByRole('button', { name: '10', exact: true }).click();
+  await expect(p).toHaveURL(/talla=10/);
+  await p.reload();
+  await expect(p.getByRole('button', { name: 'Negro', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(p.getByRole('button', { name: 'Satén liso' })).toHaveAttribute('aria-pressed', 'true');
+  await p.getByRole('button', { name: 'Quitar filtros' }).first().click();
+  await expect(cuenta(p)).toHaveText('12 vestidos');
+  assert.equal(new URL(p.url()).search, '');
+});
+
+prueba('catálogo: sin resultados ofrece salida y el orden por precio funciona', async ({ p, ir }) => {
+  await ir('/es/vestidos?color=fucsia&estilo=charro');
+  await expect(p.getByRole('heading', { name: 'Ningún vestido reúne esos filtros' })).toBeVisible();
+  await p.getByRole('button', { name: 'Quitar filtros' }).last().click();
+  await expect(cuenta(p)).toHaveText('12 vestidos');
+  await p.getByLabel('Ordenar').selectOption('menor');
+  await expect(p).toHaveURL(/orden=menor/);
+  const precios = async () => (await p.locator('main li').filter({ has: p.locator('h2, h3') }).allInnerTexts()).map((t) => Number(t.match(/\$([\d,]+)/)?.[1].replace(',', ''))).filter(Boolean);
+  await expect.poll(async () => (await precios())[0]).toBe(1420);
+  const l = await precios();
+  assert.deepEqual(l, [...l].sort((a, b) => a - b));
+});
+
+prueba('catálogo móvil: los filtros se abren en un panel', async ({ p, ir }) => {
+  await ir('/es/vestidos');
+  await p.getByRole('button', { name: /^Filtros/ }).tap();
+  const d = p.getByRole('dialog', { name: 'Filtros' });
+  await expect(d).toBeVisible();
+  await d.getByRole('button', { name: 'Esmeralda' }).tap();
+  await expect(d.getByRole('button', { name: 'Ver 3 vestidos' })).toBeVisible();
+  await d.getByRole('button', { name: 'Ver 3 vestidos' }).tap();
+  await expect(d).toBeHidden();
+  await expect(p.getByRole('button', { name: 'Filtros (1)' })).toBeVisible();
+}, { movil: true });
+
+/* --- Ficha --- */
+prueba('ficha: galería, visor con zoom y teclado', async ({ p, ir }) => {
+  await ir('/es/vestidos/azahar');
+  await p.getByRole('button', { name: 'De espaldas', exact: true }).click();
+  await expect(p.getByRole('button', { name: 'De espaldas', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await p.getByRole('button', { name: 'Ampliar fotografía: de espaldas' }).click();
+  const d = p.getByRole('dialog', { name: 'Azahar, de espaldas' });
+  await expect(d).toBeVisible();
+  await expect(d.getByText('3 de 5')).toBeVisible();
+  const hoja = () => d.getByRole('img').first().evaluate((i) => new DOMMatrix(getComputedStyle(i.closest('[style*="--r"]')).transform).a);
+  await p.keyboard.press('+');
+  await expect.poll(hoja).toBeGreaterThan(1.3);
+  await d.getByRole('button', { name: 'Ampliar fotografía' }).click();
+  await expect.poll(hoja).toBe(1);
+  await p.keyboard.press('ArrowRight');
+  await expect(p.getByRole('dialog', { name: 'Azahar, corpiño' })).toBeVisible();
+  await p.keyboard.press('Escape');
+  await expect(p.getByRole('dialog')).toBeHidden();
+  await expect(p.getByRole('button', { name: 'Corpiño', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
+prueba('ficha móvil: pellizco para acercar y deslizar para pasar de foto', async ({ p, contexto, ir }) => {
+  await ir('/es/vestidos/azahar');
+  await p.getByRole('button', { name: /^Ampliar fotografía/ }).tap();
+  const d = p.getByRole('dialog', { name: 'Azahar, de frente' });
+  await expect(d).toBeVisible();
+  await p.waitForTimeout(500);
+  const c = await contexto.newCDPSession(p);
+  const toque = (type, puntos) => c.send('Input.dispatchTouchEvent', { type, touchPoints: puntos.map(([x, y], id) => ({ x, y, id })) });
+  await toque('touchStart', [[170, 380], [220, 420]]);
+  for (let i = 1; i <= 8; i++) await toque('touchMove', [[170 - i * 9, 380 - i * 9], [220 + i * 9, 420 + i * 9]]);
+  await toque('touchEnd', []);
+  const k = () => d.getByRole('img').first().evaluate((i) => new DOMMatrix(getComputedStyle(i.closest('[style*="--r"]')).transform).a);
+  await expect.poll(k).toBeGreaterThan(2);
+  await d.getByRole('button', { name: 'Ampliar fotografía' }).tap();
+  await expect.poll(k).toBe(1);
+  await toque('touchStart', [[300, 400]]);
+  for (let i = 1; i <= 8; i++) await toque('touchMove', [[300 - i * 25, 400]]);
+  await toque('touchEnd', []);
+  await expect(p.getByRole('dialog', { name: 'Azahar, de perfil' })).toBeVisible();
+}, { movil: true });
+
+prueba('ficha: pide talla, avisa de la agotada y añade a la bolsa', async ({ p, ir, demo }) => {
+  await ir('/es/vestidos/azahar');
+  await p.getByRole('button', { name: 'Añadir a la bolsa' }).click();
+  await expect(p.getByRole('alert').filter({ hasText: 'Elige una talla' })).toBeVisible();
+  const cinta = p.getByRole('radiogroup', { name: 'Talla (EE. UU.)' });
+  await expect(cinta.getByRole('radio', { name: '4, Agotada' })).toHaveAttribute('aria-disabled', 'true');
+  await cinta.getByRole('radio', { name: '4, Agotada' }).click({ force: true });
+  await expect(cinta.getByRole('radio', { checked: true })).toHaveCount(0);
+  await cinta.getByRole('radio', { name: '10', exact: true }).click();
+  await p.getByRole('radio', { name: 'Rosa' }).click();
+  await expect(p).toHaveURL(/color=rosa/);
+  await expect(p.getByText('En este color solo hay vista de frente.')).toBeVisible();
+  await p.getByRole('button', { name: 'Añadir a la bolsa' }).click();
+  const b = p.getByRole('dialog', { name: 'Bolsa' });
+  await expect(b).toBeVisible();
+  await expect(b.getByText('Rosa, talla 10')).toBeVisible();
+  await b.getByRole('button', { name: 'Añadir uno: Azahar' }).click();
+  await expect(b.getByText('$3,360').first()).toBeVisible();
+  await p.keyboard.press('Escape');
+  await p.reload();
+  await expect(p.getByRole('button', { name: 'Bolsa: 2' })).toBeVisible();
+  assert.equal((await demo()).bolsa[0].cantidad, 2);
+});
+
+prueba('ficha: la guía sugiere talla en pulgadas y en centímetros', async ({ p, ir }) => {
+  await ir('/es/vestidos/candela');
+  await p.getByRole('button', { name: 'Guía de tallas' }).click();
+  const d = p.getByRole('dialog', { name: 'Encuentra tu talla' });
+  await d.getByLabel('Busto').fill('36.5');
+  await d.getByLabel('Cintura').fill('28');
+  await expect(d.getByRole('status')).toContainText('Escribe las tres medidas');
+  await d.getByLabel('Cadera').fill('39');
+  await expect(d.getByRole('status')).toContainText('Talla sugerida: 8');
+  await d.getByRole('button', { name: 'Centímetros' }).click();
+  await expect(d.getByLabel('Busto')).toHaveValue('92.7');
+  await expect(d.getByRole('status')).toContainText('Talla sugerida: 8');
+  await d.getByRole('button', { name: 'Usar la talla 8' }).click();
+  await expect(d).toBeHidden();
+  await expect(p.getByRole('radio', { name: '8', exact: true })).toBeChecked();
+});
+
+/* --- Favoritos y bolsa --- */
+prueba('favoritos: guarda, quita, deshace y lleva a la cita', async ({ p, ir }) => {
+  await ir('/es/vestidos');
+  await p.getByRole('button', { name: 'Guardar en favoritos: Nácar' }).click();
+  await p.getByRole('button', { name: 'Guardar en favoritos: Laurel' }).click();
+  await p.getByRole('link', { name: 'Favoritos: 2' }).click();
+  await expect(p.getByRole('heading', { level: 1, name: 'Favoritos' })).toBeVisible();
+  await p.getByRole('button', { name: 'Quitar de favoritos: Nácar' }).click();
+  await expect(p.getByRole('link', { name: 'Nácar' })).toHaveCount(0);
+  await p.getByRole('button', { name: 'Deshacer' }).click();
+  await expect(p.getByRole('link', { name: 'Nácar' }).first()).toBeVisible();
+  await p.getByRole('link', { name: 'Reservar cita con estos vestidos' }).click();
+  await expect(p).toHaveURL(/\/es\/citas\?motivo=prueba&vestido=/);
+});
+
+prueba('bolsa: cambia cantidades, quita y deshace', async ({ p, ir }) => {
+  await ir('/es/bolsa');
+  await expect(p.getByRole('heading', { level: 1, name: 'Bolsa' })).toBeVisible();
+  const mas = p.getByRole('button', { name: 'Añadir uno: Granada' });
+  for (let i = 0; i < 4; i++) await mas.click();
+  await expect(mas).toBeDisabled();
+  await expect(p.getByText('$10,900').first()).toBeVisible();
+  await p.getByRole('button', { name: 'Quitar: Granada' }).click();
+  await expect(p.getByRole('heading', { name: 'La bolsa está vacía' })).toBeVisible();
+  await p.getByRole('button', { name: 'Deshacer' }).click();
+  await expect(p.getByText('$10,900').first()).toBeVisible();
+}, { inicio: { bolsa: [VESTIDO()] } });
+
+/* --- Pago simulado --- */
+prueba('pago: recorre los tres pasos, no cobra y deja el pedido en el panel', async ({ p, ir, demo }) => {
+  await ir('/es/checkout');
+  await p.getByRole('button', { name: 'Continuar' }).first().click();
+  await expect(p.getByRole('alert').filter({ hasText: 'Escribe un nombre.' })).toBeVisible();
+  await expect(p.getByLabel('Nombre')).toBeFocused();
+  await p.getByLabel('Nombre').fill('Prueba');
+  await p.getByLabel('Correo').fill('sin-arroba');
+  await p.keyboard.press('Enter');
+  await expect(p.getByText('Escribe un correo con el formato')).toBeVisible();
+  await p.getByRole('button', { name: 'Usar datos de ejemplo' }).click();
+  await p.getByRole('button', { name: 'Continuar' }).first().click();
+  await expect(p.getByRole('heading', { name: /^Entrega/ })).toBeFocused();
+  await p.getByText('Envío a domicilio').first().click();
+  const resumen = p.getByRole('complementary', { name: 'Resumen' });
+  await expect(resumen).toContainText('$2,225');
+  await p.getByRole('button', { name: 'Continuar' }).last().click();
+  assert.equal(await p.locator('main input:not([type=radio])').evaluateAll((l) => l.filter((x) => /card|cvc|tarjeta/i.test(x.id + x.name + x.autocomplete)).length), 0, 'no debe haber campos de tarjeta');
+  await p.getByText('Apartar con 30 %').click();
+  await expect(resumen).toContainText('$668');
+  await p.getByRole('button', { name: 'Completar compra de demostración' }).click();
+  await expect(p.getByRole('heading', { level: 1, name: 'Compra de demostración completada' })).toBeVisible({ timeout: 8000 });
+  await expect(p.getByText('No se hizo ningún cobro')).toBeVisible();
+  const d = await demo();
+  assert.equal(d.bolsa.length, 0);
+  assert.equal(d.pedidos[0].total, 2225);
+  await p.getByRole('link', { name: 'Verlo en el panel' }).click();
+  await expect(p.getByRole('button', { name: d.pedidos[0].id })).toBeVisible();
+  await expect(p.getByText('Hecho en esta demo')).toBeVisible();
+}, { inicio: { bolsa: [VESTIDO()] } });
+
+prueba('pago móvil: con datos de ejemplo y sin bolsa', async ({ p, ir }) => {
+  await ir('/es/checkout');
+  await p.getByRole('button', { name: 'Usar datos de ejemplo' }).tap();
+  await p.getByRole('button', { name: 'Continuar' }).first().tap();
+  await p.getByRole('button', { name: 'Continuar' }).last().tap();
+  await p.getByRole('button', { name: 'Completar compra de demostración' }).tap();
+  await expect(p.getByRole('heading', { level: 1, name: 'Compra de demostración completada' })).toBeVisible({ timeout: 8000 });
+  await ir('/es/checkout');
+  await expect(p.getByRole('heading', { level: 1, name: 'No hay nada por pagar' })).toBeVisible();
+}, { movil: true, inicio: { bolsa: [VESTIDO({ cantidad: 2 })] } });

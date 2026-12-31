@@ -1,0 +1,85 @@
+.pagina { padding: calc(var(--cabecera) + clamp(2rem, 5vw, 4.5rem)) var(--margen) calc(var(--seccion) + clamp(110px, 14vw, 220px)); }
+.cabeza { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 1.2rem 2rem; }
+.cabeza > div { display: grid; gap: .8rem; max-width: 28rem; }
+.rejilla { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 4fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; margin-top: clamp(2.5rem, 6vw, 5.5rem); }
+.pasos { display: grid; gap: clamp(2.6rem, 5vw, 4.4rem); }
+.pasos legend { margin-bottom: 1.1rem; }
+.pasos fieldset > :global(.nota) { margin-top: .9rem; }
+.pasos :global(.error) { margin-top: .7rem; font-weight: 500; }
+
+.motivos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.4rem; }
+.motivo { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; padding: 1rem 0; border-top: 1px solid var(--fg); cursor: pointer; }
+.motivo b { display: block; font: 400 1.35rem / 1.15 var(--serif); }
+.cruz { position: relative; display: grid; place-items: center; width: 24px; height: 24px; outline: 1px solid var(--fg); outline-offset: -1px; transition: background-color .25s; }
+.cruz svg { position: static; width: 18px; height: 18px; }
+.motivo:has(:checked) .cruz { background: #1c1612; }
+.motivo:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+.calendario { max-width: 40rem; }
+.mes { display: flex; align-items: center; margin-bottom: .6rem; }
+.mes p { flex: 1; }
+.mes p::first-letter { text-transform: uppercase; }
+.mes button { display: grid; place-items: center; width: 48px; height: 48px; }
+.mes button:disabled { opacity: .25; }
+.calendario table { table-layout: fixed; }
+.calendario th { padding: .4rem 0; font-size: var(--t-nota); font-weight: 400; color: var(--fg-2); text-align: center; }
+.calendario td { padding: 0; border-top: 1px solid var(--linea); }
+.calendario td button { display: grid; justify-items: center; align-content: center; gap: .3rem; width: 100%; height: clamp(54px, 5.4vw, 72px); font: 400 1.4rem / 1 var(--serif); font-variant-numeric: lining-nums; transition: background-color .25s, color .25s; }
+.calendario td i { display: block; height: 7px; width: calc(var(--n) * 5px - 3px); background: repeating-linear-gradient(90deg, var(--hilo) 0 2px, transparent 2px 5px); }
+.calendario td button:disabled { color: rgb(28 22 18 / .42); }
+.calendario td button:disabled i { visibility: hidden; }
+.calendario td button:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .calendario td button:not(:disabled):hover { background: rgb(166 127 62 / .14); } }
+.calendario td button[aria-pressed='true'] { background: #1c1612; color: var(--marfil); }
+.calendario td button[aria-pressed='true'] i { background: repeating-linear-gradient(90deg, var(--hilo-noche) 0 2px, transparent 2px 5px); }
+.reserva { height: 30rem; }
+
+.horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 1px; max-width: 40rem; }
+.horas label { position: relative; display: grid; place-items: center; min-height: 54px; cursor: pointer; font: 400 1.25rem / 1 var(--serif); box-shadow: 0 0 0 .5px var(--linea); transition: background-color .25s, color .25s; }
+.horas label:has(:checked) { background: #1c1612; color: var(--marfil); }
+.horas label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 3px; z-index: 1; }
+.horas label[data-no] { cursor: not-allowed; color: rgb(28 22 18 / .5); }
+.horas label[data-no] span { text-decoration: line-through; text-decoration-thickness: 1px; }
+.horas[data-espera] label { color: var(--fg-2); }
+.horas[data-espera] label span { text-decoration: none; }
+.horas[data-espera] { margin-top: .8rem; }
+@media (hover: hover) { .horas label:not([data-no]):not(:has(:checked)):hover { background: rgb(166 127 62 / .14); } }
+
+.privado { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1.5rem; max-width: 44rem; margin-top: -.4rem; margin-bottom: 1.2rem; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; max-width: 44rem; }
+
+/* Boleto de la visita: papel con borde troquelado. */
+.boleto {
+  --r: 6px; position: sticky; top: calc(var(--cinta) + var(--cabecera) + 1rem); overflow: hidden; background: #fffaf0; padding-block: 10px;
+  -webkit-mask: radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + .5px)) 50% 0 / 20px 51% repeat-x, radial-gradient(circle at 50% 100%, #0000 var(--r), #000 calc(var(--r) + .5px)) 50% 100% / 20px 51% repeat-x;
+  mask: radial-gradient(circle at 50% 0, #0000 var(--r), #000 calc(var(--r) + .5px)) 50% 0 / 20px 51% repeat-x, radial-gradient(circle at 50% 100%, #0000 var(--r), #000 calc(var(--r) + .5px)) 50% 100% / 20px 51% repeat-x;
+}
+.boletoFoto { height: 210px; margin: 0; overflow: hidden; }
+.boletoFoto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.boletoTexto { display: grid; gap: .8rem; padding: 1.6rem 1.7rem 1.4rem; }
+.boleto dl { display: grid; gap: .7rem; padding-block: 1rem; border-block: 1px dashed var(--hilo); }
+.boleto dl > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .6rem; }
+.boleto dt { font-size: var(--t-nota); color: var(--fg-2); padding-top: .15rem; }
+.boleto dd { margin: 0; font: 400 1.15rem / 1.25 var(--serif); }
+.boleto button { width: 100%; margin-top: .3rem; }
+
+.tuyas { margin-top: var(--seccion); }
+.tuyas ul { margin-top: 1rem; }
+.tuyas li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: baseline; gap: .3rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--linea); }
+.tuyas li > :first-child::first-letter { text-transform: uppercase; }
+
+.lista { display: grid; gap: 1.5rem; min-height: 60svh; align-content: center; }
+.lista h1 { max-width: 13ch; outline: none; }
+.lista p { max-width: 38rem; }
+.lista :global(.acciones) { margin-top: 1rem; max-width: none; }
+
+@media (max-width: 900px) {
+  .cabeza, .rejilla { grid-template-columns: minmax(0, 1fr); }
+  .motivos { grid-template-columns: minmax(0, 1fr); }
+  .motivo:last-child { border-bottom: 1px solid var(--fg); }
+  .boleto { position: static; }
+  .boletoFoto { height: 170px; }
+  .campos { grid-template-columns: minmax(0, 1fr); }
+  .tuyas li { grid-template-columns: minmax(0, 1fr) auto; }
+  .tuyas li > :nth-child(2) { grid-row: 2; }
+}

@@ -1,0 +1,15 @@
+.visita { padding: clamp(4rem, 9vw, 9rem) var(--margen) calc(var(--seccion) + clamp(120px, 15vw, 240px)); }
+.visita > h2 { max-width: 8ch; }
+.rejilla { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 6vw, 7rem); margin-top: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.lugar { font-style: normal; display: grid; gap: 1.6rem; }
+.direccion { font-size: clamp(2.15rem, 1.2rem + 3.6vw, 4.6rem); white-space: nowrap; }
+.cita { display: grid; justify-items: start; gap: 1.5rem; }
+.dias { width: 100%; }
+.dias li { border-top: 1px solid var(--linea); }
+.dias li:last-child { border-bottom: 1px solid var(--linea); }
+.dias a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 56px; padding: .85rem 0; text-decoration: none; transition: padding .5s var(--tela), background-color .3s; }
+.dias a > :first-child { text-transform: none; }
+.dias a > :first-child::first-letter { text-transform: uppercase; }
+@media (hover: hover) { .dias a:hover { padding-inline: 1rem; background: rgb(166 127 62 / .1); } }
+.hueco { height: 57px; }
+@media (max-width: 800px) { .rejilla { grid-template-columns: minmax(0, 1fr); } }

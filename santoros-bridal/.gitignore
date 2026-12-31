@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.vercel
+.env*
+next-env.d.ts
+*.tsbuildinfo
+tests/e2e/salida
+tools/cgi/venv
+tools/cgi/fin
+tools/cgi/tex
+tools/cgi/out
+__pycache__

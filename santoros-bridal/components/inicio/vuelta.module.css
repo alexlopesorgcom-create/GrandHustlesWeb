@@ -1,0 +1,141 @@
+.vuelta { --p: 0; position: relative; height: 360svh; margin-top: 0; }
+.escena {
+  --h: calc(100svh - var(--cinta));
+  --w: min(100vw, 172svh);
+  --suelo: 0px;
+  position: sticky; top: var(--cinta); height: var(--h); overflow: clip; background: #0a0706; isolation: isolate;
+}
+
+/* --- Capas, de atrás hacia delante --- */
+.salon { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.escena::before {
+  content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none;
+  background: linear-gradient(rgb(10 7 6 / .82), transparent 24%), linear-gradient(to top, rgb(10 7 6 / .78), transparent 30%);
+}
+.titulo {
+  position: absolute; z-index: 2; inset: auto 0 auto 0; top: calc(var(--h) - var(--w) / 1.6 * .735);
+  color: var(--marfil); text-align: center; letter-spacing: -.045em;
+  transform: translateY(calc(var(--p) * -9vh));
+  opacity: calc(1 - max(0, var(--p) - .06) * 5);
+}
+.palabra { display: block; font-size: min(19.5vw, 36svh); line-height: .74; white-space: nowrap; }
+.antes, .despues { position: absolute; font-size: clamp(1.3rem, 2.6vw, 2.9rem); font-style: italic; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.antes { left: 3.2vw; bottom: calc(100% + .5em); }
+.despues { right: 3.2vw; top: calc(100% + 1.15em); }
+.ene { position: relative; display: inline-block; }
+.hebra { position: absolute; left: 50%; top: -.02em; width: 10em; height: 1.2em; max-width: none; margin-left: -6.2em; margin-top: -.47em; overflow: visible; fill: none; }
+.hiloIda, .hiloVuelta { stroke: #d8b573; stroke-width: 1.05; stroke-linecap: round; stroke-dasharray: 1; vector-effect: none; }
+.hiloIda { animation: enhebra 1.5s .15s var(--corte) both; }
+.tilde { animation: borda .8s 1.35s ease-in-out both; }
+.hiloVuelta { animation: enhebra 1.1s 2s var(--tela) both; }
+@keyframes enhebra { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes borda { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+
+.marco { position: absolute; z-index: 3; left: 50%; bottom: var(--suelo); width: var(--w); aspect-ratio: 1.6; translate: -50% 0; pointer-events: none; }
+.marco::before { content: ''; position: absolute; left: 24%; right: 24%; bottom: 3.5%; height: 9%; background: radial-gradient(closest-side, rgb(4 2 1 / .85), transparent); }
+.frente, .lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lienzo { opacity: 0; }
+.frente { z-index: 1; transition: opacity .12s linear; }
+
+.agarre { position: absolute; z-index: 4; left: 50%; bottom: var(--suelo); width: min(100%, calc(var(--w) * .52)); height: calc(var(--w) / 1.6 * .82); translate: -50% 0; touch-action: pan-y; cursor: grab; }
+.agarre[data-activo] { cursor: grabbing; }
+
+/* --- Textos --- */
+.entrada, .actos li { position: absolute; z-index: 5; width: min(19.5rem, 23.5vw); transition: opacity .5s, translate .8s var(--tela), visibility .5s; }
+.entrada { left: var(--margen); bottom: clamp(4rem, 12svh, 8.5rem); display: grid; gap: 1.5rem; }
+.entrada p { font: 400 var(--t-l) / 1.28 var(--serif); }
+.actos li { bottom: clamp(4rem, 16svh, 11rem); visibility: hidden; opacity: 0; translate: 0 26px; display: grid; gap: .6rem; }
+.actos li p { color: #d9ccb8; font-size: var(--t-s); }
+.actos li:nth-child(odd) { left: var(--margen); }
+.actos li:nth-child(even) { right: var(--margen); }
+.vuelta:not([data-acto='0']) .entrada { visibility: hidden; opacity: 0; translate: 0 -20px; }
+.vuelta[data-acto='1'] li:nth-child(1), .vuelta[data-acto='2'] li:nth-child(2), .vuelta[data-acto='3'] li:nth-child(3) { visibility: visible; opacity: 1; translate: 0; transition-delay: .12s; }
+
+.mando { position: absolute; z-index: 6; right: var(--margen); bottom: 1.5rem; display: grid; justify-items: end; gap: .1rem; width: min(17rem, 40vw); font-size: var(--t-nota); color: #cdbfa9; transition: opacity .4s; }
+.mando input { width: 100%; height: 36px; margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
+.mando input::-webkit-slider-runnable-track { height: 10px; background: var(--hilo-noche); -webkit-mask: var(--onda) 0 50% / 32px 8px repeat-x; mask: var(--onda) 0 50% / 32px 8px repeat-x; }
+.mando input::-moz-range-track { height: 1px; background: var(--hilo-noche); }
+.mando input::-webkit-slider-thumb { appearance: none; width: 10px; height: 28px; margin-top: -9px; background: var(--marfil); border: 0; border-radius: 0; }
+.mando input::-moz-range-thumb { width: 10px; height: 28px; background: var(--marfil); border: 0; border-radius: 0; }
+/* La máscara del carril también recorta el pomo en WebKit: el pomo se dibuja aparte. */
+@supports selector(input::-webkit-slider-thumb) {
+  .mando input::-webkit-slider-runnable-track { -webkit-mask: none; mask: none; height: 1px; }
+  .mando input::-webkit-slider-thumb { margin-top: -14px; }
+}
+.lugar { position: absolute; z-index: 5; left: var(--margen); bottom: 1.5rem; display: flex; gap: 1.6rem; font-size: var(--t-nota); color: #cdbfa9; transition: opacity .4s; }
+
+/* Al final, el encaje sube y la noche se vuelve día. */
+.encaje {
+  --sube: clamp(0, (var(--p) - .84) * 7, 1);
+  position: absolute; z-index: 7; inset: auto 0 -1px 0; height: clamp(190px, 27vw, 430px); background: var(--marfil); pointer-events: none;
+  -webkit-mask: var(--encaje) 50% 100% / auto 100% repeat-x; mask: var(--encaje) 50% 100% / auto 100% repeat-x;
+  clip-path: inset(calc((1 - var(--sube)) * 100%) 0 0 0);
+}
+.vuelta[data-acto='4'] :is(.mando, .lugar) { opacity: 0; pointer-events: none; }
+
+/* --- Vertical: el vestido al centro, la palabra en dos renglones y el texto sobre el piso --- */
+@media (max-aspect-ratio: 4/5) {
+  .escena { --w: min(196vw, 108svh); --suelo: calc(var(--h) * .225); }
+  .salon { inset: auto auto calc(var(--suelo) - var(--w) * .2625) 50%; width: calc(var(--w) * .72); height: calc(var(--w) * 1.125); max-width: none; translate: -50% 0; }
+  .escena::before { background: linear-gradient(rgb(10 7 6 / .78), rgb(10 7 6 / .3) 22%, transparent 48%), linear-gradient(to top, rgb(10 7 6 / .96) 14%, rgb(10 7 6 / .55) 30%, transparent 44%); }
+  .titulo { top: calc(var(--cabecera) + 1.2svh); }
+  .palabra { font-size: min(33vw, 21svh); line-height: .79; }
+  .mitad { display: block; }
+  .mitad:first-child { margin-left: -.06em; }
+  .antes { position: static; display: block; font-size: 1.35rem; margin-bottom: .1rem; }
+  .despues { display: none; }
+  .entrada, .actos li { left: var(--margen); right: var(--margen); width: auto; }
+  .actos li:nth-child(n) { left: var(--margen); right: var(--margen); }
+  .entrada { bottom: max(3.4rem, env(safe-area-inset-bottom)); gap: .9rem; }
+  .entrada p { font-size: 1.22rem; max-width: 24rem; }
+  .entrada .acciones, .entrada > :last-child { gap: .8rem 1.5rem; flex-wrap: nowrap; }
+  .actos li { bottom: 4rem; gap: .35rem; }
+  .actos li p { max-width: 26rem; }
+  .mando { left: var(--margen); right: var(--margen); bottom: .5rem; width: auto; display: flex; align-items: center; gap: 1rem; }
+  .mando span { flex: none; }
+  .lugar { display: none; }
+}
+@media (max-width: 380px) { .mando span { display: none; } }
+
+/* Pantallas anchas y bajas (portátiles, ventanas a media altura): el texto necesita su sitio. */
+@media (max-height: 780px) and (min-aspect-ratio: 4/5) {
+  .antes { font-size: 1.5rem; bottom: calc(100% + .2em); }
+  .entrada { bottom: 3.4rem; gap: 1rem; }
+  .entrada p { font-size: 1.2rem; }
+}
+/* Teléfono acostado: queda el gesto principal y el vestido entero bajo la cabecera. */
+@media (max-height: 500px) and (min-aspect-ratio: 4/5) {
+  .escena { --w: min(100vw, 140svh); }
+  .palabra { font-size: min(19.5vw, 30svh); }
+  .antes, .entrada p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .despues { font-size: 1.2rem; top: calc(100% + .7em); }
+  .entrada { bottom: 2.1rem; width: auto; }
+  .entrada > :last-child { display: grid; justify-items: start; gap: .35rem; }
+  .entrada :global(.etiqueta) { min-height: 44px; padding-block: 0; }
+  .actos li { bottom: 2.7rem; width: 28vw; gap: .2rem; }
+  .lugar { bottom: .55rem; }
+  .lugar span:first-child, .mando span { display: none; }
+  .mando { bottom: .6rem; width: min(12rem, 26vw); }
+}
+
+/* --- Sin movimiento: una sola escena; los tres textos quedan debajo, a la vista --- */
+@media (prefers-reduced-motion: reduce) {
+  .vuelta { height: auto; }
+  .escena { position: relative; top: 0; height: auto; min-height: var(--h); padding-top: var(--h); }
+  .salon, .marco, .agarre { bottom: auto; }
+  .salon { top: 0; height: var(--h); }
+  .escena::before { inset: 0 0 auto; height: var(--h); }
+  .marco { top: calc(var(--h) - var(--suelo) - var(--w) / 1.6); }
+  .agarre { top: calc(var(--h) - var(--suelo) - var(--w) / 1.6 * .82); }
+  .entrada, .mando, .lugar { bottom: auto; }
+  .entrada { top: calc(var(--h) - clamp(4rem, 12svh, 8.5rem)); transform: translateY(-100%); }
+  .mando, .lugar { top: calc(var(--h) - 1.5rem); transform: translateY(-100%); }
+  .actos { position: relative; z-index: 5; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem 3rem; padding: 3rem var(--margen) clamp(230px, 31vw, 480px); }
+  .actos li { position: static; visibility: visible; opacity: 1; translate: 0; width: auto; align-content: start; }
+  .encaje { clip-path: none; }
+  .frente { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 4/5) {
+  .salon { top: calc(var(--h) - var(--suelo) - var(--w) * .8625); height: calc(var(--w) * 1.125); clip-path: inset(0 0 calc(var(--w) * .2625 - var(--suelo)) 0); }
+  .entrada { top: calc(var(--h) - 3.4rem); }
+}

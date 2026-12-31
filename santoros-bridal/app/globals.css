@@ -1,0 +1,254 @@
+/*
+ * Santoro's Bridal, prototipo de SHINOVARE.
+ * De día se elige, de noche se baila: dos tonos (dia y noche) sobre los mismos roles.
+ * El dorado solo existe como hilo: líneas y puntadas, nunca rellenos.
+ */
+@layer base, piezas;
+
+:root {
+  --marfil: #f5eee2;
+  --marfil-2: #ebdfcd;
+  --champan: #dcc7a5;
+  --lino: #cdbda6;
+  --negro: #120e0b;
+  --noche: #0b0807;
+  --tinta: #1c1612;
+  --tinta-2: #5d5044;
+  --hilo-dia: #a67f3e;
+  --hilo-noche: #d8b573;
+  --alerta: #8c1c2c;
+
+  --serif: var(--fuente-serif), 'Hoefler Text', 'Baskerville', 'Times New Roman', serif;
+  --sans: var(--fuente-sans), 'Helvetica Neue', Arial, sans-serif;
+
+  --t-nota: .8125rem;
+  --t-s: .9375rem;
+  --t-m: 1.0625rem;
+  --t-l: clamp(1.25rem, 1.12rem + .55vw, 1.6rem);
+  --t-xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.7rem);
+  --t-2xl: clamp(2.6rem, 1.7rem + 3.9vw, 5.6rem);
+  --t-3xl: clamp(3.6rem, 1.6rem + 9vw, 10.5rem);
+
+  --cinta: 34px;
+  --cabecera: 72px;
+  --margen: clamp(1.25rem, 4.6vw, 5.5rem);
+  --seccion: clamp(5.5rem, 12vw, 11rem);
+  --hueco: clamp(1rem, 1.9vw, 2rem);
+
+  --tela: cubic-bezier(.2, .75, .15, 1);
+  --corte: cubic-bezier(.65, 0, .1, 1);
+
+  --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 8'%3E%3Cpath d='M0 4c4-3.4 8-3.4 16 0s12 3.4 16 0' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E");
+  --encaje: url('/img/encaje.webp');
+}
+
+:root,
+[data-tono='dia'] {
+  --bg: var(--marfil);
+  --bg-2: var(--marfil-2);
+  --fg: var(--tinta);
+  --fg-2: var(--tinta-2);
+  --linea: rgb(28 22 18 / .17);
+  --hilo: var(--hilo-dia);
+  --etq: var(--negro);
+  --etq-texto: var(--marfil);
+  --etq-hilo: var(--hilo-noche);
+  color-scheme: light;
+}
+[data-tono='noche'] {
+  --bg: var(--noche);
+  --bg-2: #18120e;
+  --fg: var(--marfil);
+  --fg-2: #c0b29d;
+  --linea: rgb(245 238 226 / .2);
+  --hilo: var(--hilo-noche);
+  --etq: var(--marfil);
+  --etq-texto: var(--tinta);
+  --etq-hilo: var(--hilo-dia);
+  color-scheme: dark;
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--cinta) + var(--cabecera) + 1rem);
+    background: var(--marfil);
+  }
+  html:has(main[data-tono='noche']) { background: var(--noche); }
+  html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+  body {
+    font: 400 var(--t-m) / 1.55 var(--sans);
+    color: var(--fg);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+    text-rendering: optimizeLegibility;
+  }
+  [data-tono] { color: var(--fg); background-color: var(--bg); }
+  img, svg, canvas { display: block; max-width: 100%; }
+  picture { display: contents; }
+  source { display: none; }
+  img { height: auto; }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.02; letter-spacing: -.018em; text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  ul, ol { padding: 0; list-style: none; }
+  a[href^='tel:'] { white-space: nowrap; }
+  a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  fieldset { min-width: 0; padding: 0; border: 0; }
+  legend { padding: 0; }
+  dialog { color: var(--fg); }
+  table { border-collapse: collapse; width: 100%; }
+  th { font-weight: 500; text-align: start; }
+  hr { border: 0; border-top: 1px solid var(--linea); }
+  ::selection { background: var(--champan); color: var(--tinta); }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  main:focus { outline: none; }
+  [hidden] { display: none !important; }
+}
+
+@layer piezas {
+  .oculto-visual {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .salto {
+    position: fixed; z-index: 300; top: 6px; left: 6px; padding: .7rem 1.1rem;
+    background: var(--marfil); color: var(--tinta); transform: translateY(-300%);
+  }
+  .salto:focus { transform: none; }
+
+  .t-3xl { font: 400 var(--t-3xl) / .9 var(--serif); letter-spacing: -.035em; }
+  .t-2xl { font: 400 var(--t-2xl) / .98 var(--serif); letter-spacing: -.026em; }
+  .t-xl { font: 400 var(--t-xl) / 1.05 var(--serif); letter-spacing: -.016em; }
+  .t-l { font: 400 var(--t-l) / 1.32 var(--serif); letter-spacing: -.004em; }
+  .t-s { font-size: var(--t-s); line-height: 1.5; }
+  .nota { font-size: var(--t-nota); line-height: 1.45; color: var(--fg-2); }
+  .suave { color: var(--fg-2); }
+  .cifra { font-variant-numeric: lining-nums tabular-nums; }
+
+  .margen { padding-inline: var(--margen); }
+  .seccion { padding-block: var(--seccion); }
+
+  /* Botón principal: etiqueta tejida, cosida por los extremos. */
+  .etiqueta {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+    min-height: 52px; padding: .85rem 2.3rem; max-width: 100%;
+    font: 500 var(--t-s) / 1.2 var(--sans); text-align: center; text-decoration: none;
+    color: var(--etq-texto);
+    background:
+      linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .16) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat,
+      repeating-linear-gradient(90deg, rgb(127 116 100 / .13) 0 1px, transparent 1px 3px),
+      var(--etq);
+    transition: background-position .9s var(--tela), transform .25s var(--tela), opacity .2s;
+  }
+  .etiqueta::before, .etiqueta::after {
+    content: ''; position: absolute; top: 10px; bottom: 10px; width: 2px;
+    background: repeating-linear-gradient(180deg, var(--etq-hilo) 0 5px, transparent 5px 8px) 0 0 / 100% 32px;
+    transition: background-position .6s var(--tela);
+  }
+  .etiqueta::before { left: 11px; }
+  .etiqueta::after { right: 11px; }
+  .etiqueta:active { transform: scale(.985); }
+  .etiqueta:disabled, .etiqueta[aria-disabled='true'] { opacity: .45; }
+  @media (hover: hover) {
+    .etiqueta:not(:disabled):hover { background-position: -30% 0, 0 0, 0 0; }
+    .etiqueta:not(:disabled):hover::before { background-position: 0 16px; }
+    .etiqueta:not(:disabled):hover::after { background-position: 0 -16px; }
+  }
+
+  /* Enlace secundario: hilo tenso que se ondula al pasar. */
+  .hilo {
+    position: relative; display: inline-block; padding-block: .5em .45em;
+    font: 500 var(--t-s) / 1.25 var(--sans); text-decoration: none; color: var(--fg);
+  }
+  .hilo::before, .hilo::after { content: ''; position: absolute; left: 0; right: 0; background: var(--hilo); }
+  .hilo::before { bottom: .12em; height: 1px; transform-origin: 100% 0; transition: transform .55s var(--tela); }
+  .hilo::after {
+    bottom: calc(.12em - 4px); height: 8px;
+    -webkit-mask: var(--onda) 0 50% / 32px 8px repeat-x; mask: var(--onda) 0 50% / 32px 8px repeat-x;
+    clip-path: inset(0 100% 0 0); transition: clip-path .55s var(--tela);
+  }
+  @media (hover: hover) {
+    .hilo:hover::before { transform: scaleX(0); }
+    .hilo:hover::after { clip-path: inset(0); }
+  }
+  .hilo[aria-current='page']::before, .hilo[aria-pressed='true']::before { transform: scaleX(0); }
+  .hilo[aria-current='page']::after, .hilo[aria-pressed='true']::after { clip-path: inset(0); }
+
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+
+  /* Campo de texto: una línea, como en una libreta de medidas. */
+  .campo { display: grid; gap: .15rem; }
+  .campo > label, .campo > .rotulo { font-size: var(--t-nota); color: var(--fg-2); }
+  .campo > input, .campo > textarea, .campo > select {
+    width: 100%; min-height: 48px; padding: .55rem 0; border: 0; border-bottom: 1px solid var(--fg); border-radius: 0;
+    background: transparent; font: 400 1.25rem / 1.4 var(--serif); appearance: none;
+  }
+  .campo > select {
+    padding-right: 1.6rem; cursor: pointer;
+    background: no-repeat right .2rem center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%238a6c3a' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+  .campo > select option { font-family: var(--sans); font-size: 1rem; color: #1c1612; background: #f5eee2; }
+  .campo > textarea { min-height: 5rem; resize: vertical; }
+  .campo > :is(input, textarea, select):focus-visible { outline: none; border-bottom-color: var(--hilo); box-shadow: 0 1px 0 0 var(--hilo); }
+  .campo > [aria-invalid='true'] { border-bottom-color: var(--alerta); }
+  .error { font-size: var(--t-nota); color: var(--alerta); }
+  [data-tono='noche'] .error { color: #f0a7a7; }
+
+  /* Fotografías: el fondo del estudio mientras cargan. */
+  .foto { background: #e4d6c3; }
+  .foto-noche { background: #17110d; }
+}
+
+/* --- Transiciones entre páginas --------------------------------------- */
+@view-transition { navigation: auto; }
+
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--tela); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+/* La fotografía viaja de la tarjeta a la ficha y vuelve. */
+::view-transition-group(.vestido) { animation-duration: .85s; animation-timing-function: var(--tela); }
+::view-transition-image-pair(.vestido) { overflow: hidden; isolation: isolate; }
+::view-transition-old(.vestido), ::view-transition-new(.vestido) { height: 100%; width: 100%; object-fit: cover; animation-duration: .6s; }
+
+/* La página sale hacia arriba; la nueva se descubre como una tela que se recoge. */
+::view-transition-old(.pagina-sale) { animation: sale .42s var(--corte) both; }
+::view-transition-new(.pagina-entra) { animation: entra .8s .12s var(--tela) both; }
+@keyframes sale { to { opacity: 0; translate: 0 -18px; } }
+@keyframes entra { from { opacity: 0; translate: 0 34px; } }
+
+/* Las tarjetas se reacomodan al filtrar. */
+::view-transition-group(.reacomoda) { animation-duration: .7s; animation-timing-function: var(--tela); }
+::view-transition-new(.aparece) { animation: aparece .6s .12s var(--tela) both; }
+::view-transition-old(.desaparece) { animation: desaparece .25s ease-in both; }
+@keyframes aparece { from { opacity: 0; scale: .94; } }
+@keyframes desaparece { to { opacity: 0; scale: .97; } }
+
+/* La franja y la cabecera no participan: siempre están ahí. */
+::view-transition-group(cinta) { z-index: 100; animation: none; }
+::view-transition-group(cabecera) { z-index: 90; animation: none; }
+::view-transition-old(cinta), ::view-transition-old(cabecera) { display: none; }
+::view-transition-new(cinta), ::view-transition-new(cabecera) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@media (forced-colors: active) {
+  .etiqueta { border: 1px solid ButtonText; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; }
+  /* Con una hoja preparada para imprimir, solo sale ella y la identificación del prototipo. */
+  body:has([data-imprime]) :is(header, footer, dialog, [data-no-imprime]) { display: none !important; }
+  body:has([data-imprime]) main { padding: 0 !important; background: #fff !important; }
+}

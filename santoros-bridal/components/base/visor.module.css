@@ -1,0 +1,18 @@
+.visor { display: flex; flex-direction: column; height: 100%; }
+.mesa { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; user-select: none; }
+.mesa[data-acercada] { cursor: grab; }
+.mesa[data-acercada]:active { cursor: grabbing; }
+/* La hoja ocupa lo máximo posible sin recortar la fotografía. */
+.hoja { --alto: calc(100dvh - var(--cinta) - 96px); width: min(100vw, calc(var(--alto) * var(--r))); aspect-ratio: var(--r); will-change: transform; animation: abre .55s var(--tela); }
+@keyframes abre { from { opacity: 0; scale: .97; } }
+.hoja img { width: 100%; height: 100%; object-fit: cover; }
+.pie { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; min-height: 96px; padding: .8rem var(--margen) max(.8rem, env(safe-area-inset-bottom)); }
+.texto { min-width: 0; }
+.texto > :nth-child(2):not(:last-child) { max-width: 62ch; }
+.mandos { display: flex; align-items: center; flex: none; }
+.mandos > button { display: grid; place-items: center; width: 48px; height: 48px; }
+@media (max-width: 700px) {
+  .hoja { --alto: calc(100dvh - var(--cinta) - 190px); }
+  .pie { flex-direction: column; align-items: stretch; gap: .4rem; }
+  .mandos { justify-content: flex-end; margin-right: -12px; }
+}

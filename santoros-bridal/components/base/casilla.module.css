@@ -1,0 +1,6 @@
+.casilla { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; width: 100%; min-height: 52px; padding: .4rem 0; font-size: var(--t-s); }
+.cuadro { position: relative; display: grid; place-items: center; width: 24px; height: 24px; outline: 1px solid var(--fg); outline-offset: -1px; background: linear-gradient(var(--linea) 1px, transparent 1px) 0 0 / 6px 6px, linear-gradient(90deg, var(--linea) 1px, transparent 1px) 0 0 / 6px 6px; transition: background-color .25s; }
+.casilla[aria-checked='true'] .cuadro { background-color: #1c1612; }
+.cuadro svg { position: static; width: 18px; height: 18px; }
+.detalle { color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.texto small { display: block; font-size: var(--t-nota); line-height: 1.4; color: var(--fg-2); }
