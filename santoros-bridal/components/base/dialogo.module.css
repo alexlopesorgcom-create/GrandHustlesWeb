@@ -18,7 +18,7 @@
 .cerrar { display: grid; place-items: center; flex: none; width: 48px; height: 48px; margin-right: -11px; transition: rotate .5s var(--tela); }
 .sinTitulo .cerrar { margin: 0; }
 @media (hover: hover) { .cerrar:hover { rotate: 90deg; } }
-.cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .4rem var(--px) 2rem; }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; padding: .4rem var(--px) 2rem; }
 .sinTitulo + .cuerpo { padding: 0; }
 .pie { flex: none; padding: 1.1rem var(--px) max(1.2rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linea); }
 

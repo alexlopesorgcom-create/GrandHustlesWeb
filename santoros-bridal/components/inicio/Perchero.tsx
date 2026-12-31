@@ -85,13 +85,13 @@ export function Perchero() {
             <li key={v.slug}>
               <div className={e.cuelga}>
                 <span className={e.gancho} aria-hidden="true" />
-                <Link href={ruta(lang, 'vestidos', `/${v.slug}`)} className={e.foto} draggable={false}>
+                <Link href={ruta(lang, 'vestidos', `/${v.slug}`)} className={e.foto} draggable={false} tabIndex={-1} aria-hidden="true">
                   <ViewTransition name={`vestido-${v.slug}`} share="vestido" default="none">
-                    <div className={e.marco}><FotoVestido slug={v.slug} color={v.colores[0]} alt={altVestido(v, v.colores[0], 'front', lang, t)} sizes="(max-width: 700px) 68vw, 340px" /></div>
+                    <div className={e.marco}><FotoVestido slug={v.slug} color={v.colores[0]} alt="" sizes="(max-width: 700px) 68vw, 340px" /></div>
                   </ViewTransition>
                 </Link>
                 <Favorito slug={v.slug} nombre={v.nombre} />
-                <h3 className="t-xl"><Link href={ruta(lang, 'vestidos', `/${v.slug}`)}>{v.nombre}</Link></h3>
+                <h3 className="t-xl"><Link href={ruta(lang, 'vestidos', `/${v.slug}`)} aria-label={`${v.nombre}. ${altVestido(v, v.colores[0], 'front', lang, t)}`}>{v.nombre}</Link></h3>
                 <p className="nota">{v.linea[lang]}</p>
                 <Precio n={v.precio} nota={t.comun.muestra} clase={e.precio} />
               </div>

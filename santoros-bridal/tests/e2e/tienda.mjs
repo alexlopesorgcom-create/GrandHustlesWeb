@@ -170,6 +170,17 @@ prueba('ficha: pide talla, avisa de la agotada y añade a la bolsa', async ({ p,
   assert.equal((await demo()).bolsa[0].cantidad, 2);
 });
 
+prueba('tallas: con ratón la cinta se ve entera, de la 0 a la 24', async ({ p, ir }) => {
+  for (const w of [1024, 1280, 1440]) {
+    await p.setViewportSize({ width: w, height: 900 });
+    for (const r of ['/es/vestidos', '/es/vestidos/laurel', '/es/atelier']) {
+      await ir(r);
+      const [caja, ultima] = await p.locator('[data-talla="24"]:visible').evaluate((x) => [x.parentElement.parentElement.getBoundingClientRect().right, x.getBoundingClientRect().right]);
+      assert.ok(ultima <= caja + 1, `${r} a ${w}px corta la talla 24 por ${Math.round(ultima - caja)}px`);
+    }
+  }
+});
+
 prueba('ficha: la guía sugiere talla en pulgadas y en centímetros', async ({ p, ir }) => {
   await ir('/es/vestidos/candela');
   await p.getByRole('button', { name: 'Guía de tallas' }).click();

@@ -41,7 +41,7 @@
 .cabezaPago p { max-width: 30rem; font-size: var(--t-s); color: var(--fg-2); }
 .bloque { border-top: 1px solid var(--linea); }
 .bloque:last-of-type { border-bottom: 1px solid var(--linea); }
-.bloque header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.4rem; padding-block: 1.3rem; }
+.bloque header { display: flex; align-items: baseline; gap: clamp(.9rem, 2vw, 1.4rem); padding-block: 1.3rem; }
 .bloque h2 { outline: none; color: var(--fg-2); transition: color .3s; }
 .bloque[data-on] h2, .bloque[data-hecho] h2 { color: var(--fg); }
 .bloque header > :global(.hilo), .bloque header > :last-child:not(h2) { margin-left: auto; }
@@ -60,6 +60,7 @@
 .eleccion { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .9rem; padding: 1rem 0; cursor: pointer; }
 .eleccion + .eleccion { border-top: 1px solid var(--linea); }
 .eleccion b { display: block; font: 400 1.35rem / 1.15 var(--serif); }
+.eleccion b + * { display: block; margin-top: .25rem; }
 .eleccion > :last-child { font-size: var(--t-s); padding-top: .15rem; }
 .marcaCruz { position: relative; display: grid; place-items: center; width: 24px; height: 24px; outline: 1px solid var(--fg); outline-offset: -1px; transition: background-color .25s; }
 .marcaCruz svg { position: static; width: 18px; height: 18px; }
@@ -67,7 +68,7 @@
 .eleccion:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: -1px; }
 .botones { margin-top: 1rem; }
 
-.cobro { display: grid; gap: 1.4rem; }
+.cobro { display: grid; gap: 1.4rem; padding-top: .8rem; }
 .tarjeta { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: min(100%, 23.5rem); aspect-ratio: 1.586; padding: 1.3rem 1.5rem; overflow: hidden; color: var(--marfil); background: repeating-linear-gradient(90deg, rgb(245 238 226 / .05) 0 1px, transparent 1px 3px), radial-gradient(120% 120% at 10% 0, #3a2e25, #120e0b 62%); --hilo: var(--hilo-noche); }
 .tarjeta svg { position: absolute; left: 0; right: 0; top: 26%; width: 100%; overflow: visible; }
 .tarjetaMarca { font: 500 1.35rem / 1 var(--serif); letter-spacing: -.02em; }

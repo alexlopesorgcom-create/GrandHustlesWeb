@@ -5,6 +5,7 @@
   font-size: .78rem; line-height: 1; white-space: nowrap; color: var(--marfil);
   background: repeating-linear-gradient(90deg, var(--hilo-noche) 0 7px, transparent 7px 12px) 0 calc(100% - 3px) / auto 1px repeat-x, var(--negro);
 }
+:global(html:has(dialog[open])) .cinta { margin-right: calc(var(--barra, 0px) * -1); padding-right: calc(var(--margen) + var(--barra, 0px)); }
 .cinta p { font-weight: 500; }
 .cinta a { display: inline-flex; align-items: center; height: 100%; color: #dccdb6; text-decoration-color: rgb(220 205 182 / .5); }
 .cinta a:hover { color: var(--marfil); text-decoration-color: currentColor; }
@@ -73,7 +74,7 @@ dialog[open] .menu nav li { animation: sube .7s calc(var(--i) * 55ms + 90ms) var
 /* --- Pie --- */
 .pie { position: relative; padding: clamp(3rem, 7vw, 6rem) var(--margen) 2rem; }
 .pieEncaje { position: absolute; left: 0; right: 0; bottom: 100%; height: 0; }
-:global(main[data-tono='noche']) + .pie .pieEncaje { display: none; }
+:global(main:is([data-tono='noche'], [data-sin-encaje])) + .pie .pieEncaje { display: none; }
 :global(main[data-tono='noche']) + .pie { border-top: 1px solid var(--linea); }
 .pieRejilla, .legal { position: relative; z-index: 2; }
 .pieRejilla { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 4rem); }

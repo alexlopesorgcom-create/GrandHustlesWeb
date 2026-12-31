@@ -10,5 +10,5 @@ export async function generateMetadata({ params }: ConIdioma) {
 }
 
 export default function PaginaAtelier() {
-  return <Pagina><Atelier /></Pagina>;
+  return <Pagina sinEncaje><Atelier /></Pagina>;
 }

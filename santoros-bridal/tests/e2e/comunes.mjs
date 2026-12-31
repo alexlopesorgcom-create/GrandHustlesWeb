@@ -44,6 +44,32 @@ prueba('anchos de 320 a 1920 sin desbordes', async ({ p, ir }) => {
   }
 });
 
+prueba('el encaje del pie no tapa botones ni enlaces', async ({ p, ir }) => {
+  for (const ancho of [390, 1024, 1920]) {
+    await p.setViewportSize({ width: ancho, height: 900 });
+    for (const r of ['/vestidos', '/vestidos/laurel', '/atelier', '/citas', '/prototipo']) {
+      await ir(`/es${r}`);
+      const tapados = await p.evaluate(async () => {
+        const sal = [];
+        for (const x of document.querySelectorAll('main :is(a, button, input)')) {
+          if (!x.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || x.closest('dialog')) continue;
+          x.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const c = x.getBoundingClientRect();
+          for (const en of document.querySelectorAll('[class*=encaje]')) {
+            const t = en.getBoundingClientRect();
+            if (!t.height || c.bottom <= t.top + t.height * .15 || c.top >= t.bottom) continue;
+            en.style.pointerEvents = 'auto';
+            if (document.elementFromPoint(c.left + c.width / 2, (Math.max(c.top, t.top) + Math.min(c.bottom, t.bottom)) / 2) === en) sal.push(x.getAttribute('aria-label') ?? x.textContent.trim().slice(0, 30));
+            en.style.pointerEvents = '';
+          }
+        }
+        return sal;
+      });
+      assert.deepEqual(tapados, [], `/es${r} a ${ancho}px`);
+    }
+  }
+}, { quieto: true });
+
 prueba('idioma: cambia la misma página y conserva filtros y datos', async ({ p, ir }) => {
   await ir('/es/vestidos?color=vino');
   await expect(p.getByRole('status').filter({ hasText: 'vestido' })).toHaveText('3 vestidos');

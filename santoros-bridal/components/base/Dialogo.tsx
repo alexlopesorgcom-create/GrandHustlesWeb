@@ -30,7 +30,11 @@ export function Dialogo({ abierto, alCerrar, titulo, tituloOculto, tipo = 'lado'
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (abierto && !d.open) d.showModal();
+    if (abierto && !d.open) {
+      const raiz = document.documentElement;
+      if (!document.querySelector('dialog[open]')) raiz.style.setProperty('--barra', `${innerWidth - raiz.clientWidth}px`);
+      d.showModal();
+    }
     if (!abierto && d.open) d.close();
   }, [abierto]);
 

@@ -76,9 +76,12 @@
     text-size-adjust: 100%;
     scroll-padding-top: calc(var(--cinta) + var(--cabecera) + 1rem);
     background: var(--marfil);
+    scrollbar-color: #8f7a63 transparent;
   }
   html:has(main[data-tono='noche']) { background: var(--noche); }
-  html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+  /* El hueco de la barra de desplazamiento lo mide Dialogo: nada se mueve al abrir ni al cerrar. */
+  html:has(dialog[open]) { overflow: hidden; }
+  html:has(dialog[open]) body { padding-right: var(--barra, 0px); }
   body {
     font: 400 var(--t-m) / 1.55 var(--sans);
     color: var(--fg);
