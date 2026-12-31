@@ -120,3 +120,4 @@
   .partidas li:not([data-on]) { display: none; }
   .invitacion { box-shadow: none; max-width: 130mm; margin: 0 auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+@media (max-width: 340px) { .presets :global(.t-xl) { font-size: 1.3rem; } }
