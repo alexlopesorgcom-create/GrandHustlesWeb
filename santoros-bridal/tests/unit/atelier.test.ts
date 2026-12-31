@@ -43,7 +43,7 @@ test('todas las capas que puede pedir el simulador existen', () => {
   for (const d of todos()) for (const lado of ['f', 'b'] as Lado[]) {
     pedidas.add(`${lado}-sombra-${d.falda}`);
     for (const c of capas(d, lado)) {
-      if (c.id === 'form') pedidas.add(`${lado}-form`);
+      if (c.id.startsWith('form')) pedidas.add(`${lado}-${c.id}`);
       else { if (!c.soloBrillo) pedidas.add(`${lado}-${c.id}-d`); pedidas.add(`${lado}-${c.id}-g`); }
       if (c.mascara) pedidas.add(`${lado}-${c.mascara}-g`);
     }

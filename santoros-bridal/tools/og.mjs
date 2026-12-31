@@ -16,7 +16,10 @@ const destino = fileURLToPath(new URL('../public/img/og.jpg', import.meta.url));
 const navegador = await chromium.launch();
 const pagina = await navegador.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
 await pagina.goto(`${base}/es`, { waitUntil: 'networkidle' });
-await pagina.addStyleTag({ content: '[data-solo-web], header nav, header a[href*="citas"] { visibility: hidden !important; }' });
+// En una imagen no se puede pulsar nada: fuera los controles. Se quedan la marca y las dos identificaciones.
+await pagina.addStyleTag({
+  content: `header :is(nav, button, a:not([href="/es"])), a[href$="/prototipo"], main .acciones, label:has([data-mando]) { visibility: hidden !important; }`,
+});
 await pagina.waitForTimeout(800);
 await pagina.screenshot({ path: destino, type: 'jpeg', quality: 86 });
 await navegador.close();

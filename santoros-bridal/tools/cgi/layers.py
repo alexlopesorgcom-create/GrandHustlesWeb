@@ -26,7 +26,7 @@ NECK = dict(corazon='sweetheart', recto='straight', v='vneck')
 
 
 def jobs():
-    J = [('form', {})]
+    J = [(f'form-{k}', {}) for k in NECK]
     for k in SEED:
         J.append((f'falda-{k}', {}))
         J.append((f'sombra-{k}', {}))
@@ -66,7 +66,8 @@ def make(job, view, w, spp, q, d):
     so, P = skirt(k, q, np.random.default_rng(SEED[k]), zl)
     bo, B = corpino(W, NECK.get(tag, 'sweetheart'), zl, q, rough=0.44)
     rng = np.random.default_rng(99)
-    if job == 'form':
+    # Un maniquí por escote: cada corpiño deja en él su propia sombra de contacto.
+    if job.startswith('form'):
         show = f
     elif job.startswith('falda'):
         show = so
@@ -76,7 +77,10 @@ def make(job, view, w, spp, q, d):
         hold = []
         if tag == 'v':
             show = show + tirantes_ilusion(W, B, alpha=0.16)
-        hold = f if tag != 'v' else []
+        hold = f
+        # El cuerpo, un poco más estrecho: tapa el interior de la espalda sin comerse el tul de ilusión.
+        if tag == 'v':
+            [setattr(o, 'scale', (o.scale[0] * 0.975, o.scale[1] * 0.975, o.scale[2])) for o in f]
     elif job == 'mangas-caidas':
         show = drapeado(W, rng, q)
         hold = f + bo
@@ -86,6 +90,9 @@ def make(job, view, w, spp, q, d):
     elif job == 'capa':
         show = capa(W, rng, P, alpha=0.17, hq=q, train=0.55, lace_img=tex('hem'), lace_color=W)
         hold = []
+        # Por detrás la capa va encima de todo; su banda no debe quedar en la sombra del cuerpo.
+        if view == 'b':
+            [setattr(o, 'hide_render', True) for o in f + bo]
     elif job == 'encaje-corpino':
         _, B2 = corpino(W, 'straight', zl, q)
         show = encaje_corpino(B2, tex('bodice'), W, trans=0.0, metal_=0.0)
@@ -168,7 +175,7 @@ def make(job, view, w, spp, q, d):
             o.is_holdout = True
         elif o.name not in S:
             o.visible_camera = False
-    if job == 'form':
+    if job.startswith('form'):
         s.view_settings.view_transform = 'AgX'
         s.view_settings.look = 'AgX - Medium High Contrast'
         s.view_settings.exposure = 0.62

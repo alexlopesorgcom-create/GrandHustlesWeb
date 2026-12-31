@@ -141,6 +141,17 @@ def aclara(d, dentro, tipo):
     return d / np.maximum(y, 1e-4) * n
 
 
+SATEN = ('falda-saten', 'corpino', 'mangas-caidas', 'mono', 'lazada')
+
+
+def sin_velo(g, dentro, tipo):
+    """El satén devuelve un velo claro parejo. Sin él, los tonos oscuros guardan su fondo y quedan solo los brillos."""
+    if not tipo.startswith(SATEN):
+        return g
+    m = .75 * float(np.median((g * LUMA).sum(-1)[dentro]))
+    return (g - m) / (1 - m)
+
+
 def capa(a):
     src, dst_dir = a
     n = os.path.basename(src)[:-4]
@@ -148,22 +159,27 @@ def capa(a):
         return 0
     if n.endswith('-d'):
         base = n[:-2]
+        tipo = base[2:]
         d1, g1 = f'{dst_dir}/{base}-d.webp', f'{dst_dir}/{base}-g.webp'
-        if not (viejo(src, d1) or viejo(src, g1)):
+        if not viejo(src, g1):
             return 0
         D, G = lee_alfa(src), lee_alfa(src[:-5] + 'g.png')
         al = np.clip((D[..., 3] - .012) / .976, 0, 1)
+        if tipo.startswith('brillo'):
+            # Los destellos solo suman luz: opacos y sobre negro pesan ocho veces menos que con transparencia.
+            img(np.clip(G[..., :3], 0, 1) * al[..., None]).save(g1, quality=80, method=6)
+            return 1
         dentro = al > .5
         if dentro.sum() < 40:
             dentro = al > .05
-        tipo = base[2:]
-        d = dilata(D[..., :3], al)
+        d, g = dilata(D[..., :3], al), np.clip(G[..., :3], 0, 1)
         if dentro.any():
-            d = aclara(d, dentro, tipo)
-        g = np.clip(G[..., :3], 0, 1)
+            d, g = aclara(d, dentro, tipo), sin_velo(g, dentro, tipo)
         # La capa de luz va opaca; el recorte lo pone el alfa de la capa de brillo.
-        img(d).save(d1, quality=86, method=5)
-        img(np.dstack([g, al]), 'RGBA').save(g1, quality=84, alpha_quality=92, method=5)
+        # Los calados admiten más compresión que el tul, donde la transparencia es gradual.
+        calado = tipo.startswith(('bajo', 'encaje', 'flores', 'ribete'))
+        img(d).save(d1, quality=78 if calado else 86, method=6)
+        img(np.dstack([g, al]), 'RGBA').save(g1, quality=72 if calado else 82, alpha_quality=70 if calado else 88, method=6)
         return 1
     dst = f'{dst_dir}/{n}.webp'
     if not viejo(src, dst):

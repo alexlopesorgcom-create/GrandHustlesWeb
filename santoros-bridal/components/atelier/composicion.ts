@@ -38,7 +38,7 @@ export interface Receta {
 const archivos = ({ lado, falda, capas }: Receta): string[] => {
   const n = [`${lado}-sombra-${falda}`];
   for (const c of capas) {
-    if (c.id === 'form') n.push(`${lado}-form`);
+    if (c.id.startsWith('form')) n.push(`${lado}-${c.id}`);
     else {
       n.push(`${lado}-${c.id}-g`);
       if (!c.soloBrillo) n.push(`${lado}-${c.id}-d`);
@@ -84,8 +84,8 @@ export async function componer(destino: HTMLCanvasElement, receta: Receta, vigen
     await respiro();
     if (!vigente()) return false;
     cx.globalCompositeOperation = 'source-over';
-    if (c.id === 'form') {
-      cx.drawImage(im.get(`${lado}-form`)!, 0, 0, w, h);
+    if (c.id.startsWith('form')) {
+      cx.drawImage(im.get(`${lado}-${c.id}`)!, 0, 0, w, h);
       continue;
     }
     const g = im.get(`${lado}-${c.id}-g`)!;
@@ -96,23 +96,24 @@ export async function componer(destino: HTMLCanvasElement, receta: Receta, vigen
       t.globalCompositeOperation = 'multiply';
       t.fillStyle = c.color ?? '#fff';
       t.fillRect(0, 0, w, h);
-      t.globalCompositeOperation = 'lighter';
       if (c.metal) {
-        // En el hilo metálico también el reflejo lleva color.
+        // El hilo metálico es más oscuro en los pliegues y su reflejo también lleva color.
+        t.fillStyle = '#d6d6d6';
+        t.fillRect(0, 0, w, h);
+        t.globalCompositeOperation = 'lighter';
         a.globalCompositeOperation = 'copy';
         a.drawImage(g, 0, 0, w, h);
-        a.globalCompositeOperation = 'source-atop';
-        a.globalAlpha = 1;
         a.globalCompositeOperation = 'multiply';
         a.fillStyle = c.color ?? '#fff';
         a.fillRect(0, 0, w, h);
         a.globalCompositeOperation = 'destination-in';
         a.drawImage(g, 0, 0, w, h);
         t.drawImage(aux, 0, 0);
-        t.globalAlpha = 0.6;
         t.drawImage(aux, 0, 0);
-        t.globalAlpha = 1;
-      } else t.drawImage(g, 0, 0, w, h);
+      } else {
+        t.globalCompositeOperation = 'lighter';
+        t.drawImage(g, 0, 0, w, h);
+      }
       t.globalCompositeOperation = 'destination-in';
       t.drawImage(g, 0, 0, w, h);
     }

@@ -126,7 +126,8 @@ export const capas = (d: Diseno, lado: Lado): Capa[] => {
   const mono: Capa = { id: 'mono', color: cf };
   if (d.extras.capa && lado === 'f') L.push(capa);
   if (d.extras.mono && lado === 'f') L.push(mono);
-  L.push({ id: 'form' }, { id: `falda-${d.falda}`, color: cf });
+  // El maniquí cambia con el escote: lleva la sombra que le deja cada corpiño.
+  L.push({ id: `form-${d.escote}` }, { id: `falda-${d.falda}`, color: cf });
   if (d.extras.brillo && d.falda !== 'volantes') L.push({ id: `brillo-${d.falda}`, soloBrillo: true });
   if (d.falda === 'volantes') {
     if (d.bordado !== 'liso') L.push({ id: 'ribete-volantes', color: hilo.hex, metal: hilo.metal });

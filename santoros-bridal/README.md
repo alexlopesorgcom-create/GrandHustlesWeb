@@ -42,6 +42,16 @@ npm run dev        # http://localhost:3000
 La tienda y el panel comparten los mismos datos: una compra, una cita o una cotización hechas en la tienda
 aparecen en el panel, y una talla puesta en cero en el panel sale agotada en la ficha.
 
+### Para enseñarla en cinco minutos
+
+1. **Portada.** Bajar despacio: el vestido da la vuelta completa. También se gira arrastrándolo.
+2. **Vestidos.** Filtrar por color y talla, abrir Granada y pasar la lupa por el bordado.
+3. **Atelier.** Cambiar falda, tono y bordado, verlo de espaldas y añadirlo a la bolsa.
+4. **Pago.** Terminar la compra de demostración: la tarjeta ya viene puesta.
+5. **Panel.** El pedido recién hecho ya está ahí. Poner una talla en cero y verla agotada en la ficha.
+
+Antes de cada presentación, «Borrar mis datos de la demo», en la página «Qué es real», la deja como nueva.
+
 ## Qué se tomó de la tienda
 
 | Dato | Fuente |
