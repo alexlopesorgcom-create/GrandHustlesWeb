@@ -33,6 +33,9 @@
 /* Si precio y colores no caben juntos, los colores bajan a su propia línea. */
 .ultima { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
 .precio { font-size: var(--t-s); font-weight: 500; }
+/* En dos columnas de teléfono, precio y nota caben en una línea; en los más estrechos, todas las notas bajan. */
+@media (max-width: 620px) { .precio { --hueco: .3em; } }
+@media (max-width: 380px) { .precio:lang(es) > :last-child { flex-basis: 100%; } }
 .precio > :last-child { font-weight: 400; }
 /* El margen compensa el área táctil: la tela, no el botón, se alinea con el texto. */
 .colores { display: flex; margin-inline: -5px; }
