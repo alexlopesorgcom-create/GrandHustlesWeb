@@ -46,7 +46,7 @@
 @media (hover: hover) { .horas label:not([data-no]):not(:has(:checked)):hover { background: rgb(166 127 62 / .14); } }
 
 .privado { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1.5rem; max-width: 44rem; margin-top: -.4rem; margin-bottom: 1.2rem; }
-.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; max-width: 44rem; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1.6rem 2rem; max-width: 44rem; }
 
 /* Boleto de la visita: papel con borde troquelado. */
 .boleto {

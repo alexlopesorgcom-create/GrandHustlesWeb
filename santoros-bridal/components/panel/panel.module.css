@@ -101,6 +101,7 @@
 .cita[data-e='realizada'] { background: transparent; box-shadow: inset 2px 0 0 var(--linea); padding-block: .1rem; }
 .cita[data-e='cancelada'] { background: transparent; box-shadow: inset 2px 0 0 var(--linea); color: var(--fg-2); }
 .cita[data-e='cancelada'] > :nth-child(-n + 2) { text-decoration: line-through; }
+.citaNota { margin-top: .35rem; font: italic 400 1.02rem / 1.3 var(--serif); white-space: pre-line; overflow-wrap: anywhere; }
 .citaBotones { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
 .citaBotones button { font-size: var(--t-nota); }
 
@@ -174,6 +175,7 @@
   .pedidos .prendas > span:last-child { margin-left: .15rem; }
   .pedidos [data-c='estado'] { grid-area: 3 / 2; }
   .dias > li { grid-template-columns: 5.4rem minmax(0, 1fr); }
+  .semana > p, .semana > :global(.hilo) { margin: 0; }
   .tallas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem 0; }
   .tallas li:nth-child(5n + 1) { border-left: 0; }
   .tallas button { height: 44px; }

@@ -95,6 +95,9 @@ prueba('panel móvil: las secciones se recorren y el pedido cambia de estado', a
   await expect(p.getByText('P-PRUEBA: Entregado').first()).toBeVisible();
   await nav.getByRole('link', { name: 'Vestidos' }).tap();
   await expect(p.getByRole('heading', { level: 1, name: 'Vestidos' })).toBeVisible();
+  // La sección activa queda a la vista aunque sea la última y se entre directo.
+  await ir('/es/panel/cotizaciones');
+  await expect(nav.getByRole('link', { name: 'Cotizaciones' })).toBeInViewport({ ratio: 1 });
 }, { movil: true, inicio: { pedidos: [PEDIDO] } });
 
 prueba('panel en inglés: fechas, estados y secciones traducidos', async ({ p, ir }) => {

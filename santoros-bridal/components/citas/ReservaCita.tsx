@@ -61,7 +61,7 @@ export function ReservaCita() {
       el?.querySelector<HTMLElement>(FOCO[falta])?.focus({ preventScroll: true });
       return;
     }
-    const nueva: Cita = { id: idCorto('C'), fecha: fecha!, hora: h!, motivo: m, nombre: nombre.trim(), vestido: prenda || undefined, estado: 'pendiente', propia: true };
+    const nueva: Cita = { id: idCorto('C'), fecha: fecha!, hora: h!, motivo: m, nombre: nombre.trim(), telefono: tel.replace(/\D/g, '').slice(-4) || undefined, notas: notas.trim() || undefined, vestido: prenda || undefined, estado: 'pendiente', propia: true };
     cambiar((d) => ({ ...d, citas: [...d.citas, nueva] }));
     setHecha(nueva);
     window.scrollTo({ top: 0 });
@@ -160,7 +160,7 @@ export function ReservaCita() {
               </div>
               <div className="campo">
                 <label htmlFor="c-notas">{c.notas} ({c.opcional})</label>
-                <input id="c-notas" autoComplete="off" maxLength={140} value={notas} onChange={(ev) => setNotas(ev.target.value)} />
+                <textarea id="c-notas" rows={2} maxLength={140} value={notas} onChange={(ev) => setNotas(ev.target.value)} />
               </div>
             </div>
           </fieldset>

@@ -122,7 +122,7 @@ prueba('citas: guía lo que falta, reserva y la hora deja de estar libre', async
   await expect(p.getByText('La tienda no la recibió')).toBeVisible();
   const c = (await demo()).citas[0];
   assert.deepEqual([c.fecha, c.vestido, c.motivo, c.estado], [k, 'granada', 'prueba', 'pendiente']);
-  assert.ok(!JSON.stringify(c).includes('555'), 'el teléfono no se guarda');
+  assert.ok(!JSON.stringify(c).includes('555'), 'el teléfono completo no se guarda');
   await p.getByRole('button', { name: 'Reservar otra' }).click();
   await p.getByRole('button', { name: 'Mes siguiente' }).click();
   await p.locator(`[data-dia='${k}']`).click();
@@ -157,8 +157,17 @@ prueba('citas móvil: se completa con el pulgar', async ({ p, ir }) => {
   await p.locator('#cita-hora label:not([data-no])').first().tap();
   await p.getByText('Planear el evento').first().tap();
   await p.getByRole('button', { name: 'Usar datos de ejemplo' }).tap();
+  // Las notas crecen con lo escrito, sin desplazarse por dentro.
+  const notas = p.getByLabel('Notas (opcional)');
+  await notas.fill('Vamos la quinceañera, su mamá y dos madrinas. Queremos ver vestidos rosas con mangas globo y la tiara a juego.');
+  assert.ok(await notas.evaluate((x) => x.scrollHeight <= x.clientHeight + 1 && x.clientHeight > 60), 'las notas se leen enteras');
   await p.getByRole('button', { name: 'Confirmar cita de demostración' }).tap();
   await expect(p.getByRole('heading', { level: 1, name: 'Cita de demostración guardada' })).toBeVisible();
+  assert.doesNotMatch(await p.locator('main').innerText(), /\.\./, 'la hora ya trae su punto');
+  // En el panel se abre su semana, con lo que dejó escrito.
+  await p.getByRole('link', { name: 'Verla en el panel' }).tap();
+  await expect(p.getByText('Teléfono terminado en 0132')).toBeVisible();
+  await expect(p.getByText('Queremos ver vestidos rosas')).toBeVisible();
 }, { movil: true });
 
 /* --- Eventos y paquetes --- */

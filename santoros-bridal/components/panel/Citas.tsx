@@ -59,6 +59,8 @@ function Contenido({ hoy }: { hoy: Date }) {
                         <p>{c.nombre}{c.propia && <span className={e.tuyo}>{p.tuyo}</span>}</p>
                         <p className="nota">{t.citas.motivos[c.motivo].t}{v && `, ${v.nombre}`}{c.vestido === 'diseno' && `, ${t.atelier.nombre.toLowerCase()}`}</p>
                         <p className="nota">{p.estadosCita[c.estado]}</p>
+                        {c.telefono && <p className="nota cifra">{con(p.telefono, { n: c.telefono })}</p>}
+                        {c.notas && <p className={e.citaNota}>{c.notas}</p>}
                         {d >= k && c.estado !== 'cancelada' && (
                           <p className={e.citaBotones}>
                             {c.estado === 'pendiente' && <button type="button" className="hilo" onClick={() => poner(c, 'confirmada')} aria-label={`${p.confirmarCita}: ${c.nombre}`}>{p.confirmarCita}</button>}

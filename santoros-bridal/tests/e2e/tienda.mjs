@@ -368,7 +368,7 @@ prueba('pago: recorre los tres pasos, no cobra y deja el pedido en el panel', as
   assert.equal(d.pedidos[0].total, 2225);
   await p.getByRole('link', { name: 'Verlo en el panel' }).click();
   await expect(p.getByRole('button', { name: d.pedidos[0].id })).toBeVisible();
-  await expect(p.getByText('Hecho en esta demo')).toBeVisible();
+  await expect(p.getByText('De esta demo')).toBeVisible();
 }, { inicio: { bolsa: [VESTIDO()] } });
 
 prueba('pago móvil: con datos de ejemplo y sin bolsa', async ({ p, ir }) => {
@@ -388,3 +388,15 @@ prueba('pago móvil: con datos de ejemplo y sin bolsa', async ({ p, ir }) => {
   await ir('/es/checkout');
   await expect(p.getByRole('heading', { level: 1, name: 'No hay nada por pagar' })).toBeVisible();
 }, { movil: true, inicio: { bolsa: [VESTIDO({ cantidad: 2 })] } });
+
+prueba('pago móvil: con muchas prendas el resumen se pliega y los datos quedan cerca', async ({ p, ir }) => {
+  await ir('/es/checkout');
+  const lineas = p.getByRole('complementary', { name: 'Resumen' }).getByRole('listitem');
+  await expect(lineas.filter({ visible: true })).toHaveCount(2);
+  await p.getByRole('button', { name: 'Ver los 5 artículos' }).tap();
+  await expect(lineas.filter({ visible: true })).toHaveCount(5);
+  await p.getByRole('button', { name: 'Ver menos' }).tap();
+  await expect(lineas.filter({ visible: true })).toHaveCount(2);
+  await p.setViewportSize({ width: 1280, height: 800 });
+  await expect(lineas.filter({ visible: true })).toHaveCount(5);
+}, { movil: true, inicio: { bolsa: [8, 10, 12, 14, 16].map((talla) => VESTIDO({ id: `A-${talla}`, talla })) } });

@@ -6,7 +6,9 @@
 .lineaTexto { display: flex; flex-direction: column; }
 .lineaTexto h3 a { text-decoration: none; }
 .lineaTexto h3 a:hover { text-decoration: underline; text-decoration-color: var(--hilo); }
-.importe { font-size: var(--t-s); font-weight: 500; padding-top: .3rem; }
+.importe { font-size: var(--t-s); font-weight: 500; padding-top: .3rem; text-align: right; }
+/* Ancho del importe más largo: así «Quitar» cae en la misma vertical en todas las líneas. */
+.linea:has(.cantidad) > .importe { min-width: 4rem; }
 .cantidad { display: flex; align-items: center; margin-top: auto; margin-left: -13px; }
 .cantidad > span { min-width: 1.4rem; text-align: center; font-size: var(--t-s); }
 .cantidad > button { display: grid; place-items: center; min-width: 44px; height: 44px; }
@@ -26,6 +28,7 @@
 .bolsa, .pago { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 4.4fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
 .bolsa:not([data-montado]), .pago:not([data-montado]) { visibility: hidden; min-height: 50svh; }
 .resumen { position: sticky; top: calc(var(--cinta) + var(--cabecera) + 1rem); display: grid; gap: 1.1rem; padding: 1.8rem; background: var(--bg-2); }
+.resumen > button { display: none; }
 .resumen dl { display: grid; gap: .55rem; }
 .resumen dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-size: var(--t-s); }
 .resumen dd { margin: 0; }
@@ -102,12 +105,15 @@
   .bolsa, .pago, .hecho, .cabezaPago { grid-template-columns: minmax(0, 1fr); }
   .resumen { position: static; }
   .pago > .resumen { order: -1; }
+  /* Con muchas prendas, los datos siguen cerca: se ven dos y el resto se despliega. */
+  .resumen > button { display: block; justify-self: start; }
+  .resumen[data-corto] .lineas > :nth-child(n + 3) { display: none; }
 }
 
 /* Pantallas mínimas, plegables y letra muy grande: el importe baja junto a la cantidad. */
 @media (max-width: 340px) {
   .linea, .resumen .linea, .lineasGrandes .linea { grid-template-columns: 64px minmax(0, 1fr); gap: .3rem .9rem; }
   .lineaFoto { grid-row: 1 / span 2; }
-  .importe { grid-column: 2; padding: 0; }
+  .importe { grid-column: 2; padding: 0; text-align: left; }
   .resumen { padding: 1.4rem 1.2rem; }
 }

@@ -68,7 +68,8 @@ export const es = {
     diasLargos: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'], agenda: 'Agenda simulada',
     datos: 'Tus datos', nombre: 'Nombre', telefono: 'Teléfono', opcional: 'opcional', notas: 'Notas', ejemplo: 'Usar datos de ejemplo', privado: 'Lo que escribas se queda en este navegador.',
     vestido: 'Vestido que quieres ver', ninguno: 'Todavía no lo sé', confirmar: 'Confirmar cita de demostración', faltaDia: 'Elige un día para continuar.', faltaHora: 'Elige una hora para continuar.', faltaNombre: 'Escribe un nombre para la cita.',
-    listo: 'Cita de demostración guardada', listoTexto: '{motivo}, {fecha} a las {hora}. Puedes verla en el panel de la tienda.', otra: 'Reservar otra', panel: 'Verla en el panel', tuyas: 'Citas en este navegador', cancelar: 'Cancelar cita', cancelada: 'Cita cancelada', resumen: 'Resumen',
+    // «a.m.» y «p.m.» ya traen el punto que cierra la frase.
+    listo: 'Cita de demostración guardada', listoTexto: '{motivo}, {fecha} a las {hora} Puedes verla en el panel de la tienda.', otra: 'Reservar otra', panel: 'Verla en el panel', tuyas: 'Citas en este navegador', cancelar: 'Cancelar cita', cancelada: 'Cita cancelada', resumen: 'Resumen',
   },
   eventos: {
     titulo: 'La noche completa', intro: 'Cuatro salones y cinco momentos, montados como ejemplo para imaginar la fiesta.',
@@ -107,7 +108,7 @@ export const es = {
     nombre: 'Nombre', correo: 'Correo', ejemplo: 'Usar datos de ejemplo', faltaNombre: 'Escribe un nombre.', correoMal: 'Escribe un correo con el formato nombre@dominio.com.',
     entrega: '¿Cómo lo recibes?', tienda: 'Recoger en la tienda', tiendaD: 'Con última prueba incluida', domicilio: 'Envío a domicilio', domicilioD: 'Caja rígida, con seguro', gratis: 'Sin costo', continuar: 'Continuar', atras: 'Atrás', editar: 'Cambiar',
     pago: 'Tarjeta de demostración', titular: 'Clienta de ejemplo', vence: 'Vence', terminacion: 'terminación 0000', completo: 'Pago completo', apartado: 'Apartar con 30 %', apartadoD: 'Hoy {a}, el resto al recogerlo', plan: 'Forma de pago',
-    resumen: 'Resumen', envio: 'Envío', total: 'Total de muestra', hoy: 'Hoy', completar: 'Completar compra de demostración', procesando: 'Simulando el pago',
+    resumen: 'Resumen', verTodos: 'Ver los {n} artículos', verMenos: 'Ver menos', envio: 'Envío', total: 'Total de muestra', hoy: 'Hoy', completar: 'Completar compra de demostración', procesando: 'Simulando el pago',
     listo: 'Compra de demostración completada', listoTexto: 'Pedido {id}. No se hizo ningún cobro. La tienda lo vería así en su panel.', verPanel: 'Verlo en el panel', inicio: 'Volver al inicio',
     vacio: 'No hay nada por pagar', vacioTexto: 'Añade un vestido a la bolsa para recorrer el pago de demostración.',
   },
@@ -116,11 +117,11 @@ export const es = {
     secciones: { resumen: 'Resumen', pedidos: 'Pedidos', citas: 'Citas', inventario: 'Vestidos', cotizaciones: 'Cotizaciones' },
     ventas: 'Ventas por semana', ventasNota: 'Últimas doce semanas, en dólares. La última sigue en curso', semana: 'Semana del {f}', kpis: { ventas: 'Ventas, últimos 30 días', citas: 'Citas, próximos 7 días', pedidos: 'Pedidos en taller', cotizaciones: 'Cotizaciones abiertas' }, contra: '{p} frente a los 30 anteriores',
     proximas: 'Próximas citas', vistos: 'Lo más visto', visitas: '{n} visitas', bajos: 'Tallas por agotarse', verTodo: 'Ver todo',
-    pedido: 'Pedido', clienta: 'Clienta', fecha: 'Fecha', articulos: 'Artículos', total: 'Total', estado: 'Estado', entrega: 'Entrega', tuyo: 'Hecho en esta demo',
+    pedido: 'Pedido', clienta: 'Clienta', fecha: 'Fecha', articulos: 'Artículos', total: 'Total', estado: 'Estado', entrega: 'Entrega', tuyo: 'De esta demo',
     estadosPedido: { nuevo: 'Nuevo', taller: 'En taller', listo: 'Listo', entregado: 'Entregado' }, estadosCita: { pendiente: 'Pendiente', confirmada: 'Confirmada', realizada: 'Realizada', cancelada: 'Cancelada' }, estadosCot: { nueva: 'Nueva', enviada: 'Enviada', aceptada: 'Aceptada' },
     buscar: 'Buscar por nombre o número', todos: 'Todos', sinResultados: 'Nada coincide con esa búsqueda.', cambiado: '{x}: {e}', confirmarCita: 'Confirmar', cancelarCita: 'Cancelar', sinCitas: 'Sin citas este día', semanaPrevia: 'Semana anterior', semanaSiguiente: 'Semana siguiente',
     inventarioTexto: 'Cambia una existencia y la ficha del vestido se actualiza al momento. Prueba a dejar una talla en cero.', menos: 'Quitar una unidad', mas: 'Añadir una unidad', unidades: '{n} unidades', verFicha: 'Ver ficha', invitados: '{n} invitados', enviar: 'Marcar como enviada', aceptar: 'Marcar como aceptada',
-    tablaVentas: 'Ver como tabla', graficaVentas: 'Ver como gráfica', enCurso: 'En curso', nPedidos: '{n} pedidos', unPedido: '1 pedido', secciones2: 'Secciones del panel', detalle: 'Detalle del pedido', avanzar: 'Pasar a: {e}', mas12: 'Ver más pedidos', pendientes: '{n} por confirmar', abiertas: 'Sin respuesta todavía', enTaller: 'Con ajustes en curso', semanaDe: 'Semana del {a} al {b}', irHoy: 'Ir a hoy', agotadas: '{n} tallas agotadas', sinAgotar: 'Todas las tallas con existencias', noBajas: 'Ninguna talla está por agotarse.', creada: 'Creada el {f}', restaurar: 'Reabrir', quedaUna: 'Queda 1 en talla {t}',
+    tablaVentas: 'Ver como tabla', graficaVentas: 'Ver como gráfica', enCurso: 'En curso', nPedidos: '{n} pedidos', unPedido: '1 pedido', secciones2: 'Secciones del panel', detalle: 'Detalle del pedido', avanzar: 'Pasar a: {e}', mas12: 'Ver más pedidos', pendientes: '{n} por confirmar', abiertas: 'Sin respuesta todavía', enTaller: 'Con ajustes en curso', semanaDe: 'Semana del {a} al {b}', irHoy: 'Ir a hoy', agotadas: '{n} tallas agotadas', sinAgotar: 'Todas las tallas con existencias', noBajas: 'Ninguna talla está por agotarse.', creada: 'Creada el {f}', restaurar: 'Reabrir', telefono: 'Teléfono terminado en {n}', quedaUna: 'Queda 1 en talla {t}',
   },
   prototipo: {
     titulo: 'Qué es real y qué es simulado', intro: 'Este sitio es una propuesta comercial de SHINOVARE para Santoro’s Bridal. Sirve para imaginar la plataforma, no para vender todavía.',

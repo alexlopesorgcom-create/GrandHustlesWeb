@@ -210,7 +210,8 @@
   }
   .campo > select option { font-family: var(--sans); font-size: 1rem; color: #1c1612; background: #f5eee2; }
   .campo > input::-webkit-date-and-time-value { margin: 0; text-align: start; }
-  .campo > textarea { min-height: 5rem; resize: vertical; }
+  /* Una línea que crece con lo escrito; donde aún no existe, dos líneas fijas. */
+  .campo > textarea { field-sizing: content; max-height: 10rem; resize: none; }
   .campo > :is(input, textarea, select):focus-visible { outline: none; border-bottom-color: var(--hilo); box-shadow: 0 1px 0 0 var(--hilo); }
   .campo > [aria-invalid='true'] { border-bottom-color: var(--alerta); }
   .error { font-size: var(--t-nota); color: var(--alerta); }

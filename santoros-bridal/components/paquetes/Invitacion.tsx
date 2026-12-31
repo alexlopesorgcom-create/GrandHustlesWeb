@@ -36,7 +36,7 @@ export function Invitacion({ c }: { c: Cotizacion }) {
       <div className={e.arriba}>
         <Virgulilla ancho={58} />
         <p className="t-s">{p.invitacion}</p>
-        <p className={e.nombre}>{c.nombre.trim() || p.sinNombre}</p>
+        <p className={e.nombre} data-largo={c.nombre.trim().length > 22 || undefined}>{c.nombre.trim() || p.sinNombre}</p>
         <p className={`t-l ${e.cuando}`}>{c.fecha ? fechaLarga(c.fecha, lang) : p.sinFecha}</p>
         <p className="t-s suave">{SALONES[c.salon][lang]}, {con(p.personas, { n: c.invitados })}</p>
       </div>

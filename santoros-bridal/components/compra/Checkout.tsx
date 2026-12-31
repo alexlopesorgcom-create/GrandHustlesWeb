@@ -29,12 +29,14 @@ export function Checkout() {
   const [entrega, setEntrega] = useState<Pedido['entrega']>('tienda');
   const [plan, setPlan] = useState<'completo' | 'apartado'>('completo');
   const [procesando, setProcesando] = useState(false);
+  const [todas, setTodas] = useState(false);
   const [hecho, setHecho] = useState<Pedido | null>(null);
   const titulos = useRef<(HTMLHeadingElement | null)[]>([]);
   const pasos = useRef<HTMLDivElement>(null);
   const listo = useRef<HTMLHeadingElement>(null);
   const movido = useRef(false);
 
+  const muchas = bolsa.length > 2;
   const envio = entrega === 'domicilio' ? ENVIO : 0;
   const total = totalBolsa(bolsa) + envio;
   const hoy = plan === 'apartado' ? Math.round(total * APARTADO) : total;
@@ -164,9 +166,10 @@ export function Checkout() {
           ))}
         </div>
 
-        <aside className={e.resumen} aria-label={c.resumen}>
+        <aside className={e.resumen} aria-label={c.resumen} data-corto={(muchas && !todas) || undefined}>
           <h2 className="t-xl">{c.resumen}</h2>
           <LineasBolsa articulos={bolsa} fijo />
+          {muchas && <button type="button" className="hilo" aria-expanded={todas} onClick={() => setTodas(!todas)}>{todas ? c.verMenos : con(c.verTodos, { n: bolsa.length })}</button>}
           <dl>
             <div><dt>{t.bolsa.subtotal}</dt><dd className="cifra">{dinero(totalBolsa(bolsa))}</dd></div>
             <div><dt>{c.envio}</dt><dd className="cifra">{envio ? dinero(envio) : c.gratis}</dd></div>

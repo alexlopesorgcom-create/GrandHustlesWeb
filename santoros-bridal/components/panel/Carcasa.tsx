@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Dialogo } from '@/components/base/Dialogo';
 import { useT } from '@/components/base/Textos';
 import { Marca } from '@/components/marco/Marca';
@@ -19,6 +19,13 @@ export function Carcasa({ children }: { children: ReactNode }) {
   const p = t.panel;
   const camino = usePathname();
   const [pregunta, setPregunta] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  // En el teléfono las secciones se deslizan: la activa queda siempre a la vista.
+  useLayoutEffect(() => {
+    const tira = nav.current!;
+    const activa = tira.querySelector('[aria-current]')?.getBoundingClientRect();
+    if (activa) tira.scrollLeft += (activa.left + activa.right) / 2 - innerWidth / 2;
+  }, [camino]);
   const base = ruta(lang, 'panel');
   const otro = lang === 'es' ? 'en' : 'es';
   return (
@@ -28,7 +35,7 @@ export function Carcasa({ children }: { children: ReactNode }) {
           <Link href={ruta(lang, 'inicio')}><Marca /></Link>
           <p>{p.titulo}<span className="nota">{p.demo}</span></p>
         </div>
-        <nav aria-label={p.secciones2}>
+        <nav ref={nav} aria-label={p.secciones2}>
           <ul>
             {(Object.keys(SECCIONES) as Seccion[]).map((s) => {
               const href = `${base}${SECCIONES[s]}`;

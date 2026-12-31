@@ -63,8 +63,10 @@
 /* Filete de puntadas a un dedo del borde. */
 .invitacion::before { content: ''; position: absolute; inset: 11px; pointer-events: none; background: repeating-linear-gradient(90deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 0 100% / 100% 1px no-repeat, repeating-linear-gradient(0deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 0 0 / 1px 100% no-repeat, repeating-linear-gradient(0deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 100% 0 / 1px 100% no-repeat; }
 .arriba { display: grid; justify-items: center; gap: .55rem; text-align: center; }
+.arriba p { text-wrap: balance; }
 .arriba > :global(.suave) { margin-top: -.3rem; }
 .nombre { max-width: 100%; margin-top: .35rem; font: italic 400 clamp(2.7rem, 4.6vw, 4.4rem) / .98 var(--serif); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.nombre[data-largo] { font-size: clamp(2.2rem, 3.5vw, 3.3rem); }
 .cuando::first-letter { text-transform: uppercase; }
 .cordon { display: block; width: calc(100% + 6rem); max-width: none; margin: .4rem -3rem .2rem; height: 74px; overflow: visible; }
 .partidas li { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .55s var(--tela), opacity .35s, visibility .35s; }

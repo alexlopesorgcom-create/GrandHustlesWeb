@@ -66,7 +66,7 @@ export function Cotizador() {
         <div className={e.dos}>
           <div className="campo">
             <label htmlFor="p-nombre">{p.nombre}</label>
-            <input id="p-nombre" autoComplete="off" maxLength={28} value={c.nombre} onChange={(ev) => pon({ nombre: ev.target.value })} aria-describedby="p-aqui" />
+            <input id="p-nombre" autoComplete="off" maxLength={40} value={c.nombre} onChange={(ev) => pon({ nombre: ev.target.value })} aria-describedby="p-aqui" />
           </div>
           <div className="campo">
             <label htmlFor="p-fecha">{p.fecha}</label>

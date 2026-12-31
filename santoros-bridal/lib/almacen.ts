@@ -29,6 +29,9 @@ export interface Cita {
   hora: string;
   motivo: 'prueba' | 'medidas' | 'evento';
   nombre: string;
+  /** Solo las cuatro últimas cifras: la demo no guarda el teléfono completo. */
+  telefono?: string;
+  notas?: string;
   vestido?: string;
   estado: EstadoCita;
   propia?: boolean;
