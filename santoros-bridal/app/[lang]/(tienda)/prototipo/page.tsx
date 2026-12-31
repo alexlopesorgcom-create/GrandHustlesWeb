@@ -38,8 +38,8 @@ export default async function Prototipo({ params }: ConIdioma) {
         <section><h2 className="t-xl">{p.marca}</h2><p>{p.marcaTexto}</p></section>
         <section>
           <h2 className="t-xl">{p.contacto}</h2>
-          <address>{NEGOCIO.nombre}<br />{NEGOCIO.calle}<br />{NEGOCIO.ciudad}<br /><a href={NEGOCIO.tel} className="cifra">{NEGOCIO.telefono}</a></address>
-          <p className={e.enlaces}><a href={NEGOCIO.web} {...fuera}>{t.pie.pagina}</a><a href={NEGOCIO.instagram} {...fuera}>{t.pie.instagram}</a></p>
+          <address>{NEGOCIO.nombre}<br />{NEGOCIO.calle}<br />{NEGOCIO.ciudad}<br /><a href={NEGOCIO.tel} className="cifra">{NEGOCIO.telefono}</a><br /><a href={`mailto:${NEGOCIO.correo}`}>{NEGOCIO.correo}</a></address>
+          <p className={e.enlaces}><a href={NEGOCIO.web} {...fuera}>{t.pie.pagina}</a><a href={NEGOCIO.portafolio} {...fuera}>{t.pie.portafolio}</a><a href={NEGOCIO.instagram} {...fuera}>{t.pie.instagram}</a><a href={NEGOCIO.facebook} {...fuera}>{t.pie.facebook}</a></p>
         </section>
       </div>
     </Pagina>

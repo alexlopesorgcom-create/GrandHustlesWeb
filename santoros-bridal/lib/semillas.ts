@@ -80,13 +80,13 @@ export const citasSimuladas = (hoy: Date): Cita[] => {
 
 export const cotizacionesSimuladas = (hoy: Date): CotizacionGuardada[] =>
   ([
-    ['Ximena R.', 74, 120, 'arcos', 'clasico', 'nueva', 1], ['Renata L.', 131, 180, 'negro', 'gala', 'enviada', 3], ['Itzel G.', 58, 70, 'patio', 'intimo', 'aceptada', 6],
-    ['Camila O.', 160, 210, 'arcos', 'gala', 'enviada', 9], ['Aitana B.', 96, 100, 'jardin', 'clasico', 'aceptada', 15], ['Paola N.', 203, 140, 'patio', 'clasico', 'nueva', 2],
-  ] as const).map(([nombre, dias, invitados, salon, preset, estado, hace], i) => {
+    ['Ximena R.', 74, 120, 'arcos', 'clasico', 'nueva', 1, 12000], ['Renata L.', 131, 180, 'negro', 'gala', 'enviada', 3, 22000], ['Itzel G.', 58, 70, 'patio', 'intimo', 'aceptada', 6, 0],
+    ['Camila O.', 160, 210, 'arcos', 'gala', 'enviada', 9, 0], ['Aitana B.', 96, 100, 'jardin', 'clasico', 'aceptada', 15, 12000], ['Paola N.', 203, 140, 'patio', 'clasico', 'nueva', 2, 14000],
+  ] as const).map(([nombre, dias, invitados, salon, preset, estado, hace, presupuesto], i) => {
     const c = { invitados, salon: salon as SalonId, servicios: LISTA_SERVICIOS.filter((s) => (PRESETS[preset].servicios as readonly string[]).includes(s)) };
     // Las fiestas caen en sábado.
     const f = sumaDias(hoy, dias);
-    return { ...c, nombre, fecha: clave(sumaDias(f, 6 - f.getDay())), id: `Q-${208 + i}`, creada: clave(sumaDias(hoy, -hace)), total: total(c), estado };
+    return { ...c, nombre, fecha: clave(sumaDias(f, 6 - f.getDay())), id: `Q-${208 + i}`, creada: clave(sumaDias(hoy, -hace)), total: total(c), estado, ...(presupuesto > 0 && { presupuesto }) };
   }).toSorted((a, b) => b.creada.localeCompare(a.creada));
 
 export interface Semana {

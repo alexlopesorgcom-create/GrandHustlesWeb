@@ -4,8 +4,9 @@ import { Cuenta } from '@/components/base/Cuenta';
 import { useT } from '@/components/base/Textos';
 import { Virgulilla } from '@/components/base/Virgulilla';
 import { fechaLarga } from '@/lib/fechas';
+import type { Diccionario } from '@/content/es';
 import { con, dinero } from '@/lib/i18n';
-import { importe, LISTA_SERVICIOS, SALONES, SERVICIOS, total, type Cotizacion } from '@/lib/paquetes';
+import { importe, LISTA_SERVICIOS, saldo, SALONES, SERVICIOS, total, type Cotizacion } from '@/lib/paquetes';
 import e from './paquetes.module.css';
 
 /** Moño de dos cabos que cierra la invitación. */
@@ -22,11 +23,14 @@ function Cordon() {
   );
 }
 
+export const textoSaldo = (n: number, p: Diccionario['paquetes']) => (n === 0 ? p.justo : con(n > 0 ? p.queda : p.pasa, { x: dinero(Math.abs(n)) }));
+
 /** La cotización, escrita como la invitación de la fiesta. */
 export function Invitacion({ c }: { c: Cotizacion }) {
   const { t, lang } = useT();
   const p = t.paquetes;
   const suma = total(c);
+  const resta = saldo(c);
   return (
     <article id="invitacion" className={e.invitacion} data-tono="dia" data-imprime="" aria-label={p.total}>
       <div className={e.arriba}>
@@ -52,6 +56,13 @@ export function Invitacion({ c }: { c: Cotizacion }) {
           <div className={e.suma}>
             <p><span className="nota">{p.total}</span><span className="t-2xl"><Cuenta n={suma} /></span></p>
             <p className="nota cifra">{con(p.porPersona, { x: dinero(Math.round(suma / c.invitados)) })}</p>
+            {resta !== null && c.presupuesto && (
+              <p className={e.saldo} data-pasa={resta < 0 || undefined}>
+                <i aria-hidden="true" style={{ '--v': Math.min(1, suma / c.presupuesto) } as React.CSSProperties} />
+                <span className="nota cifra">{con(p.de, { x: dinero(c.presupuesto) })}</span>
+                <span className="t-s cifra">{textoSaldo(resta, p)}</span>
+              </p>
+            )}
           </div>
         ) : <p className={`suave ${e.nada}`}>{p.nada}</p>}
         <p className={`nota ${e.demo}`}>{p.demo}</p>

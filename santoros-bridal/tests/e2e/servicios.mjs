@@ -187,8 +187,36 @@ prueba('paquetes: puntos de partida, invitados y servicios recalculan el total',
   await expect(p).toHaveURL(/\/es\/panel\/cotizaciones$/);
   await expect(p.getByRole('heading', { name: 'Sofía' })).toBeVisible();
   const c = (await demo()).cotizaciones[0];
-  assert.equal(c.servicios.length, 8);
-  assert.equal(c.total, 1500 + 3600 + 1950 + 7100 + 860 + 1100 + 1450 + 520);
+  assert.equal(c.servicios.length, 11);
+  assert.equal(c.total, 1500 + 3600 + 1950 + 7100 + 860 + 1040 + 1420 + 1100 + 1450 + 780 + 520);
+});
+
+prueba('paquetes: el presupuesto dice cuánto queda y llega al panel', async ({ p, ir, demo }) => {
+  await ir('/es/paquetes');
+  const inv = p.locator('#invitacion');
+  const campo = p.getByLabel('Presupuesto');
+  await expect(inv).not.toContainText('Presupuesto de');
+  await campo.pressSequentially('13000');
+  await expect(campo).toHaveValue('13,000');
+  // Clásico: $12,270.
+  await expect(inv).toContainText('Quedan $730');
+  await p.getByRole('checkbox', { name: /Mesa de postres/ }).click();
+  await expect(inv).toContainText('Quedan $10');
+  await p.getByRole('checkbox', { name: /Barra/ }).click();
+  await expect(inv).toContainText('Se pasa por $1,010');
+  await expect(p.locator('#p-resta')).toHaveText('Se pasa por $1,010');
+  await campo.fill('sin límite');
+  await expect(campo).toHaveValue('');
+  await expect(inv).not.toContainText('Presupuesto de');
+  await campo.fill('14010');
+  await expect(inv).toContainText('Justo en el presupuesto');
+  await p.getByLabel('Nombre de la quinceañera').fill('Regina');
+  await p.getByRole('button', { name: 'Guardar cotización' }).click();
+  await p.getByRole('link', { name: 'Panel de la tienda' }).last().click();
+  const ficha = p.getByRole('listitem').filter({ has: p.getByRole('heading', { name: 'Regina' }) });
+  await expect(ficha).toContainText('Presupuesto de $14,010');
+  await expect(ficha).toContainText('Justo en el presupuesto');
+  if ((await demo()).cotizaciones[0].presupuesto !== 14010) throw new Error('no se guardó el presupuesto');
 });
 
 prueba('paquetes: sin servicios no se guarda y al imprimir solo sale la invitación', async ({ p, ir }) => {

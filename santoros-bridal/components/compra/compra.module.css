@@ -17,7 +17,7 @@
 .pieBolsa { display: grid; gap: .9rem; }
 .total, .bajo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .vacia { display: grid; gap: .8rem; padding-block: 1.5rem 2rem; }
-.vacia .acciones, .vacia > :last-child { margin-top: .8rem; }
+.vacia > :last-child { margin-top: .8rem; }
 
 /* --- Páginas de bolsa y pago --- */
 .pagina { padding: calc(var(--cabecera) + clamp(2rem, 5vw, 4.5rem)) var(--margen) calc(var(--seccion) + clamp(110px, 14vw, 220px)); }
@@ -44,7 +44,7 @@
 .bloque header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.4rem; padding-block: 1.3rem; }
 .bloque h2 { outline: none; color: var(--fg-2); transition: color .3s; }
 .bloque[data-on] h2, .bloque[data-hecho] h2 { color: var(--fg); }
-.bloque header > .hilo, .bloque header > :last-child:not(h2) { margin-left: auto; }
+.bloque header > :global(.hilo), .bloque header > :last-child:not(h2) { margin-left: auto; }
 .pliegue { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .7s var(--tela), opacity .3s; }
 .bloque[data-on] .pliegue { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .7s var(--tela), opacity .6s .15s; }
 .pliegue > div { min-height: 0; overflow: hidden; }
@@ -52,7 +52,7 @@
 /* Sitio para el contorno del foco dentro del pliegue. */
 .pliegue > div { margin-inline: -6px; padding-inline: 6px; }
 .formulario { display: grid; gap: 1.1rem; max-width: 34rem; }
-.formulario > .etiqueta, .formulario > button { justify-self: start; margin-top: .4rem; }
+.formulario > :global(.etiqueta), .formulario > button { justify-self: start; margin-top: .4rem; }
 .formulario :global(.error) { min-height: 1.45em; }
 .ejemplo { margin-top: 0; }
 .bloque[data-on] header { padding-bottom: .5rem; }
@@ -72,7 +72,7 @@
 .tarjeta svg { position: absolute; left: 0; right: 0; top: 26%; width: 100%; overflow: visible; }
 .tarjetaMarca { font: 500 1.35rem / 1 var(--serif); letter-spacing: -.02em; }
 .tarjetaMarca i { font-weight: 400; }
-.tarjeta > .cifra, .tarjeta > :nth-child(3) { margin-top: auto; font: 400 1.25rem / 1.4 var(--serif); letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; }
+.tarjeta > :global(.cifra), .tarjeta > :nth-child(3) { margin-top: auto; font: 400 1.25rem / 1.4 var(--serif); letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; }
 .tarjetaPie { display: flex; justify-content: space-between; font-size: var(--t-nota); color: #cdbda6; }
 .pagar { width: min(100%, 23.5rem); }
 .costura { display: block; width: min(100%, 23.5rem); height: 12px; margin-top: .5rem; }
@@ -83,7 +83,7 @@
 .hecho { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: clamp(2rem, 7vw, 8rem); align-items: start; }
 .hecho h1 { max-width: 11ch; outline: none; }
 .hecho > :first-child { display: grid; gap: 1.6rem; }
-.hecho > :first-child > .acciones { margin-top: .8rem; }
+.hecho > :first-child > :global(.acciones) { margin-top: .8rem; }
 .colgante { transform-origin: 50% 0; animation: cuelga 3.2s var(--tela) both; }
 .colgante > svg { display: block; width: 120px; margin: 0 auto -34px; position: relative; z-index: 1; overflow: visible; }
 .colgante > div { padding: 3.4rem 1.6rem 1.4rem; background: radial-gradient(circle at 50% 24px, var(--bg) 0 7px, transparent 7.5px), #fffaf0; clip-path: polygon(24% 0, 76% 0, 100% 64px, 100% 100%, 0 100%, 0 64px); }

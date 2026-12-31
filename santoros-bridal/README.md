@@ -35,12 +35,24 @@ npm run dev        # http://localhost:3000
 | Pago | `/es/checkout` | Tres pasos con tarjeta de demostración ya puesta. No pide datos de tarjeta |
 | Citas | `/es/citas` | Motivo, calendario, horas libres y comprobante |
 | Eventos | `/es/eventos` | Salones y momentos, visor ampliado, paso directo a la cotización |
-| Paquetes | `/es/paquetes` | Cotizador por invitados, salón y servicios; se imprime como invitación |
+| Paquetes | `/es/paquetes` | Cotizador por invitados, salón, servicios y presupuesto; se imprime como invitación |
 | Panel | `/es/panel` | Resumen, pedidos, citas, existencias y cotizaciones, conectado con la tienda |
 | Qué es real | `/es/prototipo` | Lista clara de lo real y lo simulado, y botón para borrar los datos |
 
 La tienda y el panel comparten los mismos datos: una compra, una cita o una cotización hechas en la tienda
 aparecen en el panel, y una talla puesta en cero en el panel sale agotada en la ficha.
+
+## Qué se tomó de la tienda
+
+| Dato | Fuente |
+|---|---|
+| Nombre, dirección y teléfono | El encargo; el teléfono coincide con su página |
+| Correo y enlaces a Instagram y Facebook | [Su página](https://brand.page/santorosbridalevents) |
+| Quinceañeras, Sweet 16, bodas y otros eventos | Su página y [su portafolio](https://brand.page/santorosbridalevents/portfolio) |
+| Barra, mesa de postres, limusina y party bus | Su portafolio |
+| Paquetes solo por teléfono y la frase sobre el presupuesto | Su página y su portafolio |
+
+Todo lo demás es simulado. Horario, precios, tallas, salones y fotografías no se han confirmado con la tienda.
 
 ## Cómo está organizado
 
@@ -56,7 +68,7 @@ tools/        Cómo se generaron las imágenes
 
 | Para cambiar | Archivo |
 |---|---|
-| Teléfono, dirección y enlaces | `lib/negocio.ts` |
+| Teléfono, dirección, correo y enlaces | `lib/negocio.ts` |
 | Vestidos, colores, precios y descripciones | `lib/catalogo.ts` |
 | Horario y horas de cita | `lib/fechas.ts` |
 | Servicios, salones y tarifas del cotizador | `lib/paquetes.ts`, `lib/eventos.ts` |
@@ -85,5 +97,5 @@ El proyecto está listo, pero no está conectado ni desplegado. Para publicarlo 
 ## De la demostración al producto
 
 Lo que falta decidir o conectar con la tienda: catálogo, precios, tallas y fotografías reales; horario y
-teléfono definitivos; salones y servicios que de verdad ofrece; pagos, reservas, cuentas del personal y base de
+teléfono definitivos; salones, lista completa de servicios; pagos, reservas, cuentas del personal y base de
 datos; política de cambios, impuestos y envíos; textos legales y revisión de accesibilidad con personas.

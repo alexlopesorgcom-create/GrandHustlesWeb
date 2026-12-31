@@ -23,7 +23,7 @@ export function Foto({ base, anchos, ancho, alto, alt, sizes, prioridad, clase =
       <source type="image/avif" srcSet={anchos.map((w) => `${base}-${w}.avif ${w}w`).join(', ')} sizes={sizes} />
       <img
         src={`${base}-${respaldo}.webp`} width={ancho} height={alto} alt={alt} className={clase} style={style}
-        loading={prioridad ? 'eager' : 'lazy'} fetchPriority={prioridad ? 'high' : undefined} decoding="async" draggable={false}
+        loading={prioridad ? 'eager' : 'lazy'} fetchPriority={prioridad ? 'high' : undefined} decoding={prioridad ? 'sync' : 'async'} draggable={false}
       />
     </picture>
   );

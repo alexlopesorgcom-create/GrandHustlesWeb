@@ -30,7 +30,7 @@
 .rotulo span { font-weight: 400; color: var(--fg-2); }
 .colores { display: flex; gap: .6rem; }
 .filaTalla { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .35rem; }
-.grupo > .nota, .grupo > :global(.error) { margin-top: .55rem; }
+.grupo > :global(.nota), .grupo > :global(.error) { margin-top: .55rem; }
 .grupo > :global(.error) { font-weight: 500; }
 .comprar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.8rem; margin-top: 2rem; }
 .comprar > :first-child { flex: 1 1 15rem; max-width: 24rem; min-height: 60px; }
@@ -44,7 +44,7 @@
 .tabla { font-size: var(--t-s); }
 .tabla th, .tabla td { padding: .5rem .4rem; text-align: start; border-bottom: 1px solid var(--linea); }
 .tabla [data-on] { background: var(--negro); color: var(--marfil); }
-.tablaCaja + .nota { margin-top: 1rem; }
+.tablaCaja + :global(.nota) { margin-top: 1rem; }
 
 /* --- Recorrido --- */
 .recorrido { margin-top: var(--seccion); }

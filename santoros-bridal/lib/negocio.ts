@@ -9,6 +9,8 @@ export const NEGOCIO = {
   web: 'https://brand.page/santorosbridalevents',
   portafolio: 'https://brand.page/santorosbridalevents/portfolio',
   instagram: 'https://www.instagram.com/santorosbridalandevents/',
+  facebook: 'https://www.facebook.com/profile.php?id=100054227001869',
+  correo: 'santorosbridal.info@gmail.com',
 } as const;
 
 /** Importe de ejemplo del envío a domicilio. No es una tarifa de la tienda. */

@@ -13,9 +13,10 @@ import { AFORO, ESCENAS } from '@/lib/eventos';
 import { clave, sumaDias } from '@/lib/fechas';
 import { con, dinero } from '@/lib/i18n';
 import { avisar } from '@/lib/interfaz';
-import { importe, INVITADOS, LISTA_SERVICIOS, PRESETS, SALONES, SERVICIOS, total, type Cotizacion, type SalonId, type ServicioId } from '@/lib/paquetes';
+import { NEGOCIO } from '@/lib/negocio';
+import { importe, INVITADOS, LISTA_SERVICIOS, PRESETS, saldo, SALONES, SERVICIOS, total, type Cotizacion, type SalonId, type ServicioId } from '@/lib/paquetes';
 import { ruta } from '@/lib/rutas';
-import { Invitacion } from './Invitacion';
+import { Invitacion, textoSaldo } from './Invitacion';
 import e from './paquetes.module.css';
 
 const LUGARES = Object.keys(SALONES) as SalonId[];
@@ -30,6 +31,7 @@ export function Cotizador() {
   const [resto, setResto] = useState<Omit<Cotizacion, 'salon'>>({ nombre: '', fecha: '', ...PRESETS.clasico });
   const c: Cotizacion = { ...resto, salon: salon ?? LUGARES.find((s) => s === pedido) ?? 'arcos' };
   const pon = (x: Partial<Omit<Cotizacion, 'salon'>>) => setResto((r) => ({ ...r, ...x }));
+  const resta = saldo(c);
   const [minimo, maximo] = AFORO[c.salon];
   const cabe = c.invitados >= minimo && c.invitados <= maximo;
 
@@ -46,7 +48,7 @@ export function Cotizador() {
         <header className={e.cabeza}>
           <h1 className="t-3xl">{p.titulo}</h1>
           <p className="t-l">{p.intro}</p>
-          <p className="nota">{p.demo}</p>
+          <p className="nota">{p.demo} {p.llama} <a href={NEGOCIO.tel} className="cifra">{NEGOCIO.telefono}</a>.</p>
         </header>
 
         <div role="group" aria-labelledby="p-punto" className={e.fila}>
@@ -86,6 +88,24 @@ export function Cotizador() {
           <p className="nota" role="status">{!cabe && con(p.aforo, { s: SALONES[c.salon][lang].toLowerCase(), a: minimo, b: maximo })}</p>
         </div>
 
+        <div className={`${e.fila} ${e.presupuesto}`}>
+          <div>
+            <label htmlFor="p-pres" className={e.rotulo}>{p.presupuesto}</label>
+            <div className={e.monto}>
+              <span aria-hidden="true">$</span>
+              <input
+                id="p-pres" inputMode="numeric" autoComplete="off" maxLength={7} aria-describedby="p-resta" value={c.presupuesto ? c.presupuesto.toLocaleString('en-US') : ''}
+                onChange={(ev) => pon({ presupuesto: Number(ev.target.value.replace(/\D/g, '')) || undefined })}
+              />
+            </div>
+            <p id="p-resta" className="nota" role="status">{resta === null ? p.opcional : textoSaldo(resta, p)}</p>
+          </div>
+          <blockquote className={e.lema}>
+            <p className="t-l">{p.lema}</p>
+            <footer className="nota">{p.lemaDe}</footer>
+          </blockquote>
+        </div>
+
         <fieldset className={e.fila}>
           <legend className={e.rotulo}>{p.salon}</legend>
           <div className={e.salones}>
@@ -123,7 +143,7 @@ export function Cotizador() {
       </div>
 
       <a href="#invitacion" className={e.barra} data-no-imprime="">
-        <span className="nota">{p.total}</span>
+        <span className="nota">{p.total}{resta !== null && <span className={e.barraSaldo}>{textoSaldo(resta, p)}</span>}</span>
         <span className="t-xl"><Cuenta n={total(c)} /></span>
       </a>
     </div>

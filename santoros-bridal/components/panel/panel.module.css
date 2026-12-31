@@ -35,7 +35,7 @@
 
 .agenda li { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: .8rem; align-items: baseline; padding: .7rem 0; border-top: 1px solid var(--linea); font-size: var(--t-s); }
 .agenda b { font-weight: 500; }
-.agenda .nota, .agenda li :global(.nota) { display: block; }
+.agenda :global(.nota) { display: block; }
 /* Estado: siempre escrito. La puntada discontinua marca lo que espera respuesta. */
 .estado { position: relative; padding-left: 1.6rem; font-size: var(--t-nota); white-space: nowrap; }
 .estado::before { content: ''; position: absolute; left: 0; top: .72em; width: 1.15rem; height: 2px; background: var(--hilo); }
@@ -125,7 +125,10 @@
 .cotizaciones > li[data-propia] { outline: 1px dashed var(--hilo); outline-offset: -6px; }
 .cotArriba { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; }
 .cotizaciones h2 { margin: .5rem 0 .2rem; font: italic 400 2.2rem / 1 var(--serif); letter-spacing: -.025em; }
-.cotTotal { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; margin-top: auto; padding-top: .9rem; }
+.cotTotal, .cotSaldo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; }
+.cotTotal { margin-top: auto; padding-top: .9rem; }
+.cotSaldo { margin-top: .1rem; }
+.cotSaldo[data-pasa] > :last-child { color: var(--alerta); }
 
 @media (max-width: 1240px) {
   .dias { grid-template-columns: minmax(0, 1fr); gap: 0; }

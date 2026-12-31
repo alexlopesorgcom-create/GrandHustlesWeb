@@ -3,7 +3,7 @@
 .mandos { display: grid; gap: clamp(2.6rem, 4.6vw, 4.2rem); }
 .cabeza { display: grid; gap: 1rem; }
 .cabeza p { max-width: 32rem; }
-.cabeza .nota { margin-top: -.3rem; }
+.cabeza :global(.nota) { margin-top: -.3rem; }
 .rotulo { display: block; margin-bottom: 1rem; font: 400 var(--t-xl) / 1.05 var(--serif); letter-spacing: -.016em; }
 
 .presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -27,7 +27,16 @@
 .deslizador input::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: 9px; border: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #f7eee2 26%, #d9c6ad 62%, #8f7a63 100%); box-shadow: 0 5px 14px rgb(0 0 0 / .6); transition: scale .3s var(--tela); }
 .deslizador input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #f7eee2 26%, #d9c6ad 62%, #8f7a63 100%); box-shadow: 0 5px 14px rgb(0 0 0 / .6); }
 .deslizador input:active::-webkit-slider-thumb { scale: 1.12; }
-.deslizador + .nota { min-height: 1.45em; margin-top: .3rem; }
+.deslizador + :global(.nota) { min-height: 1.45em; margin-top: .3rem; }
+
+.presupuesto { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem clamp(1.5rem, 3vw, 3rem); align-items: end; }
+.monto { display: flex; align-items: baseline; gap: .3rem; border-bottom: 1px solid var(--fg); font: 400 clamp(2rem, 3vw, 2.7rem) / 1.2 var(--serif); font-variant-numeric: lining-nums; }
+.monto input { width: 100%; min-width: 0; min-height: 52px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: inherit; outline: 0; }
+.monto:focus-within { box-shadow: 0 1px 0 var(--hilo); border-color: var(--hilo); }
+.monto + :global(.nota) { margin-top: .5rem; }
+.lema { padding-bottom: .2rem; }
+.lema p { font-style: italic; }
+.lema footer { margin-top: .4rem; }
 
 .salones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
 .salones label { display: grid; gap: .55rem; align-content: start; font-size: var(--t-s); line-height: 1.3; cursor: pointer; color: var(--fg-2); transition: color .3s; }
@@ -38,7 +47,7 @@
 .salones label:has(:checked) img { opacity: 1; transform: scale(1.05); }
 .salones label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 5px; }
 @media (hover: hover) { .salones label:hover img { opacity: .9; } }
-.salones + .nota { margin-top: 1rem; }
+.salones + :global(.nota) { margin-top: 1rem; }
 
 .servicios > button { padding-block: .8rem; border-top: 1px solid var(--linea); }
 .servicios > button:last-child { border-bottom: 1px solid var(--linea); }
@@ -53,7 +62,7 @@
 /* Filete de puntadas a un dedo del borde. */
 .invitacion::before { content: ''; position: absolute; inset: 11px; pointer-events: none; background: repeating-linear-gradient(90deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(90deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 0 100% / 100% 1px no-repeat, repeating-linear-gradient(0deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 0 0 / 1px 100% no-repeat, repeating-linear-gradient(0deg, var(--hilo-dia) 0 6px, transparent 6px 11px) 100% 0 / 1px 100% no-repeat; }
 .arriba { display: grid; justify-items: center; gap: .55rem; text-align: center; }
-.arriba > .suave { margin-top: -.3rem; }
+.arriba > :global(.suave) { margin-top: -.3rem; }
 .nombre { max-width: 100%; margin-top: .35rem; font: italic 400 clamp(2.7rem, 4.6vw, 4.4rem) / .98 var(--serif); letter-spacing: -.03em; overflow-wrap: anywhere; }
 .cuando::first-letter { text-transform: uppercase; }
 .cordon { display: block; width: calc(100% + 6rem); max-width: none; margin: .4rem -3rem .2rem; height: 74px; overflow: visible; }
@@ -63,20 +72,27 @@
 .partidas i { flex: 1; border-bottom: 1px dotted rgb(28 22 18 / .35); }
 .suma { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; margin-top: .8rem; padding-top: .9rem; border-top: 1px solid var(--fg); }
 .suma > p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; width: 100%; }
-.suma > p:last-child { margin-left: auto; }
+.suma > p:nth-child(2) { margin-left: auto; }
 .suma :global(.t-2xl) { font-size: clamp(2.4rem, 3.6vw, 3.6rem); }
+.suma > .saldo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; width: 100%; margin: 1rem 0 0; }
+/* Lo gastado va cosido; lo que queda, todavía suelto. */
+.saldo i { flex: 1 0 100%; height: 2px; margin-bottom: .5rem; background: linear-gradient(var(--hilo-dia), var(--hilo-dia)) 0 0 / calc(var(--v) * 100%) 2px no-repeat, repeating-linear-gradient(90deg, var(--hilo-dia) 0 5px, transparent 5px 10px) 0 50% / 100% 1px no-repeat; transition: background-size .8s var(--tela); }
+.saldo > :last-child { font-weight: 500; }
+.saldo[data-pasa] > :last-child { color: var(--alerta); }
 .nada { margin-top: 1rem; }
 .demo { margin-top: 1rem; font-size: .75rem; }
 .acciones > :first-child { flex: 1 1 14rem; }
 
 .barra { display: none; }
+.barraSaldo { display: block; color: var(--fg); }
 
 @media (max-width: 900px) {
   .rejilla { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   .lado { position: static; }
   .presets button { padding-right: .4rem; }
   .presets :global(.t-xl) { font-size: 1.5rem; }
-  .dos { grid-template-columns: minmax(0, 1fr); }
+  .dos, .presupuesto { grid-template-columns: minmax(0, 1fr); }
+  .lema { order: -1; }
   .salones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .salonFoto { aspect-ratio: 4 / 3; }
   /* El total acompaña hasta llegar a la invitación. */

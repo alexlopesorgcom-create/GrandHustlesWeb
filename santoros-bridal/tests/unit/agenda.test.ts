@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { clave, deClave, hora, HORAS, horasLibres, mesDe, rejilla, sumaDias } from '../../lib/fechas.ts';
-import { INVITADOS, importe, LISTA_SERVICIOS, PRESETS, SALONES, total } from '../../lib/paquetes.ts';
+import { INVITADOS, importe, LISTA_SERVICIOS, PRESETS, saldo, SALONES, total } from '../../lib/paquetes.ts';
 
 test('las claves de fecha no se mueven con el huso ni con el cambio de hora', () => {
   for (let i = 0; i < 800; i++) {
@@ -46,5 +46,9 @@ test('la cotización suma servicios, invitados y salón', () => {
   for (const s of Object.keys(SALONES) as (keyof typeof SALONES)[])
     for (let n = INVITADOS.min; n < INVITADOS.max; n += INVITADOS.paso)
       assert.ok(total({ invitados: n + INVITADOS.paso, salon: s, servicios: LISTA_SERVICIOS }) > total({ invitados: n, salon: s, servicios: LISTA_SERVICIOS }));
+  assert.equal(saldo(c), null, 'sin presupuesto no hay saldo');
+  assert.equal(saldo({ ...c, presupuesto: 7000 }), 300);
+  assert.equal(saldo({ ...c, presupuesto: 6700 }), 0);
+  assert.equal(saldo({ ...c, presupuesto: 6000 }), -700);
   for (const p of Object.values(PRESETS)) assert.ok(p.invitados >= INVITADOS.min && p.invitados <= INVITADOS.max && p.invitados % INVITADOS.paso === 0);
 });

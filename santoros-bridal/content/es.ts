@@ -72,7 +72,7 @@ export const es = {
   },
   eventos: {
     titulo: 'La noche completa', intro: 'Cuatro salones y cinco momentos, montados como ejemplo para imaginar la fiesta.',
-    salones: 'Salones', momentos: 'Momentos', nota: 'Escenas ilustrativas creadas por computadora. No representan salones ni eventos reales.',
+    salones: 'Salones', momentos: 'Momentos', nota: 'Escenas ilustrativas creadas por computadora. No representan salones ni eventos reales.', reales: 'Ver eventos reales en su portafolio',
     invitados: 'Ideal para {a} a {b} invitados', usar: 'Usar en mi cotización', ampliar: 'Ampliar', de: '{i} de {n}', cotizar: 'Armar un paquete',
     lugares: {
       arcos: { t: 'Salón de los arcos', d: 'Muros de yeso, candelabros en línea y pista de madera al centro. La luz sube desde el suelo y dibuja cada arco.' },
@@ -90,10 +90,12 @@ export const es = {
   },
   paquetes: {
     titulo: 'Arma tu noche', intro: 'Mueve los invitados, elige salón y servicios. La invitación lleva la cuenta.',
-    demo: 'Servicios e importes de ejemplo. No son una oferta de la tienda.', punto: 'Punto de partida', presets: { intimo: 'Íntimo', clasico: 'Clásico', gala: 'Gran gala' },
+    demo: 'Importes de ejemplo. No son una oferta de la tienda.', llama: 'Para sus paquetes reales, llama al', punto: 'Punto de partida', presets: { intimo: 'Íntimo', clasico: 'Clásico', gala: 'Gran gala' },
     invitados: 'Invitados', salon: 'Salón', servicios: 'Servicios', nombre: 'Nombre de la quinceañera', fecha: 'Fecha', sinNombre: 'tu nombre', sinFecha: 'Fecha por elegir',
     invitacion: 'Tenemos el honor de invitarle a los quince años de', personas: '{n} invitados', total: 'Total de muestra', porPersona: '{x} por invitado', nada: 'Elige al menos un servicio para ver el total.', aqui: 'Lo que escribas se queda en este navegador.', aforo: 'El {s} es ideal para {a} a {b} invitados.',
     guardar: 'Guardar cotización', guardada: 'Cotización guardada en el panel de la tienda', imprimir: 'Imprimir o guardar en PDF', cita: 'Hablarlo en una cita', noSalon: 'Sin renta de salón',
+    presupuesto: 'Presupuesto', opcional: 'Opcional. Verás cuánto queda con cada cambio.', queda: 'Quedan {x}', pasa: 'Se pasa por {x}', justo: 'Justo en el presupuesto', de: 'Presupuesto de {x}',
+    lema: '«Ningún sueño es demasiado grande o demasiado pequeño».', lemaDe: 'De la página de la tienda',
   },
   bolsa: {
     titulo: 'Bolsa', vacia: 'La bolsa está vacía', vaciaTexto: 'Empieza por un vestido del perchero o arma el tuyo.', cantidad: 'Cantidad', menos: 'Quitar uno', mas: 'Añadir uno', quitar: 'Quitar', quitado: '{nombre} salió de la bolsa',
@@ -122,13 +124,13 @@ export const es = {
   },
   prototipo: {
     titulo: 'Qué es real y qué es simulado', intro: 'Este sitio es una propuesta comercial de SHINOVARE para Santoro’s Bridal. Sirve para imaginar la plataforma, no para vender todavía.',
-    real: 'Es real', reales: ['El nombre, la dirección y el teléfono de la tienda.', 'Que ofrece vestidos de quinceañera y organización de eventos.', 'Los enlaces a su página y a su Instagram.'],
-    sim: 'Es simulado', simulados: ['Los doce vestidos: nombres, descripciones, colores, tallas y precios.', 'Las existencias, la agenda, los pedidos y todas las personas del panel.', 'Los salones, los servicios y los importes del cotizador.', 'El pago. No hay pasarela, cobro ni tarjeta.'],
+    real: 'Es real', reales: ['El nombre, la dirección, el teléfono y el correo de la tienda.', 'Que ofrece vestidos de quinceañera y organiza quinceañeras, Sweet 16, bodas y otros eventos.', 'Que en su portafolio hay barra, mesa de postres, limusina y party bus.', 'La frase del cotizador sobre el presupuesto y los enlaces a sus páginas.'],
+    sim: 'Es simulado', simulados: ['Los doce vestidos: nombres, descripciones, colores, tallas y precios.', 'Las existencias, la agenda, los pedidos y todas las personas del panel.', 'Los salones, los importes y el resto de los servicios del cotizador.', 'El pago. No hay pasarela, cobro ni tarjeta.'],
     img: 'Las imágenes', imgTexto: 'Todas las fotografías son ilustrativas. SHINOVARE las creó por computadora para esta demostración: no muestran vestidos, salones ni clientas de la tienda. En el sitio definitivo van las fotografías reales.',
     datos: 'Tus datos', datosTexto: 'Lo que escribas se guarda solo en este navegador y puedes borrarlo aquí. El sitio no tiene base de datos, analítica ni conexión con otros servicios.', borrar: 'Borrar mis datos de la demo', borrado: 'Datos borrados de este navegador',
     marca: 'La identidad', marcaTexto: 'El rótulo, los colores y la virgulilla dorada son una propuesta. Si la tienda ya tiene logotipo, la plataforma lo adopta.', contacto: 'Datos públicos de la tienda',
   },
-  pie: { visita: 'Visita', explora: 'Explora', siguenos: 'En línea', pagina: 'Página de la tienda', instagram: 'Instagram', legal: 'Demostración comercial. Colección, precios, existencias y salones simulados. Imágenes ilustrativas creadas por computadora.', tienda: 'Para la tienda' },
+  pie: { visita: 'Visita', explora: 'Explora', siguenos: 'En línea', pagina: 'Página de la tienda', instagram: 'Instagram', facebook: 'Facebook', correo: 'Correo', portafolio: 'Portafolio', legal: 'Demostración comercial. Colección, precios, existencias y salones simulados. Imágenes ilustrativas creadas por computadora.', tienda: 'Para la tienda' },
   noexiste: { titulo: 'Esta página no está en el perchero', texto: 'La dirección cambió o nunca existió.', volver: 'Ver los vestidos' },
 };
 

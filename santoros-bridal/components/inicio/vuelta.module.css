@@ -88,7 +88,7 @@
   .actos li:nth-child(n) { left: var(--margen); right: var(--margen); }
   .entrada { bottom: max(3.4rem, env(safe-area-inset-bottom)); gap: .9rem; }
   .entrada p { font-size: 1.22rem; max-width: 24rem; }
-  .entrada .acciones, .entrada > :last-child { gap: .8rem 1.5rem; flex-wrap: nowrap; }
+  .entrada :global(.acciones), .entrada > :last-child { gap: .8rem 1.5rem; flex-wrap: nowrap; }
   .actos li { bottom: 4rem; gap: .35rem; }
   .actos li p { max-width: 26rem; }
   .mando { left: var(--margen); right: var(--margen); bottom: .5rem; width: auto; display: flex; align-items: center; gap: 1rem; }
@@ -138,4 +138,8 @@
 @media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 4/5) {
   .salon { top: calc(var(--h) - var(--suelo) - var(--w) * .8625); height: calc(var(--w) * 1.125); clip-path: inset(0 0 calc(var(--w) * .2625 - var(--suelo)) 0); }
   .entrada { top: calc(var(--h) - 3.4rem); }
+}
+@media (prefers-reduced-motion: reduce) and (max-height: 500px) and (min-aspect-ratio: 4/5) {
+  .entrada { top: calc(var(--h) - 2.1rem); }
+  .mando, .lugar { top: calc(var(--h) - .55rem); }
 }

@@ -74,7 +74,7 @@ export const en: Diccionario = {
   },
   eventos: {
     titulo: 'The whole night', intro: 'Four venues and five moments, staged as examples to picture the party.',
-    salones: 'Venues', momentos: 'Moments', nota: 'Illustrative computer-generated scenes. They do not show real venues or events.',
+    salones: 'Venues', momentos: 'Moments', nota: 'Illustrative computer-generated scenes. They do not show real venues or events.', reales: 'See real events in their portfolio',
     invitados: 'Ideal for {a} to {b} guests', usar: 'Use in my quote', ampliar: 'Enlarge', de: '{i} of {n}', cotizar: 'Build a package',
     lugares: {
       arcos: { t: 'Hall of arches', d: 'Plaster walls, a line of chandeliers and a wood dance floor. Light rises from the ground and draws every arch.' },
@@ -92,10 +92,12 @@ export const en: Diccionario = {
   },
   paquetes: {
     titulo: 'Build your night', intro: 'Set the guest count, then choose a venue and services. The invitation keeps the tally.',
-    demo: 'Sample services and amounts. This is not an offer from the store.', punto: 'Starting point', presets: { intimo: 'Intimate', clasico: 'Classic', gala: 'Grand gala' },
+    demo: 'Sample amounts. This is not an offer from the store.', llama: 'For their actual packages, call', punto: 'Starting point', presets: { intimo: 'Intimate', clasico: 'Classic', gala: 'Grand gala' },
     invitados: 'Guests', salon: 'Venue', servicios: 'Services', nombre: 'Quinceañera’s name', fecha: 'Date', sinNombre: 'your name', sinFecha: 'Date to be chosen',
     invitacion: 'We are honored to invite you to the quinceañera of', personas: '{n} guests', total: 'Sample total', porPersona: '{x} per guest', nada: 'Choose at least one service to see the total.', aqui: 'What you type stays in this browser.', aforo: 'The {s} is ideal for {a} to {b} guests.',
     guardar: 'Save quote', guardada: 'Quote saved to the store dashboard', imprimir: 'Print or save as PDF', cita: 'Talk it over in person', noSalon: 'Venue rental not included',
+    presupuesto: 'Budget', opcional: 'Optional. See what’s left with every change.', queda: '{x} left', pasa: '{x} over', justo: 'Right on budget', de: 'Budget of {x}',
+    lema: '“No dream is too big nor too small.”', lemaDe: 'From the store’s page',
   },
   bolsa: {
     titulo: 'Bag', vacia: 'Your bag is empty', vaciaTexto: 'Start with a gown from the rail or build your own.', cantidad: 'Quantity', menos: 'Remove one', mas: 'Add one', quitar: 'Remove', quitado: '{nombre} was removed from the bag',
@@ -124,12 +126,12 @@ export const en: Diccionario = {
   },
   prototipo: {
     titulo: 'What’s real and what’s simulated', intro: 'This site is a commercial proposal by SHINOVARE for Santoro’s Bridal. It exists to picture the platform, not to sell yet.',
-    real: 'Real', reales: ['The store’s name, address and phone number.', 'That it offers quinceañera gowns and event planning.', 'The links to its page and Instagram.'],
-    sim: 'Simulated', simulados: ['All twelve gowns: names, descriptions, colors, sizes and prices.', 'Stock, calendar, orders and every person in the dashboard.', 'The venues, services and amounts in the quote builder.', 'Payment. There is no gateway, charge or card.'],
+    real: 'Real', reales: ['The store’s name, address, phone number and email.', 'That it offers quinceañera gowns and plans quinceañeras, Sweet 16s, weddings and other events.', 'That its portfolio includes bartending, a dessert table, limos and party buses.', 'The line about budgets in the quote builder, and the links to its pages.'],
+    sim: 'Simulated', simulados: ['All twelve gowns: names, descriptions, colors, sizes and prices.', 'Stock, calendar, orders and every person in the dashboard.', 'The venues, the amounts and the other services in the quote builder.', 'Payment. There is no gateway, charge or card.'],
     img: 'The images', imgTexto: 'Every photograph is illustrative. SHINOVARE created them by computer for this demo: they do not show the store’s gowns, venues or customers. The finished site will use real photography.',
     datos: 'Your data', datosTexto: 'What you type is kept only in this browser, and you can delete it here. The site has no database, analytics or connection to other services.', borrar: 'Delete my demo data', borrado: 'Data deleted from this browser',
     marca: 'The identity', marcaTexto: 'The wordmark, colors and gold tilde are a proposal. If the store already has a logo, the platform will adopt it.', contacto: 'Public store details',
   },
-  pie: { visita: 'Visit', explora: 'Explore', siguenos: 'Online', pagina: 'Store page', instagram: 'Instagram', legal: 'Commercial demo. Collection, prices, stock and venues are simulated. Illustrative computer-generated images.', tienda: 'For the store' },
+  pie: { visita: 'Visit', explora: 'Explore', siguenos: 'Online', pagina: 'Store page', instagram: 'Instagram', facebook: 'Facebook', correo: 'Email', portafolio: 'Portfolio', legal: 'Commercial demo. Collection, prices, stock and venues are simulated. Illustrative computer-generated images.', tienda: 'For the store' },
   noexiste: { titulo: 'This page isn’t on the rail', texto: 'The address changed or never existed.', volver: 'See the gowns' },
 };

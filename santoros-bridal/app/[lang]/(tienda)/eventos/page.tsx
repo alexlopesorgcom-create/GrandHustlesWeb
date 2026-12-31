@@ -3,6 +3,7 @@ import { Pagina } from '@/components/base/Pagina';
 import { Galeria } from '@/components/eventos/Galeria';
 import e from '@/components/eventos/eventos.module.css';
 import { diccionario } from '@/lib/diccionarios';
+import { NEGOCIO } from '@/lib/negocio';
 import { idiomaDe, metadatos, type ConIdioma } from '@/lib/pagina';
 import { ruta } from '@/lib/rutas';
 
@@ -22,6 +23,7 @@ export default async function Eventos({ params }: ConIdioma) {
         <div>
           <p className="t-l">{t.eventos.intro}</p>
           <p className="nota">{t.eventos.nota}</p>
+          <p><a href={NEGOCIO.portafolio} target="_blank" rel="noopener noreferrer" className="hilo">{t.eventos.reales}</a></p>
         </div>
       </header>
       <Galeria />

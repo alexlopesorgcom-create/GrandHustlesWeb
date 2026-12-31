@@ -2,6 +2,7 @@
 
 import { useT } from '@/components/base/Textos';
 import type { CotizacionGuardada } from '@/lib/almacen';
+import { textoSaldo } from '@/components/paquetes/Invitacion';
 import { fechaCorta, fechaLarga } from '@/lib/fechas';
 import { con, dinero } from '@/lib/i18n';
 import { avisar } from '@/lib/interfaz';
@@ -36,6 +37,7 @@ function Contenido({ hoy }: { hoy: Date }) {
             <p className="t-s suave">{SALONES[c.salon][lang]}, {con(p.invitados, { n: c.invitados })}</p>
             <p className="nota">{c.servicios.map((s) => SERVICIOS[s][lang]).join(', ')}</p>
             <p className={e.cotTotal}><span className="nota">{t.paquetes.total}</span><span className="t-xl cifra">{dinero(c.total)}</span></p>
+            {!!c.presupuesto && <p className={e.cotSaldo} data-pasa={c.total > c.presupuesto || undefined}><span className="nota cifra">{con(t.paquetes.de, { x: dinero(c.presupuesto) })}</span><span className="t-s cifra">{textoSaldo(c.presupuesto - c.total, t.paquetes)}</span></p>}
             {c.estado !== 'aceptada' && (
               <button type="button" className="hilo" onClick={() => poner(c, c.estado === 'nueva' ? 'enviada' : 'aceptada')} aria-label={`${c.estado === 'nueva' ? p.enviar : p.aceptar}: ${c.nombre}`}>{c.estado === 'nueva' ? p.enviar : p.aceptar}</button>
             )}

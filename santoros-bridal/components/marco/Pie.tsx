@@ -19,7 +19,8 @@ export function Pie({ t, lang }: { t: Diccionario; lang: Idioma }) {
           <h2 className={e.pieTitulo}>{t.pie.visita}</h2>
           <address>
             <a href={NEGOCIO.mapa} {...fuera}>{NEGOCIO.calle}<br />{NEGOCIO.ciudad}</a><br />
-            <a href={NEGOCIO.tel} className="cifra">{NEGOCIO.telefono}</a>
+            <a href={NEGOCIO.tel} className="cifra">{NEGOCIO.telefono}</a><br />
+            <a href={`mailto:${NEGOCIO.correo}`}>{t.pie.correo}</a>
           </address>
         </div>
         <nav aria-labelledby="pie-explora">
@@ -30,6 +31,7 @@ export function Pie({ t, lang }: { t: Diccionario; lang: Idioma }) {
           <h2 className={e.pieTitulo}>{t.pie.siguenos}</h2>
           <ul>
             <li><a href={NEGOCIO.instagram} {...fuera}>{t.pie.instagram}</a></li>
+            <li><a href={NEGOCIO.facebook} {...fuera}>{t.pie.facebook}</a></li>
             <li><a href={NEGOCIO.web} {...fuera}>{t.pie.pagina}</a></li>
           </ul>
           <h2 className={e.pieTitulo}>{t.pie.tienda}</h2>
