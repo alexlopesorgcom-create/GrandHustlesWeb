@@ -38,21 +38,29 @@ export interface Hueco {
   col: 3 | 4 | 6;
   /** Fotografía grande: a la izquierda o a la derecha del grupo. */
   grande?: 'izq' | 'der';
+  /** Fila en la que empieza la grande. Reservarla deja a su lado las cuatro pequeñas, no las del final. */
+  fila?: number;
   /** En móvil ocupa todo el ancho. */
   ancho: boolean;
 }
+const RESTO: Record<number, Hueco['col']> = { 1: 6, 2: 6, 3: 4, 4: 3, 6: 4 };
+
 export const disposicion = (n: number): Hueco[] => {
   const r: Hueco[] = [];
-  const grupos = Math.floor(n / 5);
+  // Una sola de sobra quedaría suelta: el último grupo se reparte con ella en dos filas de tres.
+  const grupos = Math.floor(n / 5) - (n > 5 && n % 5 === 1 ? 1 : 0);
   for (let g = 0; g < grupos; g++) {
     const der = g % 2 === 1;
     for (let i = 0; i < 5; i++) {
       const grande = der ? i === 4 : i === 0;
-      r.push(grande ? { col: 6, grande: der ? 'der' : 'izq', ancho: true } : { col: 3, ancho: false });
+      r.push(grande ? { col: 6, grande: der ? 'der' : 'izq', fila: g * 2 + 1, ancho: true } : { col: 3, ancho: false });
     }
   }
   const resto = n - grupos * 5;
-  const col = ({ 1: 6, 2: 6, 3: 4, 4: 3 } as const)[resto as 1 | 2 | 3 | 4];
-  for (let i = 0; i < resto; i++) r.push({ col, ancho: resto % 2 === 1 && i === 0 });
+  for (let i = 0; i < resto; i++) r.push({ col: RESTO[resto]!, ancho: resto % 2 === 1 && i === 0 });
   return r;
 };
+
+/** `sizes` de la fotografía de cada hueco. La grande es más alta que 3:4: se dibuja más ancha de lo que se ve. */
+export const tamanos = ({ col, grande, ancho }: Hueco) =>
+  `(max-width: 1040px) ${ancho ? '92vw' : '46vw'}, ${grande ? '54vw' : col === 6 ? '46vw' : col === 4 ? '30vw' : '22vw'}`;

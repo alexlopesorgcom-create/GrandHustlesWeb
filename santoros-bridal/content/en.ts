@@ -19,7 +19,7 @@ export const en: Diccionario = {
   home: {
     antes: 'Gowns for your', despues: 'in Santa Ana',
     entrada: 'Gowns and event planning for the night everyone turns to look at you.',
-    ver: 'See the gowns', cita: 'Book a visit', gira: 'Scroll or drag: the gown turns', girar: 'Turn the gown',
+    ver: 'See the gowns', cita: 'Book a visit', gira: 'Scroll or drag: the gown turns', giraQuieto: 'Drag: the gown turns', girar: 'Turn the gown',
     actos: [
       { t: 'The entrance', d: 'Five layers of shimmering tulle. The light in the room does the rest.' },
       { t: 'The walk', d: 'The lace cape starts at the shoulders and arrives a moment after you do.' },
@@ -34,7 +34,7 @@ export const en: Diccionario = {
     ],
     verVestido: 'See {nombre}',
     prueba: 'Change the color right here', pruebaTexto: 'Skirt, neckline, sleeves, embroidery and thread. Choose, and the gown changes instantly, front and back.', abrir: 'Open the atelier',
-    noche: 'And as evening falls, the ballroom', nocheTexto: 'Sample settings to picture the table, the entrance and the waltz before you decide.', verEventos: 'See events and venues', armar: 'Build a package',
+    noche: 'And at dusk, the ballroom', nocheTexto: 'Sample settings to picture the table, the entrance and the waltz before you decide.', verEventos: 'See events and venues', armar: 'Build a package',
     visita: 'Come try it on', visitaTexto: 'Choose a day and time. In this demo the booking is not sent to the store.', llegar: 'Directions', llamar: 'Call',
   },
   catalogo: {
@@ -86,7 +86,7 @@ export const en: Diccionario = {
       entrada: { t: 'The entrance', d: 'A floral ring, sheer drapes and candles at floor level for the moment the doors open.' },
       vals: { t: 'The waltz', d: 'Seen from above, the gown opens like a flower on the dance floor.' },
       mesa: { t: 'The head table', d: 'Gold-rimmed china, roses down the center and a candle at every seat.' },
-      corona: { t: 'The crowning', d: 'A pearl and crystal tiara on a velvet cushion.' },
+      corona: { t: 'The crowning', d: 'A pearl and crystal tiara on a satin cushion.' },
       pastel: { t: 'The cake', d: 'Four tiers, piped garlands and the same roses as the tables.' },
     },
   },
@@ -111,7 +111,7 @@ export const en: Diccionario = {
     pago: 'Demo card', titular: 'Sample customer', vence: 'Expires', terminacion: 'ending in 0000', completo: 'Pay in full', apartado: 'Reserve with 30%', apartadoD: '{a} today, the rest at pickup', plan: 'Payment plan',
     resumen: 'Summary', envio: 'Delivery', total: 'Sample total', hoy: 'Today', completar: 'Complete demo purchase', procesando: 'Simulating payment',
     listo: 'Demo purchase complete', listoTexto: 'Order {id}. Nothing was charged. This is how the store would see it.', verPanel: 'See it in the dashboard', inicio: 'Back to home',
-    vacio: 'Nothing to pay for', vacioTexto: 'Add a gown to the bag to walk through the demo checkout.',
+    vacio: 'Nothing to pay yet', vacioTexto: 'Add a gown to the bag to walk through the demo checkout.',
   },
   panel: {
     titulo: 'Store dashboard', demo: 'Simulated data. Fictional people.', reiniciar: 'Reset the demo', reiniciada: 'The demo is back to its starting state', confirmar: 'Delete the bookings, orders and changes made in this browser?', si: 'Yes, reset', no: 'No, keep them', tienda: 'View the store',

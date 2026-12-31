@@ -24,11 +24,14 @@ python night.py spin 40 1600 1000 14 fin/spin
 python layers.py 900 16 1 fin/lay
 
 # 5. Escenas de eventos
-for escena in "entrada 1200 1500" "arcos 1920 1200" "vals 1500 1500" "patio 1920 1200" "mesa 1920 1200" \
+for escena in "entrada 1200 1500" "arcos 2560 1600" "vals 1500 1500" "patio 1920 1200" "mesa 1920 1200" \
   "corona 1600 1000" "pastel 1200 1500" "negro 1920 1200" "jardin 1920 1200"; do
   read -r nombre ancho alto <<<"$escena"
   [ -f "fin/ev/$nombre.png" ] || python venues.py "$nombre" "$ancho" "$alto" 24 "fin/ev/$nombre.png"
 done
+
+# El primer salón, también en vertical para el teléfono
+[ -f fin/ev/arcos-v.png ] || python venues.py arcos 1080 1800 24 fin/ev/arcos-v.png
 
 # 6. Formatos web (AVIF y WebP por anchos)
 python exportar.py fin ../../public/img

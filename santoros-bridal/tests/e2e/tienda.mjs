@@ -26,6 +26,30 @@ prueba('portada: el vestido gira con el arrastre, con el mando y al bajar', asyn
   await expect(p.getByRole('heading', { name: 'El paso' })).toBeVisible();
 });
 
+prueba('portada: el texto, la palabra y el mando nunca se pisan, sea cual sea la ventana', async ({ p, ir }) => {
+  const VENTANAS = [[360, 640], [390, 480], [390, 844], [430, 932], [600, 960], [640, 520], [768, 1024], [820, 900], [820, 1180], [960, 950], [1024, 768], [1100, 900], [1180, 820], [1200, 900], [1280, 720], [1366, 768], [1440, 900], [1536, 730], [1920, 1080], [2560, 1300], [844, 390]];
+  for (const lang of ['es', 'en']) {
+    await ir(`/${lang}`);
+    for (const [width, height] of VENTANAS) {
+      await p.setViewportSize({ width, height });
+      await p.waitForTimeout(120);
+      const choques = await p.evaluate(() => {
+        const caja = (x) => x.getBoundingClientRect();
+        const escena = document.querySelector('[data-escena]');
+        const botones = escena.querySelector('.acciones');
+        const partes = { frase: botones.parentElement.querySelector('p'), botones, mando: escena.querySelector('label') };
+        for (const [i, m] of [...escena.querySelectorAll('h1 [aria-hidden] > span')].entries()) partes[`palabra ${i + 1}`] = m;
+        const nombres = Object.keys(partes).filter((n) => caja(partes[n]).width > 2);
+        return nombres.flatMap((a, i) => nombres.slice(i + 1).filter((b) => {
+          const x = caja(partes[a]), y = caja(partes[b]);
+          return !(a.startsWith('palabra') && b.startsWith('palabra')) && Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1;
+        }).map((b) => `${a} con ${b}`));
+      });
+      assert.deepEqual(choques, [], `${lang} a ${width}×${height}`);
+    }
+  }
+});
+
 prueba('portada: cambiar tela e hilo redibuja el vestido y viaja al atelier', async ({ p, ir }) => {
   await ir('/es');
   const s = p.getByRole('region', { name: 'Cámbiale el color aquí mismo' });
@@ -92,6 +116,20 @@ prueba('catálogo: sin resultados ofrece salida y el orden por precio funciona',
   assert.deepEqual(l, [...l].sort((a, b) => a - b));
 });
 
+prueba('catálogo móvil: el botón de filtros y los avisos quedan centrados', async ({ p, ir }) => {
+  await ir('/es/vestidos');
+  const centrado = async (l) => {
+    await expect(l).toBeVisible();
+    await expect.poll(() => l.evaluate((x) => { const r = x.getBoundingClientRect(); return Math.round(Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2)); })).toBeLessThanOrEqual(1);
+  };
+  await centrado(p.getByRole('button', { name: /^Filtros/ }));
+  await p.getByRole('button', { name: 'Guardar en favoritos: Azahar' }).tap();
+  const aviso = p.locator('[popover]:popover-open');
+  await centrado(aviso);
+  const [a, b] = [await aviso.boundingBox(), await p.getByRole('button', { name: /^Filtros/ }).boundingBox()];
+  assert.ok(a.y + a.height < b.y, 'el aviso no tapa el botón de filtros');
+}, { movil: true });
+
 prueba('catálogo móvil: los filtros se abren en un panel', async ({ p, ir }) => {
   await ir('/es/vestidos');
   await p.getByRole('button', { name: /^Filtros/ }).tap();
@@ -125,6 +163,59 @@ prueba('ficha: galería, visor con zoom y teclado', async ({ p, ir }) => {
   await expect(p.getByRole('button', { name: 'Corpiño', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
+prueba('ficha: el vestido entero en la primera vista y la lupa sobre el punto exacto', async ({ p, ir }) => {
+  const foto = p.getByRole('region', { name: 'Fotografías de Granada' });
+  const mide = () => foto.evaluate((g) => {
+    const img = [...g.querySelectorAll('img')].at(-1), caja = img.getBoundingClientRect();
+    const alto = Math.max(caja.width / 0.75, caja.height), arriba = (alto - caja.height) * 0.8;
+    return { fin: caja.bottom, x: caja.left, y: caja.top, w: caja.width, h: caja.height, alto, arriba, desde: arriba / alto, hasta: (arriba + caja.height) / alto };
+  });
+  await ir('/es/vestidos/granada');
+  for (const [width, height] of [[1024, 768], [1280, 720], [1440, 900], [1920, 970], [2560, 1300]]) {
+    await p.setViewportSize({ width, height });
+    await p.waitForTimeout(150);
+    const m = await mide();
+    assert.ok(m.fin <= height, `a ${width}×${height} la foto termina en ${Math.round(m.fin)}`);
+    assert.ok(m.desde <= 0.17 && m.hasta >= 0.95, `a ${width}×${height} se ve del ${m.desde.toFixed(2)} al ${m.hasta.toFixed(2)}`);
+    for (const [fx, fy] of [[0.3, 0.2], [0.6, 0.9]]) {
+      await p.mouse.move(m.x + m.w * fx, m.y + m.h * fy);
+      const l = await foto.locator('[aria-hidden="true"]').last().evaluate((x) => { const c = getComputedStyle(x); return [parseFloat(c.backgroundPositionY), parseFloat(c.backgroundSize.split(' ')[1])]; });
+      const visto = (100 - l[0]) / l[1], real = (m.h * fy + m.arriba) / m.alto;
+      assert.ok(Math.abs(visto - real) < 0.004, `lupa a ${width}×${height}: muestra ${visto.toFixed(3)} y está sobre ${real.toFixed(3)}`);
+    }
+  }
+});
+
+for (const movil of [false, true]) {
+  prueba(`ficha ${movil ? 'móvil' : 'escritorio'}: el recorrido enseña la parte que se lee, también a saltos`, async ({ p, ir }) => {
+    await ir('/es/vestidos/laurel');
+    const zona = p.getByRole('region', { name: 'Recorrido por el vestido' });
+    const { inicio, fin, alto } = await zona.evaluate((z) => { const r = z.getBoundingClientRect(); return { inicio: r.top + scrollY, fin: r.bottom + scrollY, alto: innerHeight }; });
+    const mide = () => zona.evaluate((z) => {
+      const caja = z.querySelector('ol').previousElementSibling.getBoundingClientRect(), pasos = [...z.querySelectorAll('li')].map((l) => l.getBoundingClientRect());
+      return { vista: /, (.+?)\. /.exec(z.querySelector('img:not([alt=""])').alt)[1], foto: [caja.top, caja.bottom], pasos: pasos.map((r) => [r.top, r.bottom]) };
+    });
+    const partes = ['de perfil', 'corpiño', 'de espaldas', 'bajo'], vistas = new Set(), { pasos: [[arriba, abajo]] } = await mide();
+    const linea = movil ? alto - (abajo - arriba) / 2 : alto * 0.54;
+    // Saltos de media pantalla: entre uno y otro, un texto entero puede pasar por la línea de lectura sin detenerse.
+    for (let y = inicio; y < fin - alto * 0.4; y += alto * 0.31) {
+      await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y);
+      await p.waitForTimeout(120);
+      const { pasos, foto } = await mide();
+      const espera = partes[Math.max(0, pasos.findLastIndex(([y0]) => y0 < linea))];
+      await expect.poll(async () => (await mide()).vista, { message: `a ${Math.round(y)} px` }).toBe(espera);
+      vistas.add(espera);
+      if (movil) for (const [y0, y1] of pasos) assert.ok(y0 >= foto[1] - 1.5 || y1 <= foto[0], `un texto tapa la fotografía a ${Math.round(y)} px`);
+    }
+    assert.equal(vistas.size, 4);
+    if (movil) {
+      // Al soltarse, el último texto ya ha llegado a su sitio y cubre a los demás.
+      const { pasos } = await mide();
+      assert.ok(pasos.every(([y0]) => Math.abs(y0 - pasos[3][0]) < 1.5), JSON.stringify(pasos));
+    }
+  }, { movil });
+}
+
 prueba('ficha móvil: pellizco para acercar y deslizar para pasar de foto', async ({ p, contexto, ir }) => {
   await ir('/es/vestidos/azahar');
   await p.getByRole('button', { name: /^Ampliar fotografía/ }).tap();
@@ -148,6 +239,11 @@ prueba('ficha móvil: pellizco para acercar y deslizar para pasar de foto', asyn
 
 prueba('ficha: pide talla, avisa de la agotada y añade a la bolsa', async ({ p, ir, demo }) => {
   await ir('/es/vestidos/azahar');
+  // El botón cuenta lo que ha pasado; el aviso solo se lee en voz alta.
+  await p.getByRole('button', { name: 'Guardar en favoritos: Azahar' }).click();
+  await expect(p.getByRole('button', { name: 'Quitar de favoritos: Azahar' })).toHaveText('Guardado en favoritos');
+  await expect(p.getByRole('status').filter({ hasText: 'Azahar. Guardado en favoritos' })).toHaveCount(1);
+  await expect(p.locator('[popover]:popover-open')).toHaveCount(0);
   await p.getByRole('button', { name: 'Añadir a la bolsa' }).click();
   await expect(p.getByRole('alert').filter({ hasText: 'Elige una talla' })).toBeVisible();
   const cinta = p.getByRole('radiogroup', { name: 'Talla (EE. UU.)' });

@@ -7,6 +7,8 @@ export interface Aviso {
   id: number;
   texto: string;
   accion?: { texto: string; href?: string; alPulsar?: () => void };
+  /** Solo para lectores de pantalla: en la página el cambio ya se ve. */
+  soloVoz?: boolean;
 }
 interface Interfaz {
   bolsa: boolean;
@@ -31,6 +33,7 @@ export const cerrarBolsa = () => poner({ bolsa: false });
 
 let n = 0;
 export const avisar = (texto: string, accion?: Aviso['accion']) => poner({ aviso: { id: ++n, texto, accion } });
+export const anunciar = (texto: string) => poner({ aviso: { id: ++n, texto, soloVoz: true } });
 export const quitarAviso = (id: number) => {
   if (estado.aviso?.id === id) poner({ aviso: null });
 };

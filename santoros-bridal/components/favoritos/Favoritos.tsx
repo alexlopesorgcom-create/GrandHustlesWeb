@@ -9,7 +9,7 @@ import { Tarjeta } from '@/components/catalogo/Tarjeta';
 import { cambiar, useDemo, useMontado } from '@/lib/almacen';
 import { deConsulta, describe, precioDiseno } from '@/lib/atelier';
 import { vestido } from '@/lib/catalogo';
-import { disposicion } from '@/lib/filtros';
+import { disposicion, tamanos } from '@/lib/filtros';
 import { avisar } from '@/lib/interfaz';
 import { ruta } from '@/lib/rutas';
 import e from './favoritos.module.css';
@@ -58,8 +58,8 @@ export function Favoritos() {
               const h = huecos[i]!;
               return (
                 <ViewTransition key={v.slug} default="none" update="reacomoda" enter="aparece" exit="desaparece">
-                  <li data-col={h.col} data-grande={h.grande} data-ancho={h.ancho || undefined}>
-                    <Tarjeta v={v} sizes={`(max-width: 1040px) ${h.ancho ? '92vw' : '46vw'}, ${h.col === 6 ? '46vw' : h.col === 4 ? '30vw' : '22vw'}`} />
+                  <li data-col={h.col} data-grande={h.grande} data-ancho={h.ancho || undefined} style={{ '--fila': h.fila } as React.CSSProperties}>
+                    <Tarjeta v={v} sizes={tamanos(h)} />
                   </li>
                 </ViewTransition>
               );

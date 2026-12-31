@@ -1,6 +1,6 @@
 .pagina { padding: calc(var(--cabecera) + clamp(2rem, 5vw, 4.5rem)) var(--margen) calc(var(--seccion) + clamp(110px, 14vw, 220px)); }
 .cabeza { display: grid; gap: 1.6rem; }
-.cabeza h1 { max-width: 13ch; line-height: 1; }
+.cabeza h1 { max-width: 13ch; }
 .cabeza p { max-width: 38rem; }
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem clamp(2rem, 7vw, 8rem); margin-top: var(--seccion); }
 .dos h2 { margin-bottom: 1.4rem; }

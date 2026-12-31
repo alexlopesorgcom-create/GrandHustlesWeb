@@ -2,7 +2,7 @@
 .migas { padding: calc(var(--cabecera) + .8rem) var(--margen) .9rem; }
 
 /* --- Parte superior --- */
-.ficha { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4.5vw, 5rem); padding-right: var(--margen); align-items: start; }
+.ficha { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4.5vw, 7rem); padding-right: var(--margen); align-items: start; }
 .galeria { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 1rem; padding-left: var(--margen); position: sticky; top: calc(var(--cinta) + 1rem); }
 .tomas { display: grid; gap: .7rem; align-content: start; }
 .toma { display: grid; gap: .3rem; font-size: var(--t-nota); line-height: 1.2; color: var(--fg-2); }
@@ -12,7 +12,11 @@
 .toma span::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--hilo); -webkit-mask: var(--onda) 0 50% / 24px 6px repeat-x; mask: var(--onda) 0 50% / 24px 6px repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path .5s var(--tela); }
 .toma[aria-pressed='true'] { color: var(--fg); font-weight: 500; }
 .toma[aria-pressed='true'] span::after { clip-path: inset(0); }
-.principal { position: relative; overflow: hidden; height: calc(100svh - var(--cinta) - 2rem); min-height: 30rem; max-height: 66vw; }
+.principal {
+  /* Cabe entera en la primera vista, bajo la cabecera, y nunca es tan ancha que recorte el vestido. */
+  --alto: max(26rem, 100svh - var(--cinta) - var(--cabecera) - 4.4rem);
+  position: relative; overflow: hidden; width: 100%; max-width: calc(var(--alto) * .94); max-height: var(--alto); aspect-ratio: 3 / 4;
+}
 .ampliar { position: absolute; z-index: 2; inset: 0; width: 100%; cursor: zoom-in; }
 .ampliar span { position: absolute; right: .8rem; bottom: .8rem; display: grid; place-items: center; width: 44px; height: 44px; color: #1c1612; }
 .ampliar:focus-visible { outline-offset: -6px; outline-color: #1c1612; }
@@ -49,7 +53,7 @@
 /* --- Recorrido --- */
 .recorrido { margin-top: var(--seccion); }
 .recorridoTitulo { padding-inline: var(--margen); max-width: 14ch; margin-bottom: clamp(2rem, 5vw, 4rem); box-sizing: content-box; }
-.recorridoRejilla { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.recorridoRejilla { display: grid; grid-template-columns: min(58%, calc((100svh - var(--cinta)) * .94)) minmax(0, 1fr); }
 .fija { position: sticky; top: var(--cinta); height: calc(100svh - var(--cinta)); }
 .paradas { padding: 0 var(--margen) 0 clamp(1.5rem, 5vw, 6rem); }
 .paradas li { display: grid; align-items: center; min-height: 72svh; opacity: .32; transition: opacity .6s; }
@@ -70,18 +74,25 @@
   .ficha { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding-right: 0; }
   .galeria { position: static; grid-template-columns: minmax(0, 1fr); padding-left: 0; gap: .9rem; }
   .galeria > .principal { order: -1; }
-  .principal { height: auto; min-height: 0; max-height: none; aspect-ratio: 3 / 3.8; }
-  .tomas { display: flex; gap: .7rem; overflow-x: auto; padding-inline: var(--margen); scrollbar-width: none; }
-  .tomas::-webkit-scrollbar { display: none; }
-  .toma { flex: 0 0 68px; }
+  .principal { max-width: none; max-height: none; aspect-ratio: 3 / 3.8; }
+  .tomas { display: flex; gap: .7rem; padding-inline: var(--margen); }
+  .toma { flex: 0 1 4.6rem; min-width: 0; }
   .datos { padding: 0 var(--margen); }
-  .recorridoRejilla { grid-template-columns: minmax(0, 1fr); }
-  .fija { height: 62svh; z-index: 0; }
-  /* El texto pasa por encima de la fotografía sobre su propia tela. */
-  .paradas { position: relative; z-index: 1; padding: 0; margin-top: -4rem; }
-  .paradas li, .paradas li:first-child, .paradas li:last-child { min-height: 0; margin: 0 var(--margen) 44svh; opacity: 1; }
-  .paradas li:last-child { margin-bottom: 0; }
-  .paradas li > div { padding: 1.4rem 1.3rem 1.6rem; background: var(--bg); }
+}
+
+/* Recorrido en vertical: la fotografía se queda arriba y los textos se apilan debajo. Nada tapa el vestido. */
+@media (max-width: 900px) and (max-aspect-ratio: 1/1) {
+  .recorridoRejilla {
+    --foto: min(100svh - var(--cinta) - 11.5rem, max(62svh, min(80svh, 106vw)));
+    --resto: calc(100svh - var(--cinta) - var(--foto));
+    display: block;
+  }
+  /* El margen hace que se suelte a la vez que el último texto. */
+  .fija { height: var(--foto); margin-bottom: var(--resto); }
+  .paradas { padding: 0; margin-top: calc(var(--resto) * -1); }
+  /* La pausa entre textos va arriba: un margen inferior soltaría cada uno antes de que llegue el siguiente. */
+  .paradas li { position: sticky; top: calc(var(--cinta) + var(--foto)); align-items: start; min-height: var(--resto); margin-top: 16svh; padding: 1.3rem var(--margen) 1.6rem; background: var(--bg); border-top: 1px dashed var(--hilo); opacity: 1; }
+  .paradas li:first-child { margin-top: 0; } .paradas li:last-child { margin-bottom: 0; }
 }
 
 /* Tableta: fotografía y datos siguen lado a lado, con las tomas debajo. */

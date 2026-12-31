@@ -27,5 +27,6 @@ pip install -r requirements.txt
 
 No hace falta tocar código. Basta con guardar cada foto en `public/img/vestidos` con el mismo nombre:
 `<vestido>-<color>-<vista>-<ancho>.avif` (anchos 480, 810 y 1080, proporción 3:4) y una copia
-`-810.webp`. Las vistas son `front`, `side`, `back`, `bod` y `hem`. Los salones van en `public/img/eventos`.
+`-810.webp`. Las vistas son `front`, `side`, `back`, `bod` y `hem`. Los tres detalles grandes de la portada
+(`azahar-bod`, `granada-hem` y `obsidiana-hem`) llevan además el ancho 1620. Los salones van en `public/img/eventos`.
 Después hay que retirar el rótulo «Imagen ilustrativa» de los textos (`comun.ilustrativa` en `content/`).

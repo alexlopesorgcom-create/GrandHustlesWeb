@@ -7,7 +7,7 @@ import { useT } from '@/components/base/Textos';
 import { useExistencia } from '@/lib/almacen';
 import { filtrar, VESTIDOS, type Orden } from '@/lib/catalogo';
 import { ponerConsulta, useConsulta } from '@/lib/consulta';
-import { aBusqueda, cuantos, disposicion, leerBusqueda, SIN_FILTROS, type Busqueda } from '@/lib/filtros';
+import { aBusqueda, cuantos, disposicion, leerBusqueda, SIN_FILTROS, tamanos, type Busqueda } from '@/lib/filtros';
 import { con } from '@/lib/i18n';
 import { Controles } from './Controles';
 import { Tarjeta } from './Tarjeta';
@@ -61,6 +61,7 @@ export function Catalogo() {
       <div className={e.enLinea} ref={controles}><Controles b={b} cambia={cambia} id="en-linea" /></div>
       <div className={e.barra}>
         <p role="status" className="t-l">{total}</p>
+        <p className={`nota ${e.aviso}`}>{t.comun.ilustrativas}</p>
         {n > 0 && <button type="button" className="hilo" onClick={() => cambia({ ...SIN_FILTROS, orden: b.orden })}>{t.catalogo.limpiar}</button>}
         <label className={e.orden}>
           <span>{t.catalogo.orden}</span>
@@ -69,18 +70,16 @@ export function Catalogo() {
           </select>
         </label>
       </div>
-      <p className={`nota ${e.aviso}`}>{t.comun.ilustrativas}</p>
 
       {lista.length ? (
         <ul className={e.rejilla}>
           {lista.map((v, i) => {
             const h = huecos[i]!;
-            const grande = h.col === 6;
             return (
               <ViewTransition key={v.slug} default="none" update="reacomoda" enter="aparece" exit="desaparece">
-                <li data-col={h.col} data-grande={h.grande} data-ancho={h.ancho || undefined}>
+                <li data-col={h.col} data-grande={h.grande} data-ancho={h.ancho || undefined} style={{ '--fila': h.fila } as React.CSSProperties}>
                   <Tarjeta v={v} color={pedido?.find((c) => v.colores.includes(c))} prioridad={i < 2}
-                    sizes={`(max-width: 1040px) ${h.ancho ? '92vw' : '46vw'}, ${grande ? '46vw' : h.col === 4 ? '30vw' : '22vw'}`} />
+                    sizes={tamanos(h)} />
                 </li>
               </ViewTransition>
             );
@@ -94,7 +93,7 @@ export function Catalogo() {
         </div>
       )}
 
-      <div ref={flota} className={e.flota}>
+      <div ref={flota} className={e.flota} data-flotante="">
         <button type="button" className="etiqueta" onClick={() => setPanel(true)} aria-haspopup="dialog">
           <Icono de="filtros" tam={20} />{t.catalogo.filtros}{n > 0 && ` (${n})`}
         </button>

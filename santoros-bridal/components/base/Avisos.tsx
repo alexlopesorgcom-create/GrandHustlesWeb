@@ -12,7 +12,7 @@ export function Avisos() {
 
   useEffect(() => {
     const c = caja.current;
-    if (!c || !aviso) return;
+    if (!c || !aviso || aviso.soloVoz) return;
     // Sin popover (Safari 16) el aviso se ve igual; solo pierde el sitio sobre los diálogos.
     const capa = 'showPopover' in c;
     if (capa && c.matches(':popover-open')) c.hidePopover();
@@ -28,7 +28,7 @@ export function Avisos() {
     <>
       <div role="status" aria-live="polite" className="oculto-visual">{aviso?.texto}</div>
       <div ref={caja} popover="manual" className={e.aviso} data-tono="noche">
-        {aviso && (
+        {aviso && !aviso.soloVoz && (
           <>
             <span>{aviso.texto}</span>
             {aviso.accion?.href && <Link href={aviso.accion.href} className="hilo" onClick={() => quitarAviso(aviso.id)}>{aviso.accion.texto}</Link>}

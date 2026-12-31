@@ -3,8 +3,8 @@ import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { en } from '../../content/en.ts';
 import { es } from '../../content/es.ts';
-import { VESTIDOS, VISTAS } from '../../lib/catalogo.ts';
-import { ESCENAS } from '../../lib/eventos.ts';
+import { anchosDe, VESTIDOS, VISTAS } from '../../lib/catalogo.ts';
+import { ARCOS_VERTICAL, ESCENAS } from '../../lib/eventos.ts';
 import { con, dinero } from '../../lib/i18n.ts';
 import { cambiaIdioma, ruta } from '../../lib/rutas.ts';
 
@@ -32,14 +32,13 @@ test('la identificación de SHINOVARE está en los dos idiomas', () => {
   assert.match(en.cinta.marca, /SHINOVARE/);
 });
 
-test('cada vestido tiene todas sus fotografías', () => {
+test('cada vestido y cada escena tienen todas sus fotografías', () => {
   const faltan: string[] = [];
-  const hay = (n: string) => existsSync(new URL(`../../public/img/vestidos/${n}`, import.meta.url)) || faltan.push(n);
-  for (const v of VESTIDOS) {
-    for (const c of v.colores.slice(1)) for (const x of ['480.avif', '810.avif', '810.webp']) hay(`${v.slug}-${c}-front-${x}`);
-    for (const vista of VISTAS) for (const x of ['480.avif', '810.avif', '1080.avif', '810.webp']) hay(`${v.slug}-${v.colores[0]}-${vista}-${x}`);
-  }
-  for (const s of Object.values(ESCENAS)) for (const w of s.anchos) if (!existsSync(new URL(`../../public${s.base}-${w}.avif`, import.meta.url))) faltan.push(`${s.base}-${w}`);
+  const hay = (base: string, anchos: readonly number[]) => {
+    for (const x of [...anchos.map((w) => `${w}.avif`), `${anchos[1]}.webp`]) if (!existsSync(new URL(`../../public${base}-${x}`, import.meta.url))) faltan.push(`${base}-${x}`);
+  };
+  for (const v of VESTIDOS) for (const c of v.colores) for (const vista of c === v.colores[0] ? VISTAS : (['front'] as const)) hay(`/img/vestidos/${v.slug}-${c}-${vista}`, anchosDe(v.slug, c, vista));
+  for (const { base, anchos } of [...Object.values(ESCENAS), ARCOS_VERTICAL]) hay(base, anchos);
   assert.deepEqual(faltan, []);
 });
 

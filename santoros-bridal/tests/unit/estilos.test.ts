@@ -20,3 +20,13 @@ test('los módulos de estilo citan las clases globales con :global()', () => {
     assert.deepEqual(mudas, [], f);
   }
 });
+
+// Al compilar, Lightning CSS borra `translate`, `rotate` y `scale` si la misma regla lleva también `transform`.
+test('ninguna regla mezcla transform con translate, rotate o scale', () => {
+  for (const f of ['app/globals.css', ...globSync('{app,components}/**/*.module.css')]) {
+    const mezclas = [...sinComentarios(leer(f)).matchAll(/([^{}]*)\{([^{}]*)\}/g)]
+      .filter(([, , d]) => /(^|[;\s])transform\s*:/.test(d!) && /(^|[;\s])(translate|rotate|scale)\s*:/.test(d!))
+      .map(([, selector]) => selector!.trim());
+    assert.deepEqual(mezclas, [], f);
+  }
+});

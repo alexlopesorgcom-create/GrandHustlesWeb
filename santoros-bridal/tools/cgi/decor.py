@@ -16,6 +16,25 @@ def link(me, loc, rot=(0, 0, 0), sc=1.0, name='i'):
     return o
 
 
+def sin_disco(o):
+    """La luz auxiliar de un candelabro da claridad al piso, pero no se refleja en él como un disco."""
+    piso = D.objects.get('suelo')
+    if not piso:
+        return
+
+    def solo(q, modo):
+        c = D.collections.new('luz')
+        c.objects.link(piso)
+        c.collection_objects[0].light_linking.link_state = modo
+        q.light_linking.receiver_collection = c
+
+    p = o.copy()
+    bpy.context.scene.collection.objects.link(p)
+    p.visible_glossy = False
+    solo(o, 'EXCLUDE')
+    solo(p, 'INCLUDE')
+
+
 class Kit:
     """Mallas compartidas para instanciar."""
 
@@ -386,6 +405,7 @@ class Kit:
         o = D.objects.new('p', l)
         bpy.context.scene.collection.objects.link(o)
         o.location = (x, y, z - 0.25)
+        sin_disco(o)
 
     def vidrio_(s):
         m, nt, out = mats._nt('vidrio')

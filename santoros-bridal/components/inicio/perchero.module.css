@@ -31,7 +31,7 @@
 .marco img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--tela); }
 @media (hover: hover) { .foto:hover .marco img { transform: scale(1.03); } }
 .cuelga > button { top: calc(var(--hebra) + .4rem); }
-.cuelga h3 { margin-top: .9rem; }
+.cuelga h3 { margin-block: .9rem .35rem; }
 .cuelga h3 a { text-decoration: none; }
 .precio { margin-top: .25rem; font-size: var(--t-s); font-weight: 500; }
 .precio > :last-child { font-weight: 400; }

@@ -1,7 +1,7 @@
 .pagina { padding: calc(var(--cabecera) + clamp(2rem, 5vw, 4.5rem)) var(--margen) var(--seccion); }
 .rejilla { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 7rem); align-items: start; }
 .mandos { display: grid; gap: clamp(2.6rem, 4.6vw, 4.2rem); }
-.cabeza { display: grid; gap: 1rem; }
+.cabeza { display: grid; gap: 1.5rem; }
 .cabeza p { max-width: 32rem; }
 .cabeza :global(.nota) { margin-top: -.3rem; }
 .rotulo { display: block; margin-bottom: 1rem; font: 400 var(--t-xl) / 1.05 var(--serif); letter-spacing: -.016em; }
@@ -87,7 +87,7 @@
 .barraSaldo { display: block; color: var(--fg); }
 
 @media (max-width: 900px) {
-  .rejilla { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .rejilla { display: flex; flex-direction: column; align-items: stretch; gap: 3rem; }
   .lado { position: static; }
   .presets button { padding-right: .4rem; }
   .presets :global(.t-xl) { font-size: 1.5rem; }

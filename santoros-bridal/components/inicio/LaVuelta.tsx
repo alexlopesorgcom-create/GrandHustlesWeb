@@ -42,8 +42,10 @@ export function LaVuelta() {
 
         <div className={e.marco}>
           <picture>
+            <source media={ESTRECHO} type="image/avif" srcSet="/img/vuelta/frente-m.avif" />
             <source media={ESTRECHO} srcSet="/img/vuelta/frente-m.webp" />
-            <img src="/img/vuelta/frente.webp" width={2000} height={1250} alt="" className={e.frente} fetchPriority="high" data-frente />
+            <source type="image/avif" srcSet="/img/vuelta/frente.avif" />
+            <img src="/img/vuelta/frente.webp" width={2400} height={1500} alt="" className={e.frente} fetchPriority="high" data-frente />
           </picture>
           <canvas className={e.lienzo} aria-hidden="true" data-lienzo />
         </div>
@@ -67,7 +69,8 @@ export function LaVuelta() {
         </ol>
 
         <label className={e.mando}>
-          <span>{h.gira}</span>
+          <span className={e.alBajar}>{h.gira}</span>
+          <span className={e.quieto}>{h.giraQuieto}</span>
           <input type="range" min={0} max={359} step={9} defaultValue={0} aria-label={h.girar} data-mando />
         </label>
         <p className={e.lugar}>

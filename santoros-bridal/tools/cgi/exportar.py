@@ -116,7 +116,10 @@ def giro(a):
         im = im.crop((round(w * recorte[0]), 0, round(w * recorte[1]), im.height))
     if im.width != ancho:
         im = im.resize((ancho, round(ancho * im.height / im.width)), Image.LANCZOS)
-    im.save(dst, quality=q, alpha_quality=88, method=5)
+    if dst.endswith('.avif'):
+        im.save(dst, quality=q, speed=4)
+    else:
+        im.save(dst, quality=q, alpha_quality=88, method=5)
     return 1
 
 
@@ -202,11 +205,12 @@ def principal():
     if 'vestidos' in que:
         for f in sorted(glob(f'{ren}/cat/*.png')):
             w = Image.open(f).width
-            fotos.append((f, f'{pub}/vestidos/{os.path.basename(f)[:-4]}', [x for x in (480, 810, 1080) if x <= w], 'dia', 60))
+            fotos.append((f, f'{pub}/vestidos/{os.path.basename(f)[:-4]}', [x for x in (480, 810, 1080, 1620) if x <= w], 'dia', 60))
     if 'eventos' in que:
         for f in sorted(glob(f'{ren}/ev/*.png')):
-            w = Image.open(f).width
-            fotos.append((f, f'{pub}/eventos/{os.path.basename(f)[:-4]}', [x for x in (640, 1000, 1500, 1920) if x <= w] or [w], 'noche', 58))
+            w, h = Image.open(f).size
+            anchos = (540, 810, 1080) if h > w * 1.5 else (640, 1000, 1500, 1920, 2560)
+            fotos.append((f, f'{pub}/eventos/{os.path.basename(f)[:-4]}', [x for x in anchos if x <= w] or [w], 'noche', 58))
     if 'vuelta' in que:
         for f, b, a in ((f'{ren}/plate.png', 'salon', (1280, 1920, 2400)), (f'{ren}/plate-m.png', 'salon-m', (720, 1080))):
             if os.path.exists(f):
@@ -217,7 +221,10 @@ def principal():
             giros.append((f, f'{pub}/vuelta/{i}.webp', min(1600, Image.open(f).width), None, 74))
             giros.append((f, f'{pub}/vuelta/m{i}.webp', 760, (.20, .80), 70))
         if os.path.exists(f'{ren}/hero.png'):
+            # La primera imagen: AVIF a resolución completa y WebP de respaldo, un poco menor.
+            giros.append((f'{ren}/hero.png', f'{pub}/vuelta/frente.avif', 2400, None, 68))
             giros.append((f'{ren}/hero.png', f'{pub}/vuelta/frente.webp', 2000, None, 82))
+            giros.append((f'{ren}/hero.png', f'{pub}/vuelta/frente-m.avif', 1440, (.20, .80), 68))
             giros.append((f'{ren}/hero.png', f'{pub}/vuelta/frente-m.webp', 1200, (.20, .80), 80))
     if 'atelier' in que:
         capas_ = [(f, f'{pub}/atelier') for f in sorted(glob(f'{ren}/lay/*.png'))]

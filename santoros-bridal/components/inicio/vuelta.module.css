@@ -47,7 +47,7 @@
 .actos li { bottom: clamp(4rem, 16svh, 11rem); visibility: hidden; opacity: 0; translate: 0 26px; display: grid; gap: .6rem; }
 .actos li p { color: #d9ccb8; font-size: var(--t-s); }
 /* Una penumbra suave detrás del texto: al girar, la capa del vestido llega hasta aquí. */
-@media (min-aspect-ratio: 4/5) and (prefers-reduced-motion: no-preference) {
+@media (min-aspect-ratio: 13/10) and (prefers-reduced-motion: no-preference) {
   .actos li::before, .mando::before { content: ''; position: absolute; z-index: -1; inset: -3.5rem -4.5rem; background: radial-gradient(closest-side, rgb(11 8 7 / .74), rgb(11 8 7 / .5) 55%, transparent); pointer-events: none; }
   .mando::before { inset: -2rem -3.5rem -1.5rem; }
 }
@@ -57,6 +57,8 @@
 .vuelta[data-acto='1'] li:nth-child(1), .vuelta[data-acto='2'] li:nth-child(2), .vuelta[data-acto='3'] li:nth-child(3) { visibility: visible; opacity: 1; translate: 0; transition-delay: .12s; }
 
 .mando { position: absolute; z-index: 6; right: var(--margen); bottom: 1.5rem; display: grid; justify-items: end; gap: .1rem; width: min(17rem, 40vw); font-size: var(--t-nota); color: #cdbfa9; transition: opacity .4s; }
+.mando :where(.quieto) { display: none; }
+@media (prefers-reduced-motion: reduce) { .mando :where(.quieto) { display: inline; } .mando :where(.alBajar) { display: none; } }
 .mando input { width: 100%; height: 36px; margin: 0; appearance: none; background: transparent; cursor: ew-resize; }
 .mando input::-webkit-slider-runnable-track { height: 10px; background: var(--hilo-noche); -webkit-mask: var(--onda) 0 50% / 32px 8px repeat-x; mask: var(--onda) 0 50% / 32px 8px repeat-x; }
 .mando input::-moz-range-track { height: 1px; background: var(--hilo-noche); }
@@ -79,9 +81,10 @@
 .vuelta[data-acto='4'] :is(.mando, .lugar) { opacity: 0; pointer-events: none; }
 
 /* --- Vertical: el vestido al centro, la palabra en dos renglones y el texto sobre el piso --- */
-@media (max-aspect-ratio: 4/5) {
-  .escena { --w: min(196vw, 108svh); --suelo: calc(var(--h) * .225); }
-  .salon { inset: auto auto calc(var(--suelo) - var(--w) * .2625) 50%; width: calc(var(--w) * .72); height: calc(var(--w) * 1.125); max-width: none; translate: -50% 0; }
+@media (max-aspect-ratio: 13/10) {
+  /* El salón se escala para que su horizonte quede a la altura del horizonte del vestido. */
+  .escena { --w: min(196vw, 108svh); --suelo: calc(var(--h) * .225); --fondo: calc(var(--h) * .9 + var(--w) * .912); }
+  .salon { inset: auto auto 0 50%; width: var(--fondo); height: calc(var(--fondo) / 1.6); max-width: none; translate: -50% 0; }
   .escena::before { background: linear-gradient(rgb(10 7 6 / .78), rgb(10 7 6 / .3) 22%, transparent 48%), linear-gradient(to top, rgb(10 7 6 / .96) 14%, rgb(10 7 6 / .55) 30%, transparent 44%); }
   .titulo { top: calc(var(--cabecera) + 1.2svh); }
   .palabra { font-size: min(33vw, 21svh); line-height: .79; }
@@ -100,16 +103,23 @@
   .mando span { flex: none; }
   .lugar { display: none; }
 }
+@media (max-aspect-ratio: 4/5) {
+  .salon { bottom: calc(var(--suelo) - var(--w) * .2625); width: calc(var(--w) * .72); height: calc(var(--w) * 1.125); }
+}
 @media (max-width: 380px) { .mando span { display: none; } }
+/* Ventana muy baja (teclado abierto, pantalla partida): manda el vestido y quedan los botones. */
+@media (max-height: 560px) and (max-aspect-ratio: 13/10) { .entrada p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
+/* Ventanas algo más anchas que altas: el texto baja para no tocar la palabra. */
+@media (min-aspect-ratio: 13/10) and (max-aspect-ratio: 3/2) { .entrada { bottom: 3.6rem; } }
 /* Pantallas anchas y bajas (portátiles, ventanas a media altura): el texto necesita su sitio. */
-@media (max-height: 780px) and (min-aspect-ratio: 4/5) {
+@media (max-height: 780px) and (min-aspect-ratio: 13/10) {
   .antes { font-size: 1.5rem; bottom: calc(100% + .2em); }
   .entrada { bottom: 3.4rem; gap: 1rem; }
   .entrada p { font-size: 1.2rem; }
 }
 /* Teléfono acostado: queda el gesto principal y el vestido entero bajo la cabecera. */
-@media (max-height: 500px) and (min-aspect-ratio: 4/5) {
+@media (max-height: 500px) and (min-aspect-ratio: 13/10) {
   .escena { --w: min(100vw, 140svh); }
   .palabra { font-size: min(19.5vw, 30svh); }
   .antes, .entrada p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -140,11 +150,16 @@
   .encaje { clip-path: none; }
   .frente { transition: none; }
 }
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 13/10) {
+  .salon { top: calc(var(--h) - var(--fondo) / 1.6); height: calc(var(--fondo) / 1.6); }
+  .entrada { top: calc(var(--h) - 3.4rem); }
+  .mando { top: calc(var(--h) - .5rem); }
+}
+@media (prefers-reduced-motion: reduce) and (min-aspect-ratio: 13/10) and (max-aspect-ratio: 3/2) { .entrada { top: calc(var(--h) - 3.6rem); } }
 @media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 4/5) {
   .salon { top: calc(var(--h) - var(--suelo) - var(--w) * .8625); height: calc(var(--w) * 1.125); clip-path: inset(0 0 calc(var(--w) * .2625 - var(--suelo)) 0); }
-  .entrada { top: calc(var(--h) - 3.4rem); }
 }
-@media (prefers-reduced-motion: reduce) and (max-height: 500px) and (min-aspect-ratio: 4/5) {
+@media (prefers-reduced-motion: reduce) and (max-height: 500px) and (min-aspect-ratio: 13/10) {
   .entrada { top: calc(var(--h) - 2.1rem); }
   .mando, .lugar { top: calc(var(--h) - .55rem); }
 }

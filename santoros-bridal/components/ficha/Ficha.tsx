@@ -13,7 +13,7 @@ import { Visor, type FotoVisor } from '@/components/base/Visor';
 import { Favorito } from '@/components/catalogo/Favorito';
 import { altVestido } from '@/components/catalogo/textos';
 import { agregar, useExistencia } from '@/lib/almacen';
-import { VISTAS, type Talla, type Vestido, type Vista } from '@/lib/catalogo';
+import { anchosDe, VISTAS, type Talla, type Vestido, type Vista } from '@/lib/catalogo';
 import { COLORES, type Color } from '@/lib/colores';
 import { ponerConsulta, useConsulta } from '@/lib/consulta';
 import { abrirBolsa } from '@/lib/interfaz';
@@ -21,6 +21,9 @@ import { ruta } from '@/lib/rutas';
 import { Escenario } from './Escenario';
 import { GuiaTallas } from './GuiaTallas';
 import e from './ficha.module.css';
+
+/** Cuánto amplía la lupa de la fotografía principal. */
+const AUMENTO = 2.4;
 
 export function Ficha({ v }: { v: Vestido }) {
   const { t, lang } = useT();
@@ -57,15 +60,19 @@ export function Ficha({ v }: { v: Vestido }) {
   const mira = (ev: React.PointerEvent) => {
     const l = lente.current;
     if (!l || ev.pointerType !== 'mouse') return;
-    const r = ev.currentTarget.getBoundingClientRect();
-    const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-    l.style.translate = `${ev.clientX - r.left}px ${ev.clientY - r.top}px`;
-    l.style.backgroundSize = `${r.width * 2.4}px auto`;
-    l.style.backgroundPosition = `${-(x * r.width * 2.4 - 100)}px ${-(y * r.width * 2.4 * (4 / 3) - 100) + (r.width * (4 / 3) - r.height) * -1.2}px`;
+    const caja = ev.currentTarget.getBoundingClientRect();
+    const x = ev.clientX - caja.left, y = ev.clientY - caja.top;
+    // La foto (3:4) cubre la caja y sobresale: se busca qué punto suyo queda bajo el cursor.
+    const [px, py] = getComputedStyle(ev.currentTarget.querySelector('img')!).objectPosition.split(' ').map((n) => parseFloat(n) / 100);
+    const ancho = Math.max(caja.width, caja.height * 0.75), alto = ancho / 0.75;
+    const fx = x + (ancho - caja.width) * px!, fy = y + (alto - caja.height) * py!;
+    l.style.translate = `${x}px ${y}px`;
+    l.style.backgroundSize = `${ancho * AUMENTO}px ${alto * AUMENTO}px`;
+    l.style.backgroundPosition = `${100 - fx * AUMENTO}px ${100 - fy * AUMENTO}px`;
     l.style.backgroundImage = `url(/img/vestidos/${v.slug}-${color}-${vista}-810.webp)`;
   };
   const fotos: FotoVisor[] = vistas.map((x) => ({
-    id: `${color}-${x}`, base: `/img/vestidos/${v.slug}-${color}-${x}`, anchos: principal ? [480, 810, 1080] : [480, 810], ancho: 1080, alto: 1440,
+    id: `${color}-${x}`, base: `/img/vestidos/${v.slug}-${color}-${x}`, anchos: anchosDe(v.slug, color, x), ancho: 1080, alto: 1440,
     alt: altVestido(v, color, x, lang, t), titulo: `${v.nombre}, ${f.vistas[x].toLowerCase()}`,
   }));
 

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { existenciaInicial, filtrar, TALLAS, vecinos, VESTIDOS, vestido } from '../../lib/catalogo.ts';
 import { COLORES } from '../../lib/colores.ts';
-import { aBusqueda, cuantos, disposicion, leerBusqueda, SIN_FILTROS } from '../../lib/filtros.ts';
+import { aBusqueda, cuantos, disposicion, leerBusqueda, SIN_FILTROS, type Hueco } from '../../lib/filtros.ts';
 import { sugerir, TABLA } from '../../lib/tallas.ts';
 
 test('cada vestido tiene dirección propia, colores válidos y precio', () => {
@@ -47,19 +47,34 @@ test('la búsqueda viaja en la dirección y descarta lo que no existe', () => {
   assert.deepEqual(leerBusqueda('color=turquesa,constructor&talla=3,abc&estilo=__proto__&orden=raro'), SIN_FILTROS);
 });
 
-test('la cuadrícula nunca deja huecos en escritorio', () => {
+/** Coloca las fichas como `grid-auto-flow: dense`: primero las que tienen fila, después el resto por orden. */
+const colocar = (h: Hueco[]) => {
+  const celdas: (number | undefined)[][] = [];
+  const cabe = (f: number, c: number, col: number, alto: number) =>
+    c + col <= 12 && Array.from({ length: alto }, (_, y) => Array.from({ length: col }, (_, x) => celdas[f + y]?.[c + x])).flat().every((x) => x === undefined);
+  const pinta = (i: number, f: number, c: number, col: number, alto: number) => {
+    for (let y = f; y < f + alto; y++) for (let x = c; x < c + col; x++) (celdas[y] ??= [])[x] = i;
+  };
+  h.forEach((x, i) => x.grande && pinta(i, x.fila! - 1, x.grande === 'der' ? 6 : 0, x.col, 2));
+  h.forEach((x, i) => {
+    if (x.grande) return;
+    for (let f = 0; ; f++) for (let c = 0; c + x.col <= 12; c++) if (cabe(f, c, x.col, 1)) return pinta(i, f, c, x.col, 1);
+  });
+  return celdas;
+};
+
+test('la cuadrícula no deja huecos y la fotografía grande solo tiene al lado las pequeñas', () => {
   for (let n = 1; n <= 14; n++) {
-    const h = disposicion(n);
+    const h = disposicion(n), filas = colocar(h);
     assert.equal(h.length, n);
-    // Cada grupo de cinco ocupa dos filas de doce: una grande de seis (alto doble) y cuatro de tres.
-    const grupos = Math.floor(n / 5);
-    for (let g = 0; g < grupos; g++) {
-      const grupo = h.slice(g * 5, g * 5 + 5);
-      assert.equal(grupo.filter((x) => x.grande).length, 1);
-      assert.equal(grupo.reduce((s, x) => s + (x.grande ? x.col * 2 : x.col), 0), 24);
+    for (const [f, fila] of filas.entries()) {
+      const llena = Array.from({ length: 12 }, (_, x) => fila[x]).filter((x) => x !== undefined);
+      assert.equal(llena.length, n === 1 ? 6 : 12, `${n} vestidos, fila ${f + 1}`);
+      const fichas = [...new Set(llena)].map((i) => h[i]!);
+      // Una ficha ancha junto a la grande duplicaría su altura y recortaría el vestido.
+      if (fichas.some((x) => x.grande)) assert.deepEqual(fichas.filter((x) => !x.grande).map((x) => x.col), [3, 3], `${n} vestidos, fila ${f + 1}`);
     }
-    const resto = h.slice(grupos * 5);
-    if (resto.length > 1) assert.equal(resto.reduce((s, x) => s + x.col, 0), 12);
+    assert.equal(h.filter((x) => !x.ancho).length % 2, 0, `${n} vestidos: en móvil van de dos en dos`);
   }
 });
 

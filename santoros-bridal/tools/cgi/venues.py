@@ -147,21 +147,65 @@ def crepusculo(luz, fuerza, paradas=HORA_AZUL, f=1.0):
     L.new(mx.outputs[0], out.inputs[0])
 
 
-def arbolado(k, puntos, luces=True):
-    """Siluetas de cipreses y setos al fondo, con guías de luz entre las ramas."""
-    ver = mats.satin('ciprés', '#1a211a', 0.9, 0)
+def follaje(name='ciprés'):
+    """Verde de ciprés con hoja menuda: dos tonos y relieve fino."""
+    m, nt, out = mats._nt(name)
+    L = nt.links
+    N = nt.nodes
+    tc = N.new('ShaderNodeTexCoord')
+    n = N.new('ShaderNodeTexNoise')
+    n.inputs['Scale'].default_value = 15
+    n.inputs['Detail'].default_value = 7
+    n.inputs['Roughness'].default_value = 0.72
+    L.new(tc.outputs['Object'], n.inputs['Vector'])
+    r = N.new('ShaderNodeValToRGB')
+    e = r.color_ramp.elements
+    e[0].position = 0.38
+    e[0].color = mats.srgb('#1a271b')
+    e[1].position = 0.66
+    e[1].color = mats.srgb('#74855a')
+    L.new(n.outputs[0], r.inputs[0])
+    b = N.new('ShaderNodeBump')
+    b.inputs['Strength'].default_value = 1
+    b.inputs['Distance'].default_value = 0.12
+    L.new(n.outputs[0], b.inputs['Height'])
+    p = N.new('ShaderNodeBsdfPrincipled')
+    p.inputs['Roughness'].default_value = 0.88
+    p.inputs['Specular IOR Level'].default_value = 0.2
+    L.new(r.outputs[0], p.inputs['Base Color'])
+    L.new(b.outputs[0], p.inputs['Normal'])
+    L.new(p.outputs[0], out.inputs[0])
+    return m
+
+
+def arbolado(k, puntos, luces=True, ojo=(0, -6), foco=14):
+    """Cipreses al fondo, con guías de luz entre las ramas y un foco de jardín al pie, del lado de la cámara."""
+    ver = follaje()
     r = k.r
     lu = []
     perfil = lambda t: np.clip(1 - t, 0, 1) ** 0.62 * (0.72 + 0.28 * np.sin(math.pi * np.clip(t * 1.6, 0, 1)))
     for x, y, h, R in puntos:
-        t = np.linspace(0, 1, 30)[:, None]
-        u = np.linspace(0, TAU, 37)[None, :]
-        F = np.zeros((30, 37))
+        t = np.linspace(0, 1, 64)[:, None]
+        u = np.linspace(0, TAU, 97)[None, :]
+        F = np.zeros((64, 97))
         for i in range(9):
             a, b, c = r.integers(2, 9), r.uniform(6, 26), r.uniform(0, TAU)
             F += np.sin(a * u + b * t + c) / 9
-        q = R * perfil(t) * (1 + 0.42 * F) + 0.02
-        grid_mesh('cip', np.stack([x + q * np.cos(u), y + q * np.sin(u), h * t + 0 * F], -1), closed_u=False, mat=ver)
+        g = r.normal(0, 1, (64, 97))
+        g[:, -1] = g[:, 0]
+        q = R * perfil(t) * (1 + 0.34 * F + 0.075 * g) + 0.02
+        grid_mesh(
+            'cip', np.stack([x + q * np.cos(u), y + q * np.sin(u), h * t + 0.02 * g], -1), closed_u=False, mat=ver
+        )
+        d = np.array([ojo[0] - x, ojo[1] - y], float)
+        d /= np.hypot(*d)
+        area(
+            (x + d[0] * (R + 0.5), y + d[1] * (R + 0.5), 0.06),
+            (x, y, h * 0.55),
+            (0.22, 0.22),
+            foco * r.uniform(0.5, 1.2) * h / 3,
+            (1, 0.80, 0.52),
+        )
         if luces:
             for _ in range(int(h * 5)):
                 tt = r.uniform(0.06, 0.9)
@@ -280,7 +324,7 @@ def e_arcos(w, h):
             k.guirnalda((0, yy, 5.2), (sx * 5.3, yy, 4.9), 0.55, 0.75, tela)
     crepusculo((0.10, 0.12, 0.18), 0.35)
     area((0, -5, 3.4), (0, 4, 1), (5, 2.5), 120, (1, 0.86, 0.68))
-    camera((0, -6.6, 1.55), (0, 5, 1.72), 28, 5.6, (0, 4, 1.2))
+    camera(*((0, -6.6, 1.45), (0, 5, 1.95), 30) if h > w else ((0, -6.6, 1.55), (0, 5, 1.72), 28), 5.6, (0, 4, 1.2))
     return 0.55
 
 
@@ -403,11 +447,22 @@ def e_mesa(w, h):
     r = np.random.default_rng(2)
     P = np.array(
         [
-            [[x, y, 0.75 + 0.0012 * math.sin(x * 9 + y * 5)] for x in np.linspace(-2.4, 2.4, 60)]
-            for y in np.linspace(-1.0, 4, 50)
+            [[x, y, 0.75 + 0.0012 * math.sin(x * 9 + y * 5)] for x in np.linspace(-4, 4, 100)]
+            for y in np.linspace(-1.0, 1.25, 40)
         ]
     )
     grid_mesh('m', P, closed_u=False, mat=cl)
+    grid_mesh(
+        'caida',
+        np.array(
+            [
+                [[x, 1.25 + 0.012 * math.sin(x * 21) * (1 - q), 0.75 * q] for x in np.linspace(-4, 4, 160)]
+                for q in (1, 0.5, 0)
+            ]
+        ),
+        closed_u=False,
+        mat=cl,
+    )
     for i, x in enumerate((-1.05, -0.35, 0.35, 1.05)):
         k.plato((x, -0.42, 0.752), 0.135)
         k.copa((x + 0.20, -0.18, 0.752), 0.225, 0.036)
@@ -446,9 +501,27 @@ def e_mesa(w, h):
         k.vela((x, 0.10 + r.normal(0, 0.03), 0.752), r.uniform(0.22, 0.34), 0.0105)
     for x in (-1.2, -0.5, 0.25, 0.9):
         k.velon((x, -0.03 + r.normal(0, 0.03), 0.752), 0.028, 0.08)
-    for i in range(60):
-        x, y, z = r.uniform(-5, 5), r.uniform(5, 9), r.uniform(0.6, 3.4)
-        perlas([(x, y, z)], 0.03, k.llama)
+    # Al fondo, desenfocados, el resto del salón: piso oscuro, mesas vestidas y muchas velas.
+    suelo(madera(rough=0.30))
+    for x, y, i in (
+        (-2.3, 3.6, 1),
+        (0.9, 4.3, 2),
+        (3.6, 3.7, 3),
+        (-4.6, 5.6, 4),
+        (-0.8, 6.6, 5),
+        (2.6, 6.9, 6),
+        (5.8, 6.2, 7),
+    ):
+        k.mesa(x, y, 0.80, 8, 'bajo' if i % 2 else 'alto', True, i)
+    r = np.random.default_rng(37)
+    for i, (c, f) in enumerate((('#ffcf8a', 30), ('#ffb765', 20), ('#ffe3b8', 42))):
+        perlas(
+            [(r.uniform(-7, 7), r.uniform(3.2, 9.5), r.uniform(0.78, 1.5)) for _ in range(46)],
+            0.011,
+            mats.emit(f'fondo{i}', c, f),
+            r,
+            f'fondo{i}',
+        )
     world((0.03, 0.024, 0.02), 1)
     area((-1.8, -1.2, 2.1), (0, 0.1, 0.8), (1.2, 1.2), 46, (1, 0.82, 0.60))
     area((1.6, 2.2, 2.2), (0, 0, 0.8), (1.4, 0.8), 70, (1, 0.74, 0.46))
@@ -470,8 +543,14 @@ def e_corona(w, h):
 
     for z, r in ((0, 0.0016), (0.007, 0.0010)):
         tube('aro', [pt(t, z) for t in a], r, False, oro, 10)
-    for t in np.linspace(-2.4, 2.4, 64):
-        P.append(pt(t, 0.0035))
+    grid_mesh(
+        'pared',
+        np.stack([np.stack([pt(t, z) * np.array([0.988, 0.988, 1]) for t in a]) for z in (0, 0.0035, 0.007)]),
+        closed_u=False,
+        mat=oro,
+    )
+    for t in np.linspace(-2.4, 2.4, 74):
+        P.append(pt(t, 0.0035) * np.array([1.006, 1.006, 1]))
     H = lambda t: 0.012 + 0.046 * math.exp(-((t / 0.62) ** 2)) + 0.012 * math.exp(-(((abs(t) - 1.25) / 0.35) ** 2))
     big = []
     for i, t0 in enumerate(np.linspace(-1.9, 1.9, 15)):
@@ -506,9 +585,11 @@ def e_corona(w, h):
                 oro,
                 8,
             )
-        big.append((pt(t0, 0.007 + hh + 0.005), 0.0038 if abs(t0) < 0.5 else 0.0028))
+        rg = 0.0038 if abs(t0) < 0.5 else 0.0028
+        big.append((pt(t0, 0.007 + hh + rg * 0.8), rg))
         big.append((pt(t0, 0.007 + hh * 0.52), 0.0030))
-    perlas(P, 0.00125, cr, None, 'br')
+        tube('tallo', [pt(t0, 0.006 + hh * 0.52 * s) for s in np.linspace(0, 1, 6)], 0.0006, False, oro, 8)
+    perlas(P, 0.00140, mats.metal('strass', '#fff6e8', 0.30), None, 'br', seg=20)
     gem = D.materials.new('gema')
     gem.use_nodes = True
     p = gem.node_tree.nodes['Principled BSDF']
@@ -516,13 +597,13 @@ def e_corona(w, h):
     p.inputs['Transmission Weight'].default_value = 1
     p.inputs['IOR'].default_value = 2.2
     for c, r in big:
-        perlas([c], r, gem if r > 0.003 else mats.satin('per', '#fbf3e6', 0.12, 0.2, spec=0.8), None, 'g')
+        perlas([c], r, gem if r > 0.003 else mats.satin('per', '#fbf3e6', 0.12, 0.2, spec=0.8), None, 'g', seg=48)
     e = D.objects.new('eje', None)
     bpy.context.scene.collection.objects.link(e)
     [setattr(o, 'parent', e) for o in list(D.objects) if o.type == 'MESH']
     e.location = (0, 0, 0.0445)
     e.rotation_euler = (math.radians(-13), 0, math.radians(-16))
-    vel = mats.satin('vel', '#0d0a09', 0.95, 0.28)
+    vel = mats.satin('vel', '#e9d6b6', 0.42, 0.35, bump=0.02)
     n = 150
     u = np.linspace(-1, 1, n)
     U, V = np.meshgrid(u, u)
@@ -543,10 +624,10 @@ def e_corona(w, h):
     s = suelo(mats.satin('mesa', '#1a1411', 0.28, 0), 4)
     s.location.z = -0.020
     r = np.random.default_rng(3)
-    for i in range(70):
+    for i in range(190):
         perlas(
             [(r.uniform(-1.2, 1.2), r.uniform(0.7, 1.9), r.uniform(0.0, 0.75))],
-            0.006,
+            0.0045,
             mats.emit(f'e{i%3}', ('#ffcf8a', '#ffb765', '#ffe3b8')[i % 3], 38),
         )
     for x, yy in ((-0.23, 0.10), (0.25, 0.16), (0.17, -0.02)):
@@ -555,6 +636,7 @@ def e_corona(w, h):
     area((-0.35, -0.30, 0.55), (0, 0, 0.06), (0.25, 0.35), 3.2, (1, 0.88, 0.72))
     area((0.40, 0.15, 0.34), (0, 0, 0.06), (0.10, 0.35), 4.2, (1, 0.78, 0.52))
     area((0, 0.45, 0.5), (0, 0, 0.05), (0.5, 0.1), 4, (1, 0.84, 0.62))
+    area((-0.10, -0.62, 0.02), (0, 0, 0.045), (0.5, 0.10), 1.5, (1, 0.90, 0.76))
     camera((-0.04, -0.56, 0.175), (0, -0.02, 0.062), 85, 3.2, (0, -0.07, 0.075))
     return 0.7
 
@@ -614,46 +696,41 @@ def bombillas(k, a, b, sag, n, r=0.022):
     return C
 
 
+def contorno(x0, x1, y0, y1, rc, n):
+    """Rectángulo de esquinas suaves: n puntos a distancias iguales, su normal hacia fuera y el perímetro."""
+    q = [
+        (cx + rc * math.cos(a + t), cy + rc * math.sin(a + t))
+        for cx, cy, a in (
+            (x1 - rc, y1 - rc, 0),
+            (x0 + rc, y1 - rc, math.pi / 2),
+            (x0 + rc, y0 + rc, math.pi),
+            (x1 - rc, y0 + rc, 1.5 * math.pi),
+        )
+        for t in np.linspace(0, math.pi / 2, 12)
+    ]
+    q = np.array(q + [q[0]])
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))])
+    d = np.linspace(0, s[-1], n, endpoint=False)
+    p = np.stack([np.interp(d, s, q[:, 0]), np.interp(d, s, q[:, 1])], 1)
+    g = np.roll(p, -1, 0) - np.roll(p, 1, 0)
+    g /= np.linalg.norm(g, axis=1, keepdims=True)
+    return p, np.stack([g[:, 1], -g[:, 0]], 1), s[-1]
+
+
 def mesa_larga(k, x, y0, y1, w=1.0, mat=None, sillas=True, flores_=True):
-    P = []
     m = mat or k.blanco
     L = y1 - y0
-    for sx in (-1, 1):
-        u = np.linspace(0, 1, 500)
-        t = np.linspace(0, 1, 24)
-        F = fold_field(u * TAU * 0.98, t, k.r, int(L * 9), 0.42, 0.0, 0.5, 1.0, 0.1)
-        T = t[:, None]
-        grid_mesh(
-            'f',
-            np.stack(
-                [
-                    x + sx * (w / 2 + 0.03 * T + 0.018 * F * T**0.5),
-                    np.broadcast_to(y0 + L * u, F.shape),
-                    0.752 * (1 - T) + 0.004 + 0 * F,
-                ],
-                -1,
-            ),
-            closed_u=False,
-            mat=m,
-        )
-    for yy in (y0, y1):
-        u = np.linspace(0, 1, 200)
-        t = np.linspace(0, 1, 24)
-        F = fold_field(u * TAU * 0.98, t, k.r, 10, 0.42, 0.0, 0.5, 1.0, 0.1)
-        T = t[:, None]
-        grid_mesh(
-            'f',
-            np.stack(
-                [
-                    np.broadcast_to(x - w / 2 + w * u, F.shape),
-                    yy + (1 if yy == y1 else -1) * (0.03 * T + 0.018 * F * T**0.5),
-                    0.752 * (1 - T) + 0.004 + 0 * F,
-                ],
-                -1,
-            ),
-            closed_u=False,
-            mat=m,
-        )
+    p, no, per = contorno(x - w / 2 - 0.004, x + w / 2 + 0.004, y0 - 0.004, y1 + 0.004, 0.03, 1500)
+    # Un solo mantel alrededor de la mesa: la tela cae más abierta en cada esquina.
+    esq = np.array([(a, b) for a in (x - w / 2, x + w / 2) for b in (y0, y1)])
+    e = np.exp(-((np.linalg.norm(p[:, None] - esq[None], axis=2).min(1) / 0.13) ** 2))
+    t = np.linspace(0, 1, 26)
+    T = t[:, None]
+    F = fold_field(np.linspace(0, TAU, 1500, endpoint=False), t, k.r, int(per * 9), 0.42, 0.0, 0.5, 1.0, 0.1)
+    f = 0.03 * T + 0.018 * F * T**0.5 + 0.055 * e[None] * T
+    grid_mesh(
+        'mantel', np.stack([p[:, 0] + no[:, 0] * f, p[:, 1] + no[:, 1] * f, 0.752 * (1 - T) + 0.004 + 0 * F], -1), mat=m
+    )
     box('t', (x, (y0 + y1) / 2, 0.752), (w, L, 0.006), m)
     for i, y in enumerate(np.arange(y0 + 0.25, y1 - 0.1, 0.62)):
         for sx in (-1, 1):
@@ -996,17 +1073,20 @@ def e_pastel(w, h):
         k.vela((x, y, 0), hh, 0.011)
     for x, y in ((-0.33, -0.10), (0.34, -0.12), (0.60, -0.18), (-0.58, -0.06)):
         k.velon((x, y, 0), 0.030, 0.075)
-    for i in range(70):
-        perlas(
-            [(r.uniform(-2.2, 2.2), r.uniform(1.2, 2.2), r.uniform(0.02, 1.5))],
-            0.007,
-            mats.emit(f'e{i%3}', ('#ffcf8a', '#ffb765', '#ffe3b8')[i % 3], 26),
-        )
+    hilos = [
+        [
+            (x + r.normal(0, 0.010), 1.8 + r.normal(0, 0.05), z + r.normal(0, 0.014))
+            for z in np.arange(0.03 + r.uniform(0, 0.05), 2.0, 0.098)
+        ]
+        for x in np.linspace(-1.7, 1.7, 24)
+    ]
+    for i, (c, f) in enumerate((('#ffcf8a', 13), ('#ffb765', 9), ('#ffe3b8', 17))):
+        perlas([p for q in hilos for p in q[i::3]], 0.0062, mats.emit(f'cortina{i}', c, f), r, f'cortina{i}')
     world((0.03, 0.024, 0.02), 1)
     area((-1.0, -1.1, 1.2), (0, 0, 0.35), (0.6, 0.9), 22, (1, 0.87, 0.70))
     area((1.2, 0.5, 0.9), (0, 0, 0.4), (0.3, 0.9), 22, (1, 0.74, 0.46))
     area((-0.8, 0.9, 1.0), (0, 0, 0.45), (0.3, 0.6), 9, (1, 0.80, 0.56))
-    camera((-0.15, -2.35, 0.62), (0, 0, 0.355), 85, 3.2, (0, -0.18, 0.38))
+    camera((-0.15, -2.35, 0.62), (0, 0, 0.355), 85, 2.5, (0, -0.18, 0.38))
     return 0.6
 
 

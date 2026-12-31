@@ -1,7 +1,8 @@
 .aviso {
-  position: fixed; inset: auto auto max(1.4rem, env(safe-area-inset-bottom)) 50%; margin: 0; translate: -50% 0;
+  position: fixed; inset: auto 0 max(1.4rem, env(safe-area-inset-bottom)); margin: 0 auto;
   width: max-content; max-width: min(34rem, calc(100vw - 2rem)); padding: .85rem 2.1rem; border: 0;
   background: var(--negro); color: var(--marfil); font-size: var(--t-s); line-height: 1.35;
+  box-shadow: 0 0 0 1px rgb(246 239 226 / .18);
   opacity: 0; transform: translateY(16px);
   transition: opacity .3s, transform .5s var(--tela), overlay .5s allow-discrete, display .5s allow-discrete;
 }
@@ -17,5 +18,8 @@
 }
 .aviso::before { left: 10px; }
 .aviso::after { right: 10px; }
+/* En el catálogo sube por encima del botón de filtros. */
+:global(body:has([data-flotante][data-visible])) .aviso { bottom: 5.3rem; }
+@media (max-width: 760px) { :global(body:has([data-flotante])) .aviso { bottom: 5.3rem; } }
 .aviso > * { flex: none; }
 .aviso > span { flex: 0 1 auto; }

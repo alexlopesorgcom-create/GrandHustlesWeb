@@ -9,12 +9,12 @@ interface Escena {
 }
 const s = (id: string, ancho: number, alto: number): Escena => ({
   base: `/img/eventos/${id}`,
-  anchos: [640, 1000, 1500, 1920].filter((w) => w <= ancho),
+  anchos: [640, 1000, 1500, 1920, 2560].filter((w) => w <= ancho),
   ancho,
   alto,
 });
 export const ESCENAS = {
-  arcos: s('arcos', 1920, 1200),
+  arcos: s('arcos', 2560, 1600),
   patio: s('patio', 1920, 1200),
   jardin: s('jardin', 1920, 1200),
   negro: s('negro', 1920, 1200),
@@ -24,6 +24,8 @@ export const ESCENAS = {
   corona: s('corona', 1600, 1000),
   pastel: s('pastel', 1200, 1500),
 };
+/** El primer salón, encuadrado para un teléfono: es la única escena que ocupa la pantalla entera. */
+export const ARCOS_VERTICAL = { base: '/img/eventos/arcos-v', anchos: [540, 810, 1080] };
 export type EscenaId = keyof typeof ESCENAS;
 export const MOMENTOS = ['entrada', 'vals', 'mesa', 'corona', 'pastel'] as const satisfies EscenaId[];
 export const AFORO: Record<SalonId, [number, number]> = { arcos: [80, 240], patio: [60, 160], jardin: [50, 140], negro: [100, 300] };

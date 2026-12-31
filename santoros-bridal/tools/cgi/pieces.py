@@ -280,24 +280,32 @@ def cinturon(zl, mat, r=0.0035, rows=2, off=0.011):
     return o
 
 
-def perlas(pts, r, mat, rng=None, name='perlas', jitter=0.35):
-    """Fusiona N esferas de baja resolución."""
+def perlas(pts, r, mat, rng=None, name='perlas', jitter=0.35, seg=10, liso=True):
+    """Fusiona N esferas. `seg`: lados de cada una (más en primeros planos); `liso=False` las talla en facetas."""
+    an = seg // 2 + 1
     pts = np.asarray(pts)
     n = len(pts)
-    a = np.linspace(0, TAU, 10, endpoint=False)
-    b = np.linspace(-math.pi / 2, math.pi / 2, 7)
-    S = np.stack([np.outer(np.cos(b), np.cos(a)), np.outer(np.cos(b), np.sin(a)), np.outer(np.sin(b), np.ones(10))], -1)
+    a = np.linspace(0, TAU, seg, endpoint=False)
+    b = np.linspace(-math.pi / 2, math.pi / 2, an + 1)
+    S = np.stack(
+        [np.outer(np.cos(b), np.cos(a)), np.outer(np.cos(b), np.sin(a)), np.outer(np.sin(b), np.ones(seg))], -1
+    )
     rr = r * (1 + (rng.uniform(-jitter, jitter, n) if rng is not None else 0))
     if np.isscalar(rr):
         rr = np.full(n, rr)
     V = (pts[:, None, None] + S[None] * rr[:, None, None, None]).reshape(-1, 3)
-    I, J, K = np.meshgrid(np.arange(n), np.arange(6), np.arange(10), indexing='ij')
-    base = I * 70
+    I, J, K = np.meshgrid(np.arange(n), np.arange(an), np.arange(seg), indexing='ij')
+    base = I * seg * (an + 1)
     F = np.stack(
-        [base + J * 10 + K, base + J * 10 + (K + 1) % 10, base + (J + 1) * 10 + (K + 1) % 10, base + (J + 1) * 10 + K],
+        [
+            base + J * seg + K,
+            base + J * seg + (K + 1) % seg,
+            base + (J + 1) * seg + (K + 1) % seg,
+            base + (J + 1) * seg + K,
+        ],
         -1,
     ).reshape(-1, 4)
-    return [raw_mesh(name, V, F, mat)]
+    return [raw_mesh(name, V, F, mat, liso)]
 
 
 def raw_mesh(name, V, F, mat, smooth=True, uv=None):

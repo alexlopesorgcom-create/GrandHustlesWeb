@@ -19,7 +19,8 @@
     .lejos { display: block; animation: aleja linear both; animation-timeline: --detalle; animation-range: entry 45% cover 52%; }
     .lejos img { transform-origin: var(--origen); animation: acerca linear both; animation-timeline: --detalle; animation-range: entry 45% cover 52%; }
     .cerca img { animation: asienta linear both; animation-timeline: --detalle; animation-range: entry 60% exit 20%; }
-    @keyframes aleja { 0%, 46% { opacity: 1; } 92%, 100% { opacity: 0; } }
+    /* El relevo es breve, como un cambio de foco: detenerse a mitad no deja dos fotos superpuestas. */
+    @keyframes aleja { 0%, 68% { opacity: 1; } 84%, 100% { opacity: 0; } }
     @keyframes acerca { from { transform: scale(1); } to { transform: scale(3.1); } }
     @keyframes asienta { from { transform: scale(1.22); } to { transform: scale(1.02); } }
   }

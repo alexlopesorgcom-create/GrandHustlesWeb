@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Encaje } from '@/components/base/Encaje';
 import { Foto } from '@/components/base/Foto';
 import type { Diccionario } from '@/content/es';
-import { ESCENAS } from '@/lib/eventos';
+import { ARCOS_VERTICAL, ESCENAS } from '@/lib/eventos';
 import type { Idioma } from '@/lib/i18n';
 import { ruta } from '@/lib/rutas';
 import e from './noche.module.css';
@@ -13,7 +13,8 @@ export function Noche({ t, lang }: { t: Diccionario; lang: Idioma }) {
   return (
     <section className={e.noche} data-tono="noche" aria-labelledby="noche">
       <div className={e.salon}>
-        <Foto {...ESCENAS.arcos} alt={`${lugares.arcos.t}. ${lugares.arcos.d}`} sizes="100vw" clase="foto-noche" />
+        {/* La fotografía sobresale por arriba y abajo para poder deslizarse: se dibuja más ancha que la pantalla. */}
+        <Foto {...ESCENAS.arcos} alt={`${lugares.arcos.t}. ${lugares.arcos.d}`} sizes="max(100vw, min(186vh, 134vw))" clase="foto-noche" vertical={{ ...ARCOS_VERTICAL, sizes: 'max(100vw, 64vh)' }} />
         <h2 id="noche" className={`t-3xl ${e.titulo}`}>{t.home.noche}</h2>
       </div>
       <div className={e.rejilla}>

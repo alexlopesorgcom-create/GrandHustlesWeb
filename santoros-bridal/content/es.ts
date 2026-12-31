@@ -17,7 +17,7 @@ export const es = {
   home: {
     antes: 'Vestidos de', despues: 'en Santa Ana',
     entrada: 'Vestidos y organización de eventos para la noche en que todos voltean a verte.',
-    ver: 'Ver los vestidos', cita: 'Reservar cita', gira: 'Baja o arrastra: el vestido da la vuelta', girar: 'Girar el vestido',
+    ver: 'Ver los vestidos', cita: 'Reservar cita', gira: 'Baja o arrastra: el vestido da la vuelta', giraQuieto: 'Arrastra: el vestido da la vuelta', girar: 'Girar el vestido',
     actos: [
       { t: 'La entrada', d: 'Cinco capas de tul con destello. La luz del salón hace el resto.' },
       { t: 'El paso', d: 'La capa de encaje nace en los hombros y llega un instante después que tú.' },
@@ -84,7 +84,7 @@ export const es = {
       entrada: { t: 'La entrada', d: 'Aro floral, gasa y velas a ras de suelo para el momento en que se abren las puertas.' },
       vals: { t: 'El vals', d: 'Visto desde arriba, el vestido se abre como una flor sobre la pista.' },
       mesa: { t: 'La mesa de honor', d: 'Vajilla con filo dorado, rosas al centro y una vela por lugar.' },
-      corona: { t: 'La coronación', d: 'Tiara de perlas y cristal sobre cojín de terciopelo.' },
+      corona: { t: 'La coronación', d: 'Tiara de perlas y cristal sobre cojín de satén.' },
       pastel: { t: 'El pastel', d: 'Cuatro pisos, guirnaldas de crema y las mismas rosas de las mesas.' },
     },
   },

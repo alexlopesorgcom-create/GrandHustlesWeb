@@ -1,4 +1,5 @@
 .grafica figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.grafica h2 { margin-bottom: .4rem; }
 .plano { --eje: 2.6rem; --pie: 1.9rem; position: relative; height: 19rem; margin-top: 2.4rem; padding: 0 0 var(--pie) var(--eje); }
 .ejes { position: absolute; inset: 0 0 var(--pie) 0; font-size: .75rem; line-height: 1; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 .ejes span { position: absolute; left: 0; right: 0; transform: translateY(50%); display: flex; align-items: center; }

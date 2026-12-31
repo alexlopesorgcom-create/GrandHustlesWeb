@@ -46,6 +46,8 @@ VAR = dict(
     obsidiana=['negro', 'rojo', 'marfil'],
 )
 SATIN = {'nacar', 'granada', 'obsidiana'}
+# Los tres detalles que la portada muestra a gran tamaño
+AMPLIADAS = {('azahar', 'bod'), ('granada', 'hem'), ('obsidiana', 'hem')}
 os.makedirs('fin/cat', exist_ok=True)
 
 
@@ -75,7 +77,7 @@ if __name__ == '__main__':
     if mode == 'views':
         for n in names:
             for v in ('back', 'bod', 'hem', 'side'):
-                go(n, v, VAR[n][0], 1080, 16)
+                go(n, v, VAR[n][0], 1620 if (n, v) in AMPLIADAS else 1080, 16)
     if mode == 'var':
         for n in names:
             for c in VAR[n][1:]:
