@@ -71,10 +71,19 @@ let estado: Demo = VACIO;
 let cargado = false;
 const oyentes = new Set<() => void>();
 
+/** De lo guardado solo se queda con lo que conserva su forma: un dato dañado no rompe la demo. */
+const sanear = (guardado: unknown): Demo => {
+  const d = (guardado ?? {}) as Record<string, unknown>;
+  const sano = ([llave, vacio]: [string, unknown]) => {
+    const v = d[llave];
+    return [llave, v && typeof v === 'object' && Array.isArray(v) === Array.isArray(vacio) ? v : vacio];
+  };
+  return Object.fromEntries(Object.entries(VACIO).map(sano)) as Demo;
+};
 const leer = (): Demo => {
   try {
     const crudo = localStorage.getItem(LLAVE);
-    return crudo ? { ...VACIO, ...(JSON.parse(crudo) as Partial<Demo>) } : VACIO;
+    return crudo ? sanear(JSON.parse(crudo)) : VACIO;
   } catch {
     return VACIO;
   }

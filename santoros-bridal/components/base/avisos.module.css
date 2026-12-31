@@ -7,6 +7,10 @@
 }
 .aviso:popover-open { display: flex; align-items: center; gap: .3rem 1.6rem; opacity: 1; transform: none; }
 @starting-style { .aviso:popover-open { opacity: 0; transform: translateY(16px); } }
+@supports not selector(:popover-open) {
+  .aviso { display: flex; align-items: center; gap: .3rem 1.6rem; z-index: 200; opacity: 1; transform: none; }
+  .aviso:empty { display: none; }
+}
 .aviso::before, .aviso::after {
   content: ''; position: absolute; top: 9px; bottom: 9px; width: 2px;
   background: repeating-linear-gradient(180deg, var(--hilo-noche) 0 5px, transparent 5px 8px);

@@ -261,7 +261,14 @@ prueba('pago móvil: con datos de ejemplo y sin bolsa', async ({ p, ir }) => {
   await ir('/es/checkout');
   await p.getByRole('button', { name: 'Usar datos de ejemplo' }).tap();
   await p.getByRole('button', { name: 'Continuar' }).first().tap();
+  // Al avanzar, el primer paso queda entero bajo la franja o la cabecera, sin cortar.
+  const entero = () => p.locator('main section h2').first().evaluate((h) => {
+    const { left, top } = h.getBoundingClientRect();
+    return h.contains(document.elementFromPoint(left + 8, top + 4));
+  });
+  await expect.poll(entero).toBe(true);
   await p.getByRole('button', { name: 'Continuar' }).last().tap();
+  await expect.poll(entero).toBe(true);
   await p.getByRole('button', { name: 'Completar compra de demostración' }).tap();
   await expect(p.getByRole('heading', { level: 1, name: 'Compra de demostración completada' })).toBeVisible({ timeout: 8000 });
   await ir('/es/checkout');

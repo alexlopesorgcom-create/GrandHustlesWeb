@@ -13,12 +13,14 @@ export function Avisos() {
   useEffect(() => {
     const c = caja.current;
     if (!c || !aviso) return;
-    if (c.matches(':popover-open')) c.hidePopover();
-    c.showPopover();
+    // Sin popover (Safari 16) el aviso se ve igual; solo pierde el sitio sobre los diálogos.
+    const capa = 'showPopover' in c;
+    if (capa && c.matches(':popover-open')) c.hidePopover();
+    if (capa) c.showPopover();
     const id = setTimeout(() => quitarAviso(aviso.id), aviso.accion ? 6500 : 3600);
     return () => {
       clearTimeout(id);
-      if (c.matches(':popover-open')) c.hidePopover();
+      if (capa && c.matches(':popover-open')) c.hidePopover();
     };
   }, [aviso]);
 

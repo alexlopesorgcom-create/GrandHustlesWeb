@@ -16,6 +16,8 @@
 
 .pieBolsa { display: grid; gap: .9rem; }
 .total, .bajo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.bajo { flex-wrap: wrap; gap: .5rem 1.4rem; }
+.bajo > :global(.hilo) { white-space: nowrap; }
 .vacia { display: grid; gap: .8rem; padding-block: 1.5rem 2rem; }
 .vacia > :last-child { margin-top: .8rem; }
 
@@ -39,6 +41,8 @@
 
 .cabezaPago { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 1rem 2rem; }
 .cabezaPago p { max-width: 30rem; font-size: var(--t-s); color: var(--fg-2); }
+/* Al plegar un paso, el siguiente sube a su sitio en vez de arrastrar la página. */
+.pasos { overflow-anchor: none; }
 .bloque { border-top: 1px solid var(--linea); }
 .bloque:last-of-type { border-bottom: 1px solid var(--linea); }
 .bloque header { display: flex; align-items: baseline; gap: clamp(.9rem, 2vw, 1.4rem); padding-block: 1.3rem; }

@@ -31,6 +31,7 @@ export function Checkout() {
   const [procesando, setProcesando] = useState(false);
   const [hecho, setHecho] = useState<Pedido | null>(null);
   const titulos = useRef<(HTMLHeadingElement | null)[]>([]);
+  const pasos = useRef<HTMLDivElement>(null);
   const listo = useRef<HTMLHeadingElement>(null);
   const movido = useRef(false);
 
@@ -38,7 +39,11 @@ export function Checkout() {
   const total = totalBolsa(bolsa) + envio;
   const hoy = plan === 'apartado' ? Math.round(total * APARTADO) : total;
 
-  useEffect(() => { if (movido.current) titulos.current[paso]?.focus(); }, [paso]);
+  useEffect(() => {
+    if (!movido.current) return;
+    titulos.current[paso]?.focus({ preventScroll: true });
+    if (pasos.current) acomodar(pasos.current, paso);
+  }, [paso]);
   useEffect(() => { if (hecho) listo.current?.focus(); }, [hecho]);
   const ir = (n: number) => { movido.current = true; setPaso(n); };
 
@@ -111,7 +116,7 @@ export function Checkout() {
         <p>{c.aviso}</p>
       </header>
       <div className={e.pago} data-montado={montado || undefined}>
-        <div>
+        <div ref={pasos} className={e.pasos}>
           {bloque(0, nombre, (
             <form onSubmit={datos} noValidate className={e.formulario}>
               <p className={e.ejemplo}><button type="button" className="hilo" onClick={() => { setNombre(c.titular); setCorreo('clienta@example.com'); setError(null); }}>{c.ejemplo}</button></p>
@@ -172,6 +177,19 @@ export function Checkout() {
       </div>
     </>
   );
+}
+
+/**
+ * Deja a la vista los pasos desde el primero. Mide la altura final, no la del pliegue a medio abrir,
+ * y si hay que subir reserva el sitio de la cabecera, que reaparece.
+ */
+function acomodar(lista: HTMLElement, paso: number) {
+  const { top } = lista.getBoundingClientRect();
+  const libre = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const alto = [...lista.children].slice(0, paso + 1).reduce((s, b, i) => s + b.firstElementChild!.clientHeight + (i === paso ? b.lastElementChild!.firstElementChild!.scrollHeight : 0), 0);
+  if (top >= libre && top + alto <= innerHeight) return;
+  lista.style.scrollMarginTop = top < libre ? '' : 'calc(var(--cabecera) * -1)';
+  lista.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 function Eleccion({ nombre, activo, alElegir, titulo, detalle, lado }: { nombre: string; activo: boolean; alElegir: () => void; titulo: string; detalle?: string; lado: string }) {

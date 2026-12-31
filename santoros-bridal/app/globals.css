@@ -187,6 +187,13 @@
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 
   /* Campo de texto: una línea, como en una libreta de medidas. */
+  /* Pantalla de respaldo cuando algo falla. */
+  .fallo { position: relative; z-index: 0; display: grid; align-content: space-between; justify-items: start; gap: 5rem; min-height: calc(100svh - var(--cinta)); padding: 1.6rem var(--margen) var(--seccion); overflow: clip; }
+  /* El hilo se suelta de la costura de la franja. */
+  .fallo > svg { position: absolute; z-index: -1; top: -3px; right: var(--margen); width: min(52vw, 540px); max-height: 78svh; overflow: visible; }
+  .fallo > a { text-decoration: none; }
+  .fallo > div { display: grid; gap: 1.4rem; max-width: 38rem; }
+
   .campo { display: grid; gap: .15rem; }
   .campo > label, .campo > .rotulo { font-size: var(--t-nota); color: var(--fg-2); }
   .campo > input, .campo > textarea, .campo > select {

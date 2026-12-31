@@ -166,4 +166,17 @@ prueba('datos guardados dañados no rompen la demo', async ({ p, contexto, ir })
   await contexto.addInitScript(() => localStorage.setItem('santoros-demo-v1', '{"favoritos":'));
   await ir('/es/favoritos');
   await expect(p.getByRole('heading', { level: 1, name: 'Aún no hay favoritos' })).toBeVisible();
+  // Con la forma cambiada tampoco: se descarta solo lo que no encaja.
+  await contexto.addInitScript(() => localStorage.setItem('santoros-demo-v1', '{"favoritos":["granada"],"bolsa":"x","existencias":[]}'));
+  await ir('/es/favoritos');
+  await expect(p.getByRole('link', { name: /^Granada/ }).first()).toBeVisible();
 });
+
+prueba('si algo falla, la franja sigue y la demo se puede reiniciar', async ({ p, contexto, ir }) => {
+  await contexto.addInitScript(() => localStorage.setItem('santoros-demo-v1', '{"bolsa":[null]}'));
+  await ir('/es/vestidos');
+  await expect(p.getByRole('heading', { level: 1, name: 'Se soltó un hilo' })).toBeVisible();
+  assert.equal(await franja(p, MARCA.es), 'visible');
+  await p.getByRole('button', { name: 'Reiniciar la demo' }).click();
+  await expect(p.getByRole('heading', { level: 1, name: 'Vestidos' })).toBeVisible();
+}, { permite: /^(consola|excepción): |__nextjs/ });

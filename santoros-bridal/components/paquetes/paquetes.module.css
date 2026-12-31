@@ -101,5 +101,6 @@
 }
 @media print {
   .rejilla { display: block; }
+  .partidas li:not([data-on]) { display: none; }
   .invitacion { box-shadow: none; max-width: 130mm; margin: 0 auto; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

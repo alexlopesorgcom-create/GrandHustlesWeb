@@ -127,11 +127,12 @@ export const en: Diccionario = {
   prototipo: {
     titulo: 'What’s real and what’s simulated', intro: 'This site is a commercial proposal by SHINOVARE for Santoro’s Bridal. It exists to picture the platform, not to sell yet.',
     real: 'Real', reales: ['The store’s name, address, phone number and email.', 'That it offers quinceañera gowns and plans quinceañeras, Sweet 16s, weddings and other events.', 'That its portfolio includes bartending, a dessert table, limos and party buses.', 'The line about budgets in the quote builder, and the links to its pages.'],
-    sim: 'Simulated', simulados: ['All twelve gowns: names, descriptions, colors, sizes and prices.', 'Stock, calendar, orders and every person in the dashboard.', 'The venues, the amounts and the other services in the quote builder.', 'Payment. There is no gateway, charge or card.'],
+    sim: 'Simulated', simulados: ['All twelve gowns: names, descriptions, colors, sizes and prices.', 'Stock, calendar hours, orders and every person in the dashboard.', 'The venues, the amounts and the other services in the quote builder.', 'Payment, deposits and delivery terms. There is no gateway, charge or card.'],
     img: 'The images', imgTexto: 'Every photograph is illustrative. SHINOVARE created them by computer for this demo: they do not show the store’s gowns, venues or customers. The finished site will use real photography.',
     datos: 'Your data', datosTexto: 'What you type is kept only in this browser, and you can delete it here. The site has no database, analytics or connection to other services.', borrar: 'Delete my demo data', borrado: 'Data deleted from this browser',
     marca: 'The identity', marcaTexto: 'The wordmark, colors and gold tilde are a proposal. If the store already has a logo, the platform will adopt it.', contacto: 'Public store details',
   },
   pie: { visita: 'Visit', explora: 'Explore', siguenos: 'Online', pagina: 'Store page', instagram: 'Instagram', facebook: 'Facebook', correo: 'Email', portafolio: 'Portfolio', legal: 'Commercial demo. Collection, prices, stock and venues are simulated. Illustrative computer-generated images.', tienda: 'For the store' },
+  fallo: { titulo: 'A thread came loose', texto: 'This page didn’t finish loading. If it happens again, reset the demo: it clears what you saved in this browser.', otra: 'Try again' },
   noexiste: { titulo: 'This page isn’t on the rail', texto: 'The address changed or never existed.', volver: 'See the gowns' },
 };

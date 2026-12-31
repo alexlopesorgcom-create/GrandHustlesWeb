@@ -125,12 +125,13 @@ export const es = {
   prototipo: {
     titulo: 'Qué es real y qué es simulado', intro: 'Este sitio es una propuesta comercial de SHINOVARE para Santoro’s Bridal. Sirve para imaginar la plataforma, no para vender todavía.',
     real: 'Es real', reales: ['El nombre, la dirección, el teléfono y el correo de la tienda.', 'Que ofrece vestidos de quinceañera y organiza quinceañeras, Sweet 16, bodas y otros eventos.', 'Que en su portafolio hay barra, mesa de postres, limusina y party bus.', 'La frase del cotizador sobre el presupuesto y los enlaces a sus páginas.'],
-    sim: 'Es simulado', simulados: ['Los doce vestidos: nombres, descripciones, colores, tallas y precios.', 'Las existencias, la agenda, los pedidos y todas las personas del panel.', 'Los salones, los importes y el resto de los servicios del cotizador.', 'El pago. No hay pasarela, cobro ni tarjeta.'],
+    sim: 'Es simulado', simulados: ['Los doce vestidos: nombres, descripciones, colores, tallas y precios.', 'Las existencias, los horarios de la agenda, los pedidos y todas las personas del panel.', 'Los salones, los importes y el resto de los servicios del cotizador.', 'El pago, el apartado y las condiciones de entrega. No hay pasarela, cobro ni tarjeta.'],
     img: 'Las imágenes', imgTexto: 'Todas las fotografías son ilustrativas. SHINOVARE las creó por computadora para esta demostración: no muestran vestidos, salones ni clientas de la tienda. En el sitio definitivo van las fotografías reales.',
     datos: 'Tus datos', datosTexto: 'Lo que escribas se guarda solo en este navegador y puedes borrarlo aquí. El sitio no tiene base de datos, analítica ni conexión con otros servicios.', borrar: 'Borrar mis datos de la demo', borrado: 'Datos borrados de este navegador',
     marca: 'La identidad', marcaTexto: 'El rótulo, los colores y la virgulilla dorada son una propuesta. Si la tienda ya tiene logotipo, la plataforma lo adopta.', contacto: 'Datos públicos de la tienda',
   },
   pie: { visita: 'Visita', explora: 'Explora', siguenos: 'En línea', pagina: 'Página de la tienda', instagram: 'Instagram', facebook: 'Facebook', correo: 'Correo', portafolio: 'Portafolio', legal: 'Demostración comercial. Colección, precios, existencias y salones simulados. Imágenes ilustrativas creadas por computadora.', tienda: 'Para la tienda' },
+  fallo: { titulo: 'Se soltó un hilo', texto: 'Esta página no terminó de cargar. Si vuelve a pasar, reinicia la demo: borra lo que guardaste en este navegador.', otra: 'Volver a intentar' },
   noexiste: { titulo: 'Esta página no está en el perchero', texto: 'La dirección cambió o nunca existió.', volver: 'Ver los vestidos' },
 };
 

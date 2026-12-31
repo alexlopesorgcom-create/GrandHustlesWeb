@@ -22,7 +22,7 @@
   position: sticky; z-index: 90; top: var(--cinta); height: var(--cabecera); margin-bottom: calc(var(--cabecera) * -1);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; padding-inline: var(--margen);
   view-transition-name: cabecera;
-  background: color-mix(in srgb, var(--bg) 95%, transparent); color: var(--fg);
+  background: var(--bg); color: var(--fg);
   box-shadow: 0 1px 0 var(--linea);
   transition: transform .55s var(--tela), background-color .4s, color .4s, box-shadow .4s;
 }
