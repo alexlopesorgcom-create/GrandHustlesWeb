@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { assert, expect, prueba } from './marco.mjs';
+import { assert, distancia, expect, prueba } from './marco.mjs';
 
 /* --- Atelier --- */
 /** Color medio de la falda en el lienzo que está delante. */
@@ -54,14 +54,6 @@ prueba('atelier: al cambiar de vestido no queda rastro del anterior', async ({ p
     const c = await p.locator('main [role=img]').first().boundingBox();
     return (await p.screenshot({ clip: { x: c.x, y: c.y + c.height * 0.12, width: c.width, height: c.height * 0.7 } })).toString('base64');
   };
-  const distancia = (a, b) => p.evaluate(async (fotos) => {
-    const [x, y] = await Promise.all(fotos.map(async (f) => {
-      const i = new Image(); i.src = `data:image/png;base64,${f}`; await i.decode();
-      const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), t = c.getContext('2d');
-      t.drawImage(i, 0, 0); return t.getImageData(0, 0, i.width, i.height).data;
-    }));
-    let d = Math.abs(x.length - y.length); for (let i = 0; i < x.length; i++) d = Math.max(d, Math.abs(x[i] - y[i])); return d;
-  }, [a, b]);
   await ir('/es/atelier?f=volantes&cf=lavanda&cc=lavanda&capa=1');
   await quieto(p);
   for (const n of ['Línea A', 'Esmeralda']) await p.getByRole('radio', { name: n }).click();
@@ -71,7 +63,7 @@ prueba('atelier: al cambiar de vestido no queda rastro del anterior', async ({ p
   const cambiado = await foto();
   await p.reload();
   await quieto(p);
-  const deCero = await foto(), d = await distancia(cambiado, deCero);
+  const deCero = await foto(), { mayor: d } = await distancia(p, cambiado, deCero);
   assert.ok(d <= 6, `tras cambiar de vestido, la imagen difiere hasta ${d} de abrir ese diseño de cero`);
 });
 
@@ -239,6 +231,22 @@ prueba('paquetes: puntos de partida, invitados y servicios recalculan el total',
   const c = (await demo()).cotizaciones[0];
   assert.equal(c.servicios.length, 11);
   assert.equal(c.total, 1500 + 3600 + 1950 + 7100 + 860 + 1040 + 1420 + 1100 + 1450 + 780 + 520);
+});
+
+prueba('paquetes en portátil: el total y los botones acompañan aunque la invitación sea más alta que la ventana', async ({ p, ir }) => {
+  for (const [ancho, alto] of [[1440, 774], [1366, 657], [1280, 720], [1024, 768], [1440, 900]]) {
+    await p.setViewportSize({ width: ancho, height: alto });
+    await ir('/es/paquetes');
+    for (const punto of ['Clásico', 'Gran gala']) {
+      await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await p.getByRole('button', { name: new RegExp(`^${punto}`) }).click();
+      await p.waitForTimeout(700);
+      await p.evaluate(() => scrollTo({ top: 1100, behavior: 'instant' }));
+      await p.waitForTimeout(150);
+      const fuera = await p.evaluate(() => [...document.querySelectorAll('#invitacion + p > *, #invitacion [role=status], #invitacion .t-2xl')].filter((x) => { const r = x.getBoundingClientRect(); return r.bottom > innerHeight || r.top < 40; }).map((x) => x.textContent));
+      assert.deepEqual(fuera, [], `${ancho}×${alto}, ${punto}`);
+    }
+  }
 });
 
 prueba('paquetes: el presupuesto dice cuánto queda y llega al panel', async ({ p, ir, demo }) => {

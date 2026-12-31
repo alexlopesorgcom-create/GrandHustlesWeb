@@ -27,7 +27,7 @@ export function Avisos() {
   return (
     <>
       <div role="status" aria-live="polite" className="oculto-visual">{aviso?.texto}</div>
-      <div ref={caja} popover="manual" className={e.aviso} data-tono="noche">
+      <div ref={caja} popover="manual" className={e.aviso} data-tono="noche" data-capa="aviso">
         {aviso && !aviso.soloVoz && (
           <>
             <span>{aviso.texto}</span>

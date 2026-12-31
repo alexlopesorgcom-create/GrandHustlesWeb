@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { startTransition, ViewTransition } from 'react';
+import { useDeferredValue, ViewTransition } from 'react';
 import { Precio } from '@/components/base/Precio';
 import { useT } from '@/components/base/Textos';
 import cuadricula from '@/components/catalogo/catalogo.module.css';
@@ -19,11 +19,13 @@ export function Favoritos() {
   const f = t.favoritos;
   const montado = useMontado();
   const favoritos = useDemo((d) => d.favoritos);
-  const disenos = useDemo((d) => d.disenos);
-  const lista = favoritos.map(vestido).filter((v) => v !== undefined);
+  const guardados = useDemo((d) => d.disenos);
+  // Lo que se ve va un paso por detrás de lo guardado: así, al quitar algo, lo demás se reacomoda a la vista.
+  const lista = useDeferredValue(favoritos).map(vestido).filter((v) => v !== undefined);
+  const disenos = useDeferredValue(guardados);
   const huecos = disposicion(lista.length);
 
-  if (montado && !lista.length && !disenos.length) {
+  if (montado && !favoritos.length && !guardados.length && !lista.length && !disenos.length) {
     return (
       <div className={e.vacio}>
         <h1 className="t-3xl">{f.vacio}</h1>
@@ -36,8 +38,8 @@ export function Favoritos() {
     );
   }
   const borrar = (id: string) => {
-    const antes = disenos;
-    startTransition(() => cambiar((d) => ({ ...d, disenos: d.disenos.filter((x) => x.id !== id) })));
+    const antes = guardados;
+    cambiar((d) => ({ ...d, disenos: d.disenos.filter((x) => x.id !== id) }));
     avisar(f.borrado, { texto: t.comun.deshacer, alPulsar: () => cambiar((d) => ({ ...d, disenos: antes })) });
   };
 
@@ -75,17 +77,19 @@ export function Favoritos() {
               const d = deConsulta(x.consulta);
               const href = `${ruta(lang, 'atelier')}?${x.consulta}`;
               return (
-                <li key={x.id}>
-                  <Link href={href} tabIndex={-1} aria-hidden="true" className={e.disenoFoto}>
-                    {x.miniatura ? <img src={x.miniatura} width={240} height={320} alt="" className="foto" /> : <span className="foto" />}
-                  </Link>
-                  <p>{describe(d, lang)}</p>
-                  <Precio n={precioDiseno(d)} nota={t.atelier.estimado} clase={e.precio} />
-                  <p className={e.enlaces}>
-                    <Link href={href} className="hilo">{f.abrir}</Link>
-                    <button type="button" className="hilo" onClick={() => borrar(x.id)}>{f.borrar}</button>
-                  </p>
-                </li>
+                <ViewTransition key={x.id} default="none" update="reacomoda" enter="aparece" exit="desaparece">
+                  <li>
+                    <Link href={href} tabIndex={-1} aria-hidden="true" className={e.disenoFoto}>
+                      {x.miniatura ? <img src={x.miniatura} width={240} height={320} alt="" className="foto" /> : <span className="foto" />}
+                    </Link>
+                    <p>{describe(d, lang)}</p>
+                    <Precio n={precioDiseno(d)} nota={t.atelier.estimado} clase={e.precio} />
+                    <p className={e.enlaces}>
+                      <Link href={href} className="hilo">{f.abrir}</Link>
+                      <button type="button" className="hilo" onClick={() => borrar(x.id)}>{f.borrar}</button>
+                    </p>
+                  </li>
+                </ViewTransition>
               );
             })}
           </ul>

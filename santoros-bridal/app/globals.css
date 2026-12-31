@@ -80,14 +80,14 @@
     background: var(--marfil);
     scrollbar-color: #8f7a63 transparent;
   }
-  html:has(main[data-tono='noche']) { background: var(--noche); }
+  /* El fondo del documento lleva la luz con la que abre la página: se ve al estirar el desplazamiento y entre dos páginas. */
+  html:has(main[data-tono='noche'], main > [data-tono='noche']:first-child) { background: var(--noche); }
   /* El hueco de la barra de desplazamiento lo mide Dialogo: nada se mueve al abrir ni al cerrar. */
   html:has(dialog[open]) { overflow: hidden; }
   html:has(dialog[open]) body { padding-right: var(--barra, 0px); }
   body {
     font: 400 var(--t-m) / 1.55 var(--sans);
     color: var(--fg);
-    background: var(--bg);
     -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
     text-rendering: optimizeLegibility;
@@ -230,19 +230,39 @@
 /* --- Transiciones entre páginas --------------------------------------- */
 @view-transition { navigation: auto; }
 
+/* Cada cosa en su capa, de atrás adelante: páginas, vestido que viaja, botón flotante, cabecera, aviso y franja.
+   Los nombres se ponen aquí porque los módulos CSS los cambiarían y dejarían de coincidir. */
+[data-capa='cinta'] { view-transition-name: cinta; }
+html:not([data-dialogo]) [data-capa='cabecera'] { view-transition-name: cabecera; }
+html:not([data-dialogo]) [data-capa='costado'] { view-transition-name: costado; }
+html:not([data-dialogo]) [data-capa='aviso'] { view-transition-name: aviso; }
+html:not([data-dialogo]) [data-flotante] { view-transition-name: flotante; }
 ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--tela); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+/* El vestido que viaja sube a la 2 desde FotoViajera: las tarjetas que se quedan atrás no lo tapan. */
+::view-transition-group(.vestido) { z-index: 1; }
+::view-transition-group(flotante) { z-index: 3; }
+::view-transition-group(cabecera), ::view-transition-group(costado) { z-index: 4; }
+::view-transition-group(aviso) { z-index: 5; }
+::view-transition-group(cinta) { z-index: 6; }
 
-/* La fotografía viaja de la tarjeta a la ficha y vuelve. */
-::view-transition-group(.vestido) { animation-duration: .85s; animation-timing-function: var(--tela); }
-::view-transition-image-pair(.vestido) { overflow: hidden; isolation: isolate; }
-::view-transition-old(.vestido), ::view-transition-new(.vestido) { height: 100%; width: 100%; object-fit: cover; animation-duration: .6s; }
+/* La página se va deprisa y la nueva sube como una tela que se recoge. Al fondo espera ya su luz, sin destellos entre las dos. */
+::view-transition-old(.pagina-sale) { animation: sale .2s ease-in both; }
+::view-transition-new(.pagina-entra) { animation: luz .36s .14s ease-out both, sube .8s .14s var(--tela) both; }
+::view-transition-old(root) { z-index: 1; animation: sale-luz .2s ease-in both; }
+::view-transition-new(root) { animation: none; }
+@keyframes luz { from { opacity: 0; } }
+@keyframes sube { from { translate: 0 34px; } }
+@keyframes sale { to { opacity: 0; translate: 0 -10px; } }
+@keyframes sale-luz { to { opacity: 0; } }
 
-/* La página sale hacia arriba; la nueva se descubre como una tela que se recoge. */
-::view-transition-old(.pagina-sale) { animation: sale .42s var(--corte) both; }
-::view-transition-new(.pagina-entra) { animation: entra .8s .12s var(--tela) both; }
-@keyframes sale { to { opacity: 0; translate: 0 -18px; } }
-@keyframes entra { from { opacity: 0; translate: 0 34px; } }
+/* La fotografía viaja de la tarjeta a la ficha por encima de las dos páginas; FotoViajera casa los dos encuadres. */
+::view-transition-group(.vestido) { animation-duration: .85s; }
+::view-transition-image-pair(.vestido) { overflow: hidden; }
+::view-transition-old(.vestido), ::view-transition-new(.vestido) { width: 100%; height: 100%; object-fit: cover; transform-origin: 0 0; }
+::view-transition-old(.vestido) { animation: none; }
+::view-transition-new(.vestido) { animation: luz .3s ease both; }
+/* Las que no tienen pareja en la otra página se van con la suya. */
+::view-transition-old(.vestido):only-child { animation: sale .2s ease-in both; }
 
 /* Las tarjetas se reacomodan al filtrar. */
 ::view-transition-group(.reacomoda) { animation-duration: .7s; animation-timing-function: var(--tela); }
@@ -251,11 +271,16 @@
 @keyframes aparece { from { opacity: 0; scale: .94; } }
 @keyframes desaparece { to { opacity: 0; scale: .97; } }
 
-/* La franja y la cabecera no participan: siempre están ahí. */
-::view-transition-group(cinta) { z-index: 100; animation: none; }
-::view-transition-group(cabecera) { z-index: 90; animation: none; }
-::view-transition-old(cinta), ::view-transition-old(cabecera) { display: none; }
-::view-transition-new(cinta), ::view-transition-new(cabecera) { animation: none; }
+/* La franja no participa: siempre está ahí. */
+::view-transition-group(cinta), ::view-transition-new(cinta) { animation: none; }
+::view-transition-old(cinta) { display: none; }
+
+/* Con un diálogo encima, la página cambia debajo sin animarse y es el diálogo el que se retira. */
+html[data-dialogo] [style*='view-transition-name'] { view-transition-name: none !important; }
+html[data-dialogo='marco']::view-transition-old(root) { display: none; }
+/* Si el diálogo era de la página que se va, se funde con ella. (React da el fondo por igual y lo oculta: de ahí el !important.) */
+html[data-dialogo='pagina']::view-transition-group(root) { opacity: 1 !important; }
+html[data-dialogo='pagina']::view-transition-old(root) { animation: sale-luz .4s ease-in-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }

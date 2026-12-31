@@ -1,7 +1,7 @@
 /* --- Franja --- */
 .cinta {
   position: sticky; z-index: 100; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  min-height: var(--cinta); padding: 2px var(--margen) 5px; view-transition-name: cinta;
+  min-height: var(--cinta); padding: 2px var(--margen) 5px;
   font-size: .78rem; line-height: 1.15; white-space: nowrap; color: var(--marfil);
   background: repeating-linear-gradient(90deg, var(--hilo-noche) 0 7px, transparent 7px 12px) 0 calc(100% - 3px) / auto 1px repeat-x, var(--negro);
 }
@@ -21,7 +21,6 @@
 .cabecera {
   position: sticky; z-index: 90; top: var(--cinta); height: var(--cabecera); margin-bottom: calc(var(--cabecera) * -1);
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; padding-inline: var(--margen);
-  view-transition-name: cabecera;
   background: var(--bg); color: var(--fg);
   box-shadow: 0 1px 0 var(--linea);
   transition: transform .55s var(--tela), background-color .4s, color .4s, box-shadow .4s;
@@ -73,6 +72,8 @@
 .menuPie address { font-style: normal; color: var(--fg-2); }
 .menuPie address a { display: inline-block; padding: .5rem 0; color: var(--fg); }
 dialog[open] .menu nav li { animation: sube .7s calc(var(--i) * 55ms + 90ms) var(--tela) both; }
+/* Al cerrar, las palabras se van antes que el fondo: no se enciman con las de la página que aparece. */
+dialog:not([open]) .menu { opacity: 0; transition: opacity .13s; }
 @keyframes sube { from { opacity: 0; transform: translateY(26px); } }
 
 /* --- Pie --- */

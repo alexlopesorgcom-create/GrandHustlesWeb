@@ -14,10 +14,10 @@ export function Favorito({ slug, nombre, conTexto }: { slug: string; nombre: str
       type="button" className={conTexto ? e.favTexto : e.fav} aria-pressed={on} aria-label={`${on ? t.comun.quitar : t.comun.guardar}: ${nombre}`}
       onClick={() => {
         const texto = `${nombre}. ${on ? t.comun.quitado : t.comun.guardado}`;
-        alternarFavorito(slug);
+        const deshacer = alternarFavorito(slug);
         // En la ficha, el propio botón dice lo que ha pasado y se deshace pulsándolo otra vez.
         if (conTexto) anunciar(texto);
-        else avisar(texto, on ? { texto: t.comun.deshacer, alPulsar: () => alternarFavorito(slug) } : undefined);
+        else avisar(texto, on ? { texto: t.comun.deshacer, alPulsar: deshacer } : undefined);
       }}
     >
       <Icono de="corazon" tam={24} lleno={on} />

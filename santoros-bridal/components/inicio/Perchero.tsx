@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, ViewTransition } from 'react';
+import { useEffect, useRef } from 'react';
 import { FotoVestido } from '@/components/base/Foto';
+import { FotoViajera } from '@/components/base/FotoViajera';
 import { Icono } from '@/components/base/Icono';
 import { Precio } from '@/components/base/Precio';
 import { useT } from '@/components/base/Textos';
@@ -86,9 +87,9 @@ export function Perchero() {
               <div className={e.cuelga}>
                 <span className={e.gancho} aria-hidden="true" />
                 <Link href={ruta(lang, 'vestidos', `/${v.slug}`)} className={e.foto} draggable={false} tabIndex={-1} aria-hidden="true">
-                  <ViewTransition name={`vestido-${v.slug}`} share="vestido" default="none">
+                  <FotoViajera slug={v.slug}>
                     <div className={e.marco}><FotoVestido slug={v.slug} color={v.colores[0]} alt="" sizes="(max-width: 700px) 68vw, 340px" /></div>
-                  </ViewTransition>
+                  </FotoViajera>
                 </Link>
                 <Favorito slug={v.slug} nombre={v.nombre} />
                 <h3 className="t-xl"><Link href={ruta(lang, 'vestidos', `/${v.slug}`)} aria-label={`${v.nombre}. ${altVestido(v, v.colores[0], 'front', lang, t)}`}>{v.nombre}</Link></h3>

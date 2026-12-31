@@ -22,6 +22,14 @@ import e from './paquetes.module.css';
 const LUGARES = Object.keys(SALONES) as SalonId[];
 type Preset = keyof typeof PRESETS;
 
+/** Apunta la altura de la columna de la invitación, que crece con cada servicio. */
+function mideAlto(n: HTMLElement | null) {
+  if (!n) return;
+  const ro = new ResizeObserver(() => n.style.setProperty('--alto', `${n.offsetHeight}px`));
+  ro.observe(n);
+  return () => ro.disconnect();
+}
+
 export function Cotizador() {
   const { t, lang } = useT();
   const p = t.paquetes;
@@ -133,7 +141,7 @@ export function Cotizador() {
         </div>
       </div>
 
-      <div className={e.lado}>
+      <div ref={mideAlto} className={e.lado}>
         <Invitacion c={c} />
         <p className={`acciones ${e.acciones}`} data-no-imprime="">
           <button type="button" className="etiqueta" onClick={guardar} disabled={!c.servicios.length}>{p.guardar}</button>

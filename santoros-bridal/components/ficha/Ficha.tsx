@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState, ViewTransition } from 'react';
+import { useRef, useState } from 'react';
 import { CintaMetrica } from '@/components/base/CintaMetrica';
 import { FotoVestido } from '@/components/base/Foto';
+import { FotoViajera } from '@/components/base/FotoViajera';
 import { Icono } from '@/components/base/Icono';
 import { Muestra } from '@/components/base/Muestra';
 import { Precio } from '@/components/base/Precio';
@@ -88,7 +89,7 @@ export function Ficha({ v }: { v: Vestido }) {
           ))}
           {!principal && <p className="nota">{f.soloFrente}</p>}
         </div>
-        <ViewTransition name={`vestido-${v.slug}`} share="vestido" default="none">
+        <FotoViajera slug={v.slug} y={.8}>
           <div className={e.principal} onPointerMove={mira}>
             <Escenario v={v} color={color} vista={vista} sizes="(max-width: 960px) 100vw, 50vw" prioridad />
             <button type="button" className={e.ampliar} onClick={() => setVisor(vistas.indexOf(vista))} aria-label={`${f.ampliar}: ${f.vistas[vista].toLowerCase()}`}>
@@ -97,7 +98,7 @@ export function Ficha({ v }: { v: Vestido }) {
             <div ref={lente} className={e.lente} aria-hidden="true" />
             <p className={e.ilustrativa}>{t.comun.ilustrativa}</p>
           </div>
-        </ViewTransition>
+        </FotoViajera>
       </section>
 
       <section className={e.datos}>

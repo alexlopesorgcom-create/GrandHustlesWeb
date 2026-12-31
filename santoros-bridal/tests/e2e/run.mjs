@@ -11,6 +11,7 @@ import './comunes.mjs';
 import './tienda.mjs';
 import './servicios.mjs';
 import './panel.mjs';
+import './transiciones.mjs';
 
 const aqui = fileURLToPath(new URL('.', import.meta.url));
 const salida = `${aqui}salida`;

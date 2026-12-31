@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, ViewTransition } from 'react';
+import { useState } from 'react';
 import { FotoVestido } from '@/components/base/Foto';
+import { FotoViajera } from '@/components/base/FotoViajera';
 import { Muestra } from '@/components/base/Muestra';
 import { Precio } from '@/components/base/Precio';
 import { useT } from '@/components/base/Textos';
@@ -34,12 +35,12 @@ export function Tarjeta({ v, sizes, prioridad, color: pedido }: Props) {
     <article className={e.tarjeta} onPointerEnter={(ev) => ev.pointerType === 'mouse' && setAsomada(true)}>
       <div className={e.marco}>
         <Link href={href} className={e.foto} tabIndex={-1} aria-hidden="true">
-          <ViewTransition name={`vestido-${v.slug}`} share="vestido" default="none">
+          <FotoViajera slug={v.slug}>
             <div className={e.capas}>
               <FotoVestido key={color} slug={v.slug} color={color} alt="" sizes={sizes} prioridad={prioridad} clase={`foto ${elegido ? e.tinte : ''}`} />
               {asomada && principal && <span className={e.vuelta}><FotoVestido slug={v.slug} color={color} vista="back" alt="" sizes={sizes} /></span>}
             </div>
-          </ViewTransition>
+          </FotoViajera>
         </Link>
         <Favorito slug={v.slug} nombre={v.nombre} />
       </div>

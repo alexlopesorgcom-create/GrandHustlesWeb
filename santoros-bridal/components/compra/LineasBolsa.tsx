@@ -18,13 +18,14 @@ export function Miniatura({ a, sizes = '96px' }: { a: Articulo; sizes?: string }
   return a.miniatura ? <img src={a.miniatura} width={240} height={320} alt="" className="foto" /> : <span className={`foto ${e.sinImagen}`} />;
 }
 
-export function LineasBolsa({ articulos, fijo, alNavegar }: { articulos: Articulo[]; fijo?: boolean; alNavegar?: () => void }) {
+export function LineasBolsa({ articulos, fijo }: { articulos: Articulo[]; fijo?: boolean }) {
   const { t, lang } = useT();
   const quitar = (a: Articulo) => {
+    const lugar = articulos.indexOf(a);
     cambiar((d) => ({ ...d, bolsa: d.bolsa.filter((x) => x.id !== a.id) }));
     avisar(con(t.bolsa.quitado, { nombre: nombreArticulo(a, t) }), {
       texto: t.comun.deshacer,
-      alPulsar: () => cambiar((d) => ({ ...d, bolsa: [...d.bolsa, a] })),
+      alPulsar: () => cambiar((d) => ({ ...d, bolsa: [...d.bolsa.slice(0, lugar), a, ...d.bolsa.slice(lugar)] })),
     });
   };
   return (
@@ -34,9 +35,9 @@ export function LineasBolsa({ articulos, fijo, alNavegar }: { articulos: Articul
         const a_ = a.slug ? `${ruta(lang, 'vestidos', `/${a.slug}`)}?color=${a.color}` : `${ruta(lang, 'atelier')}?${a.diseno}`;
         return (
           <li key={a.id} className={e.linea}>
-            <Link href={a_} className={e.lineaFoto} tabIndex={-1} aria-hidden="true" onClick={alNavegar}><Miniatura a={a} /></Link>
+            <Link href={a_} className={e.lineaFoto} tabIndex={-1} aria-hidden="true"><Miniatura a={a} /></Link>
             <div className={e.lineaTexto}>
-              <h3 className="t-l"><Link href={a_} onClick={alNavegar}>{nombre}</Link></h3>
+              <h3 className="t-l"><Link href={a_}>{nombre}</Link></h3>
               <p className="nota">{COLORES[a.color][lang]}, {con(t.bolsa.talla, { t: a.talla }).toLowerCase()}</p>
               {fijo ? (a.cantidad > 1 && <p className="nota">{t.bolsa.cantidad}: {a.cantidad}</p>) : (
                 <div className={e.cantidad}>

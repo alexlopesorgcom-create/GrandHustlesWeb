@@ -1,7 +1,7 @@
 .carcasa { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: calc(100svh - var(--cinta)); background: var(--marfil); }
 
 /* --- Costado: sigue la franja negra y su puntada --- */
-.lado { position: sticky; top: var(--cinta); display: flex; flex-direction: column; gap: 2.6rem; height: calc(100svh - var(--cinta)); padding: 1.8rem 1.6rem 1.4rem; overflow-y: auto; background: repeating-linear-gradient(0deg, var(--hilo-noche) 0 7px, transparent 7px 12px) calc(100% - 4px) 0 / 1px auto repeat-y, var(--negro); view-transition-name: costado; }
+.lado { position: sticky; top: var(--cinta); display: flex; flex-direction: column; gap: 2.6rem; height: calc(100svh - var(--cinta)); padding: 1.8rem 1.6rem 1.4rem; overflow-y: auto; background: repeating-linear-gradient(0deg, var(--hilo-noche) 0 7px, transparent 7px 12px) calc(100% - 4px) 0 / 1px auto repeat-y, var(--negro); }
 .rotulo a { text-decoration: none; }
 .rotulo p { display: grid; gap: .2rem; margin-top: .6rem; font-size: var(--t-s); }
 .lado nav a { position: relative; display: block; padding: .5rem 0; font: 400 1.6rem / 1.15 var(--serif); letter-spacing: -.012em; text-decoration: none; color: var(--fg-2); transition: color .25s; }

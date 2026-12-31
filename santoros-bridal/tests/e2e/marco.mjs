@@ -23,6 +23,18 @@ export const ESCRITORIO = { viewport: { width: 1440, height: 900 } };
 export const MOVIL = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 export const LLAVE = 'santoros-demo-v1';
 
+/** Compara dos capturas PNG en base64: mayor diferencia, diferencia media y cuánto rojo domina en la primera. */
+export const distancia = (p, a, b) => p.evaluate(async (fotos) => {
+  const [x, y] = await Promise.all(fotos.map(async (f) => {
+    const i = new Image(); i.src = `data:image/png;base64,${f}`; await i.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }), t = c.getContext('2d');
+    t.drawImage(i, 0, 0); return t.getImageData(0, 0, i.width, i.height).data;
+  }));
+  let mayor = Math.abs(x.length - y.length), suma = 0, rojo = 0;
+  for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); mayor = Math.max(mayor, d); suma += d; if (i % 4 === 0) rojo += x[i] - x[i + 1]; }
+  return { mayor, media: suma / (x.length * 0.75), rojo: rojo / (x.length / 4) };
+}, [a, b]);
+
 const lista = [];
 /** opciones: { movil, quieto, js, permite: RegExp de errores esperados, inicio: estado previo de la demo } */
 export const prueba = (nombre, fn, opciones = {}) => lista.push({ nombre, fn, opciones });

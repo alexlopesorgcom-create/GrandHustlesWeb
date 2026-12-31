@@ -14,7 +14,7 @@ function Cordon() {
   return (
     <svg viewBox="0 0 400 74" className={e.cordon} aria-hidden="true" preserveAspectRatio="xMidYMid meet">
       <g fill="none" stroke="var(--hilo-dia)" strokeWidth="2.1" strokeLinecap="round">
-        <path d="M-60 30C40 26 120 33 200 30S360 26 460 30M-60 34C40 30 120 37 200 34S360 30 460 34" />
+        <path d="M-400 30H-60C40 26 120 33 200 30S360 26 460 30H800M-400 34H-60C40 30 120 37 200 34S360 30 460 34H800" />
         <path d="M200 31C176 4 140 3 139 20s36 20 61 12c25 8 62 5 61-12S224 4 200 31Z" />
         <path d="M197 33c-8 15-22 22-31 36M203 33c8 15 20 20 30 37" />
         <path d="M194 27c4-3 9-3 12 0s3 8 0 10-9 3-12 0-3-7 0-10Z" fill="var(--hilo-dia)" />

@@ -134,8 +134,16 @@ export const useMontado = () => useSyncExternalStore(() => () => {}, () => true,
 
 export const idCorto = (p: string) => `${p}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 
-export const alternarFavorito = (slug: string) =>
-  cambiar((d) => ({ ...d, favoritos: d.favoritos.includes(slug) ? d.favoritos.filter((s) => s !== slug) : [...d.favoritos, slug] }));
+/** Guarda o quita un favorito y devuelve cómo deshacerlo: si se había quitado, vuelve al lugar que tenía. */
+export function alternarFavorito(slug: string) {
+  const lugar = obtener().favoritos.indexOf(slug);
+  const pon = (en: number) => cambiar((d) => {
+    const otros = d.favoritos.filter((s) => s !== slug);
+    return { ...d, favoritos: en < 0 ? otros : [...otros.slice(0, en), slug, ...otros.slice(en)] };
+  });
+  pon(lugar < 0 ? Infinity : -1);
+  return () => pon(lugar);
+}
 
 export const agregar = (a: Omit<Articulo, 'id' | 'cantidad'>) =>
   cambiar((d) => {

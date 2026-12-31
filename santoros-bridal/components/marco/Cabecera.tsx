@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Dialogo } from '@/components/base/Dialogo';
 import { Icono } from '@/components/base/Icono';
 import { useT } from '@/components/base/Textos';
@@ -15,6 +15,8 @@ import { Marca } from './Marca';
 import e from './marco.module.css';
 
 const ENLACES = ['vestidos', 'atelier', 'eventos', 'paquetes'] as const satisfies Ruta[];
+/** Zonas con luz propia que pasan por debajo de la cabecera. */
+const ZONAS = 'main, main section[data-tono], main ~ footer';
 
 export function Cabecera() {
   const { t, lang } = useT();
@@ -30,6 +32,15 @@ export function Cabecera() {
     setAntes(camino);
     setMenu(false);
   }
+
+  // Al cambiar de página toma en el acto la luz de la nueva: la transición ya la enseña con sus colores.
+  useLayoutEffect(() => {
+    const zona = [...document.querySelectorAll<HTMLElement>(ZONAS)].findLast((z) => {
+      const { top, bottom } = z.getBoundingClientRect();
+      return top + window.scrollY <= 70 && bottom + window.scrollY > 70;
+    });
+    if (ref.current && zona) ref.current.dataset.tono = zona.dataset.tono ?? 'dia';
+  }, [camino]);
 
   // Se esconde al bajar, vuelve al subir y toma la luz de la sección que tiene debajo.
   useEffect(() => {
@@ -52,7 +63,7 @@ export function Cabecera() {
     window.addEventListener('scroll', mover, { passive: true });
 
     const debajo = new Set<Element>();
-    const zonas = [...document.querySelectorAll('main, main section[data-tono], main ~ footer')];
+    const zonas = [...document.querySelectorAll(ZONAS)];
     const io = new IntersectionObserver((cambios) => {
       for (const c of cambios) debajo[c.isIntersecting ? 'add' : 'delete'](c.target);
       const actual = zonas.findLast((z) => debajo.has(z));
@@ -71,7 +82,7 @@ export function Cabecera() {
   const aqui = (r: Ruta) => (camino.startsWith(ruta(lang, r)) ? 'page' as const : undefined);
 
   return (
-    <header ref={ref} className={e.cabecera} data-tono="dia" data-arriba="">
+    <header ref={ref} className={e.cabecera} data-capa="cabecera" data-tono="dia" data-arriba="">
       <button type="button" className={`${e.boton} ${e.soloMovil}`} onClick={() => setMenu(true)} aria-label={t.nav.menu} aria-haspopup="dialog">
         <Icono de="menu" tam={26} />
       </button>
@@ -94,22 +105,22 @@ export function Cabecera() {
         <Link href={ruta(lang, 'citas')} className={`etiqueta ${e.cita} ${e.soloAncho}`}>{t.nav.citas}</Link>
       </div>
 
-      <Dialogo abierto={menu} alCerrar={() => setMenu(false)} titulo={t.nav.menu} tituloOculto tipo="pantalla" tono="noche">
+      <Dialogo marco abierto={menu} alCerrar={() => setMenu(false)} titulo={t.nav.menu} tituloOculto tipo="pantalla" tono="noche">
         <div className={e.menu}>
           <nav aria-label={t.nav.menu}>
             <ul>
               {([...ENLACES, 'citas'] as const).map((r, i) => (
                 <li key={r} style={{ '--i': i } as React.CSSProperties}>
-                  <Link href={ruta(lang, r)} aria-current={aqui(r)} onClick={() => setMenu(false)}>{t.nav[r]}</Link>
+                  <Link href={ruta(lang, r)} aria-current={aqui(r)}>{t.nav[r]}</Link>
                 </li>
               ))}
             </ul>
           </nav>
           <div className={e.menuPie}>
             <p>
-              <Link href={ruta(lang, 'favoritos')} className="hilo" onClick={() => setMenu(false)}>{t.nav.favoritos}{favoritos > 0 && ` (${favoritos})`}</Link>
+              <Link href={ruta(lang, 'favoritos')} className="hilo">{t.nav.favoritos}{favoritos > 0 && ` (${favoritos})`}</Link>
               <a href={otroIdioma} hrefLang={otro} lang={otro} className="hilo">{t.nav.otro}</a>
-              <Link href={ruta(lang, 'panel')} className="hilo" onClick={() => setMenu(false)}>{t.nav.panel}</Link>
+              <Link href={ruta(lang, 'panel')} className="hilo">{t.nav.panel}</Link>
             </p>
             <address>
               {NEGOCIO.calle}, {NEGOCIO.ciudad}<br />

@@ -37,7 +37,9 @@ export function Catalogo() {
   }
   const cambia = (n: Busqueda) => {
     setB(n);
-    startTransition(() => setMostrada(n));
+    // Con el panel encima no hay nada que animar: la cuadrícula cambia debajo, en el acto.
+    if (panel) setMostrada(n);
+    else startTransition(() => setMostrada(n));
     ponerConsulta(aBusqueda(n));
   };
 

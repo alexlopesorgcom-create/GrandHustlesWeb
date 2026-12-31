@@ -30,7 +30,7 @@ export function Carcasa({ children }: { children: ReactNode }) {
   const otro = lang === 'es' ? 'en' : 'es';
   return (
     <div className={e.carcasa}>
-      <header className={e.lado} data-tono="noche">
+      <header className={e.lado} data-tono="noche" data-capa="costado">
         <div className={e.rotulo}>
           <Link href={ruta(lang, 'inicio')}><Marca /></Link>
           <p>{p.titulo}<span className="nota">{p.demo}</span></p>

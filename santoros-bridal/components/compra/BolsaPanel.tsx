@@ -21,22 +21,22 @@ export function BolsaPanel() {
 
   return (
     <Dialogo
-      abierto={abierta} alCerrar={cerrarBolsa} titulo={t.bolsa.titulo}
+      marco abierto={abierta} alCerrar={cerrarBolsa} titulo={t.bolsa.titulo}
       pie={bolsa.length > 0 && (
         <div className={e.pieBolsa}>
           <p className={e.total}><span>{t.bolsa.subtotal}</span><span className="t-l cifra">{dinero(totalBolsa(bolsa))}</span></p>
-          <Link href={ruta(lang, 'checkout')} className="etiqueta" onClick={cerrarBolsa}>{t.bolsa.pagar}</Link>
-          <p className={e.bajo}><span className="nota">{t.bolsa.nota}</span><Link href={ruta(lang, 'bolsa')} className="hilo" onClick={cerrarBolsa}>{t.ficha.verBolsa}</Link></p>
+          <Link href={ruta(lang, 'checkout')} className="etiqueta">{t.bolsa.pagar}</Link>
+          <p className={e.bajo}><span className="nota">{t.bolsa.nota}</span><Link href={ruta(lang, 'bolsa')} className="hilo">{t.ficha.verBolsa}</Link></p>
         </div>
       )}
     >
-      {bolsa.length ? <LineasBolsa articulos={bolsa} alNavegar={cerrarBolsa} /> : (
+      {bolsa.length ? <LineasBolsa articulos={bolsa} /> : (
         <div className={e.vacia}>
           <p className="t-l">{t.bolsa.vacia}</p>
           <p className="suave">{t.bolsa.vaciaTexto}</p>
           <div className="acciones">
-            <Link href={ruta(lang, 'vestidos')} className="etiqueta" onClick={cerrarBolsa}>{t.home.ver}</Link>
-            <Link href={ruta(lang, 'atelier')} className="hilo" onClick={cerrarBolsa}>{t.home.abrir}</Link>
+            <Link href={ruta(lang, 'vestidos')} className="etiqueta">{t.home.ver}</Link>
+            <Link href={ruta(lang, 'atelier')} className="hilo">{t.home.abrir}</Link>
           </div>
         </div>
       )}
