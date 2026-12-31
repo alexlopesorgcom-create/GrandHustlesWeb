@@ -99,7 +99,8 @@ Las decisiones visuales están en [DISENO.md](DISENO.md).
 El proyecto está listo, pero no está conectado ni desplegado. Para publicarlo solo como Preview:
 
 1. En Vercel, crear un proyecto nuevo desde este repositorio, separado de cualquier otro.
-2. Poner **Root Directory** en `santoros-bridal`. Next.js se detecta solo y no hacen falta variables.
+2. En **Settings › Build and Deployment › Root Directory**, escribir `santoros-bridal`. La carpeta está por ahora solo en
+   la rama de trabajo, así que el asistente inicial puede no mostrarla. Next.js se detecta solo y no hacen falta variables.
 3. Subir cambios a una rama distinta de `main`: cada subida crea una Preview con su propia dirección.
 
 `vercel.json` desactiva los despliegues automáticos de `main`, así que producción no se toca.

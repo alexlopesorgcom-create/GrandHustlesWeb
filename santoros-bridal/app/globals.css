@@ -31,7 +31,8 @@
 
   --cinta: 34px;
   --cabecera: 72px;
-  --margen: clamp(1.25rem, 4.6vw, 5.5rem);
+  /* Con el teléfono acostado, el margen crece hasta librar la muesca. */
+  --margen: max(clamp(1.25rem, 4.6vw, 5.5rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --seccion: clamp(5.5rem, 12vw, 11rem);
   --hueco: clamp(1rem, 1.9vw, 2rem);
 
@@ -74,6 +75,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgb(178 137 70 / .2);
     scroll-padding-top: calc(var(--cinta) + var(--cabecera) + 1rem);
     background: var(--marfil);
     scrollbar-color: #8f7a63 transparent;
@@ -101,6 +103,8 @@
   a[href^='tel:'] { white-space: nowrap; }
   a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
   button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  /* iOS acerca la página al enfocar un campo con letra menor de 16 px. */
+  @media (pointer: coarse) { input, select, textarea { font-size: max(16px, 1em); } }
   button { padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; touch-action: manipulation; }
   button:disabled { cursor: not-allowed; }
   fieldset { min-width: 0; padding: 0; border: 0; }
@@ -121,7 +125,7 @@
     overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
   }
   .salto {
-    position: fixed; z-index: 300; top: 6px; left: 6px; padding: .7rem 1.1rem;
+    position: fixed; z-index: 300; top: 6px; left: max(6px, env(safe-area-inset-left)); padding: .7rem 1.1rem;
     background: var(--marfil); color: var(--tinta); transform: translateY(-300%);
   }
   .salto:focus { transform: none; }
@@ -205,6 +209,7 @@
     background: no-repeat right .2rem center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%238a6c3a' stroke-width='1.4'/%3E%3C/svg%3E");
   }
   .campo > select option { font-family: var(--sans); font-size: 1rem; color: #1c1612; background: #f5eee2; }
+  .campo > input::-webkit-date-and-time-value { margin: 0; text-align: start; }
   .campo > textarea { min-height: 5rem; resize: vertical; }
   .campo > :is(input, textarea, select):focus-visible { outline: none; border-bottom-color: var(--hilo); box-shadow: 0 1px 0 0 var(--hilo); }
   .campo > [aria-invalid='true'] { border-bottom-color: var(--alerta); }

@@ -15,9 +15,9 @@ const s = (id: string, ancho: number, alto: number): Escena => ({
 });
 export const ESCENAS = {
   arcos: s('arcos', 2560, 1600),
-  patio: s('patio', 1920, 1200),
-  jardin: s('jardin', 1920, 1200),
-  negro: s('negro', 1920, 1200),
+  patio: s('patio', 2560, 1600),
+  jardin: s('jardin', 2560, 1600),
+  negro: s('negro', 2560, 1600),
   entrada: s('entrada', 1200, 1500),
   vals: s('vals', 1500, 1500),
   mesa: s('mesa', 1920, 1200),

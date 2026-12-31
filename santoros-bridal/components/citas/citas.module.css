@@ -73,7 +73,7 @@
 .lista p { max-width: 38rem; }
 .lista :global(.acciones) { margin-top: 1rem; max-width: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .cabeza, .rejilla { grid-template-columns: minmax(0, 1fr); }
   .motivos { grid-template-columns: minmax(0, 1fr); }
   .motivo:last-child { border-bottom: 1px solid var(--fg); }

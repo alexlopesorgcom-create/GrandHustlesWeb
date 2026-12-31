@@ -871,8 +871,12 @@ def e_negro(w, h):
         for y in np.arange(-4, 13, 2.6):
             k.cortina(y, y + 2.3, sx * 6.0, 0, 5.6, ter, 14, 0.07, 'y')
             area((sx * 5.6, y + 2.45, 0.1), (sx * 5.95, y + 2.45, 4), (0.12, 0.12), 22, (1, 0.62, 0.30))
-    for x in np.arange(-6, 6, 2.4):
-        k.cortina(x, x + 2.35, 13, 0, 5.6, ter, 14, 0.07)
+    # Los paños se solapan y hay muro detrás: así no asoma el exterior entre ellos.
+    for i, x in enumerate(np.arange(-6, 6, 2.4)):
+        k.cortina(x - 0.1, x + 2.5, 13 + 0.05 * (i % 2), 0, 5.6, ter, 14, 0.07)
+    box('fondo', (0, 13.4, 2.8), (13.4, 0.1, 5.8), ter)
+    for sx in (-1, 1):
+        box('costado', (sx * 6.35, 4, 2.8), (0.1, 20, 5.8), ter)
     for x, y, i in ((-3.1, 1.4, 1), (3.1, 1.4, 2), (-3.1, 4.8, 3), (3.1, 4.8, 4), (-3.1, 8.2, 5), (3.1, 8.2, 6)):
         k.mesa(x, y, 0.80, 8, 'alto', True, i)
     box('techo', (0, 4, 5.7), (13, 20, 0.1), ter)

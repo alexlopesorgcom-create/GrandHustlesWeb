@@ -2,7 +2,8 @@
 .noche { position: relative; overflow: clip; overflow-clip-margin: 1px; padding-bottom: clamp(270px, 36vw, 600px); }
 .salon { position: relative; overflow: clip; height: min(100svh, 72vw); min-height: 34rem; }
 .salon img { width: 100%; height: 116%; object-fit: cover; object-position: 50% 60%; }
-.salon::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--noche), rgb(11 8 7 / .35) 34%, transparent 60%), linear-gradient(rgb(11 8 7 / .5), transparent 26%); }
+/* La tercera sombra apaga los manteles justo detrás del título. */
+.salon::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--noche), rgb(11 8 7 / .35) 34%, transparent 60%), linear-gradient(rgb(11 8 7 / .5), transparent 26%), radial-gradient(62% 72% at 14% 100%, rgb(11 8 7 / .78), rgb(11 8 7 / .5) 50%, transparent); }
 .titulo { position: absolute; z-index: 1; left: var(--margen); right: var(--margen); bottom: clamp(1rem, 3vw, 3rem); max-width: 11ch; }
 .rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem) var(--hueco); padding: clamp(2.5rem, 6vw, 6rem) var(--margen) 0; }
 .entrada { grid-column: 1 / 5; }
@@ -19,6 +20,7 @@
 }
 @media (max-width: 800px) {
   .salon { height: 92svh; min-height: 30rem; }
+  .salon::after { background: linear-gradient(to top, var(--noche), rgb(11 8 7 / .35) 34%, transparent 60%), linear-gradient(rgb(11 8 7 / .5), transparent 26%); }
   .entrada { grid-column: 1 / 10; }
   .texto { grid-column: 1 / -1; }
   .mesa { grid-column: 1 / -1; margin: 0 calc(var(--margen) * -1); }

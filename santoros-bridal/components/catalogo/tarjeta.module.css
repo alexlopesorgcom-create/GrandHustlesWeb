@@ -24,7 +24,10 @@
 .nombre a { text-decoration: none; }
 .nombre a:hover { text-decoration: underline; text-decoration-color: var(--hilo); text-decoration-thickness: 1px; }
 .linea { font-size: var(--t-s); line-height: 1.4; color: var(--fg-2); }
-.ultima { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+/* Si precio y colores no caben juntos, los colores bajan a su propia línea. */
+.ultima { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
 .precio { font-size: var(--t-s); font-weight: 500; }
 .precio > :last-child { font-weight: 400; }
-.colores { display: flex; margin-right: -5px; }
+/* El margen compensa el área táctil: la tela, no el botón, se alinea con el texto. */
+.colores { display: flex; margin-inline: -5px; }
+@media (pointer: coarse) { .colores { margin-inline: -8px; } }

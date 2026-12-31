@@ -90,7 +90,7 @@ export function Ficha({ v }: { v: Vestido }) {
         </div>
         <ViewTransition name={`vestido-${v.slug}`} share="vestido" default="none">
           <div className={e.principal} onPointerMove={mira}>
-            <Escenario v={v} color={color} vista={vista} sizes="(max-width: 900px) 100vw, 50vw" prioridad />
+            <Escenario v={v} color={color} vista={vista} sizes="(max-width: 960px) 100vw, 50vw" prioridad />
             <button type="button" className={e.ampliar} onClick={() => setVisor(vistas.indexOf(vista))} aria-label={`${f.ampliar}: ${f.vistas[vista].toLowerCase()}`}>
               <span><Icono de="ampliar" tam={22} /></span>
             </button>

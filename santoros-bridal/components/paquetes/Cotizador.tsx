@@ -112,7 +112,7 @@ export function Cotizador() {
             {LUGARES.map((s) => (
               <label key={s}>
                 <input type="radio" name="salon" className="oculto-visual" checked={c.salon === s} onChange={() => setSalon(s)} />
-                <span className={e.salonFoto}><Foto {...ESCENAS[s]} alt="" sizes="(max-width: 900px) 46vw, 24vw" clase="foto-noche" />{c.salon === s && <PuntoCruz />}</span>
+                <span className={e.salonFoto}><Foto {...ESCENAS[s]} alt="" sizes="(max-width: 960px) 46vw, 24vw" clase="foto-noche" />{c.salon === s && <PuntoCruz />}</span>
                 <span>{SALONES[s][lang]}</span>
               </label>
             ))}

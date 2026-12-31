@@ -45,14 +45,14 @@
 .extras > button { border-top: 1px solid var(--linea); }
 .extras > button:last-child { border-bottom: 1px solid var(--linea); }
 
-.pie { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .7rem 1.4rem; margin: auto calc(var(--margen) * -1) 0 calc(clamp(1.5rem, 3vw, 3rem) * -1); padding: 1rem var(--margen) 1rem clamp(1.5rem, 3vw, 3rem); background: var(--marfil); box-shadow: 0 -1px 0 var(--linea); }
+.pie { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .7rem 1.4rem; margin: auto calc(var(--margen) * -1) 0 calc(clamp(1.5rem, 3vw, 3rem) * -1); padding: 1rem var(--margen) max(1rem, env(safe-area-inset-bottom)) clamp(1.5rem, 3vw, 3rem); background: var(--marfil); box-shadow: 0 -1px 0 var(--linea); }
 .resumen { font-size: var(--t-nota); line-height: 1.35; color: var(--fg-2); }
 .precio { font-size: 1.35rem; font-weight: 500; }
 .precio > :last-child { font-weight: 400; }
 .mas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; }
 .mas > * { font-size: .875rem; }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .atelier { display: flex; flex-direction: column; padding-top: var(--cabecera); background: linear-gradient(90deg, #e8dbcb, #efe6d6 50%, #ece4d2); }
   .escena { z-index: 2; flex: none; height: min(54svh, 118vw); }
   .ilustrativa { top: .6rem; }
@@ -74,7 +74,7 @@
 }
 
 /* Teléfono acostado: el vestido a un lado, a toda la altura, y los pasos al otro. */
-@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
   .atelier { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding-top: 0; }
   .escena { height: calc(100svh - var(--cinta)); }
   .ilustrativa { top: calc(var(--cabecera) + .2rem); }

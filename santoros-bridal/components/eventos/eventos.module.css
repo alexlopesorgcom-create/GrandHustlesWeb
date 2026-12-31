@@ -42,7 +42,7 @@
 .final h2 { max-width: 15ch; }
 .accion { margin-right: 1rem; }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .cabeza { grid-template-columns: minmax(0, 1fr); }
   .salones { display: grid; gap: 3.2rem; height: auto; min-height: 0; }
   .salones > li { overflow: visible; }

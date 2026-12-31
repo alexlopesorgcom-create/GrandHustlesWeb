@@ -86,7 +86,7 @@
 .barra { display: none; }
 .barraSaldo { display: block; color: var(--fg); }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .rejilla { display: flex; flex-direction: column; align-items: stretch; gap: 3rem; }
   .lado { position: static; }
   .presets button { padding-right: .4rem; }

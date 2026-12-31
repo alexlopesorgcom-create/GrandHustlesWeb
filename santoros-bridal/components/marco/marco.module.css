@@ -86,7 +86,7 @@ dialog[open] .menu nav li { animation: sube .7s calc(var(--i) * 55ms + 90ms) var
 .pie :is(address, li) a { display: inline-block; padding-block: .32rem; text-decoration-color: transparent; transition: color .2s, text-decoration-color .2s; }
 .pie :is(address, li) a:hover { color: var(--fg); text-decoration-color: var(--hilo); }
 .legal { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.2rem; border-top: 1px solid var(--linea); max-width: none; }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .pieRejilla { grid-template-columns: 1fr 1fr; }
   .pieMarca { grid-column: 1 / -1; font-size: 23vw; }
 }

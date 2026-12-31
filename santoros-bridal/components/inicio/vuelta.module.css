@@ -20,8 +20,8 @@
 }
 .palabra { display: block; font-size: min(19.5vw, 36svh); line-height: .74; white-space: nowrap; }
 .antes, .despues { position: absolute; font-size: clamp(1.3rem, 2.6vw, 2.9rem); font-style: italic; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
-.antes { left: 3.2vw; bottom: calc(100% + .5em); }
-.despues { right: 3.2vw; top: calc(100% + 1.15em); }
+.antes { left: max(3.2vw, env(safe-area-inset-left)); bottom: calc(100% + .5em); }
+.despues { right: max(3.2vw, env(safe-area-inset-right)); top: calc(100% + 1.15em); }
 .ene { position: relative; display: inline-block; }
 .hebra { position: absolute; left: 50%; top: -.02em; width: 10em; height: 1.2em; max-width: none; margin-left: -6.2em; margin-top: -.47em; overflow: visible; fill: none; }
 .hiloIda, .hiloVuelta { stroke: #d8b573; stroke-width: 1.05; stroke-linecap: round; stroke-dasharray: 1; vector-effect: none; }

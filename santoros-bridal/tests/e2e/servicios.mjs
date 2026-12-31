@@ -84,6 +84,20 @@ prueba('atelier móvil: los pasos se cambian con un toque', async ({ p, ir }) =>
   await expect(p).toHaveURL(/cinturon=1/);
 }, { movil: true });
 
+prueba('atelier con el teléfono acostado: el vestido entero junto a las opciones, sin que nada las tape', async ({ p, ir }) => {
+  for (const [width, height] of [[740, 360], [844, 390], [915, 412], [932, 430], [956, 440]]) {
+    await p.setViewportSize({ width, height });
+    await ir('/es/atelier');
+    await quieto(p);
+    const opcion = p.getByRole('radio', { name: 'Volantes' }).or(p.getByRole('button', { name: 'Volantes' })).first();
+    await expect(opcion).toBeInViewport({ ratio: 0.65 });
+    const libre = await opcion.evaluate((x) => { const r = x.getBoundingClientRect(); const e = document.elementFromPoint((r.left + r.right) / 2, r.top + r.height * 0.4); return x.contains(e); });
+    assert.ok(libre, `${width}×${height}: algo tapa las opciones`);
+    const v = await p.locator('main [role=img]').first().boundingBox();
+    assert.ok(v.y >= -1 && v.y + v.height <= height + 1, `${width}×${height}: el vestido cabe entero (${Math.round(v.y)} a ${Math.round(v.y + v.height)})`);
+  }
+}, { movil: true });
+
 /* --- Citas --- */
 prueba('citas: guía lo que falta, reserva y la hora deja de estar libre', async ({ p, ir, demo }) => {
   await ir('/es/citas?vestido=granada');

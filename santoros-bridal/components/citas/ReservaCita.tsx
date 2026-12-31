@@ -167,7 +167,7 @@ export function ReservaCita() {
         </div>
 
         <aside className={e.boleto} aria-label={c.resumen}>
-          {v && <div className={e.boletoFoto}><FotoVestido slug={v.slug} color={v.colores[0]} alt="" sizes="(max-width: 900px) 30vw, 22vw" /></div>}
+          {v && <div className={e.boletoFoto}><FotoVestido slug={v.slug} color={v.colores[0]} alt="" sizes="(max-width: 960px) 30vw, 22vw" /></div>}
           <div className={e.boletoTexto}>
             <p className="nota">{t.home.visita}</p>
             <p className="t-xl">{c.motivos[m].t}{v && <>, <i>{v.nombre}</i></>}{prenda === 'diseno' && <>, <i>{t.atelier.nombre.toLowerCase()}</i></>}</p>

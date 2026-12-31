@@ -15,8 +15,8 @@ const PARADAS = [
 ] as const satisfies { dato: string; vista: Vista }[];
 
 /** Donde la fotografía queda arriba y los textos se apilan debajo. Igual que en `ficha.module.css`. */
-const APILADO = '(max-width: 900px) and (max-aspect-ratio: 1/1)';
-const TAMANO = '(max-width: 900px) 100vw, 55vw';
+const APILADO = '(max-width: 960px) and (max-aspect-ratio: 1/1)';
+const TAMANO = '(max-width: 960px) 100vw, 55vw';
 
 /** La fotografía se queda fija y la cámara viaja a la parte del vestido que se está leyendo. */
 export function Recorrido({ v }: { v: Vestido }) {

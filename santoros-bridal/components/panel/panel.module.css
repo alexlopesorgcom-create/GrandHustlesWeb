@@ -64,7 +64,6 @@
 .tuyo { display: block; font-size: var(--t-nota); color: var(--fg-2); }
 .tuyo::before { content: ''; display: inline-block; width: 1.1rem; height: 6px; margin-right: .4rem; background: var(--hilo); -webkit-mask: var(--onda) 0 50% / 18px 6px repeat-x; mask: var(--onda) 0 50% / 18px 6px repeat-x; }
 .prendas { display: flex; align-items: center; gap: .3rem; }
-.prendas > :is(img, picture > img) { width: 36px; height: 46px; object-fit: cover; object-position: 50% 40%; }
 .prendas img { width: 36px; height: 46px; object-fit: cover; object-position: 50% 40%; }
 .prendas > span:last-child { margin-left: .5rem; }
 .paso { display: inline-flex; align-items: center; gap: .7rem; }
@@ -171,8 +170,9 @@
   .pedidos tbody th button { min-height: 44px; }
   .pedidos [data-c='total'] { grid-area: 1 / 2; align-self: center; font-weight: 500; }
   .pedidos [data-c='clienta'] { grid-area: 2 / 1; }
-  .pedidos [data-c='entrega'] { grid-area: 2 / 2; text-align: end; font-size: var(--t-nota); color: var(--fg-2); }
+  .pedidos [data-c='entrega'] { grid-area: 2 / 2; font-size: var(--t-nota); color: var(--fg-2); }
   .pedidos [data-c='articulos'] { grid-area: 3 / 1; align-self: center; }
+  .pedidos .prendas > span:last-child { margin-left: .15rem; }
   .pedidos [data-c='estado'] { grid-area: 3 / 2; }
   .dias > li { grid-template-columns: 5.4rem minmax(0, 1fr); }
   .tallas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem 0; }

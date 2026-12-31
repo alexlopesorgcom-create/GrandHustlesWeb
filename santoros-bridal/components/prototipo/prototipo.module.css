@@ -16,7 +16,7 @@
 .resto address { font-style: normal; font: 400 var(--t-l) / 1.5 var(--serif); }
 .resto address a { text-decoration-color: var(--hilo); }
 .enlaces { display: flex; flex-wrap: wrap; gap: .2rem 1.8rem; }
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .dos { grid-template-columns: minmax(0, 1fr); }
   .resto > section, .resto > section:nth-child(even) { grid-column: 1 / -1; }
 }

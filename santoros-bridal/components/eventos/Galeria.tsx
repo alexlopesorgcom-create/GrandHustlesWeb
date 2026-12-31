@@ -36,7 +36,7 @@ export function Galeria() {
             const on = abierto === id;
             return (
               <li key={id} data-on={on || undefined}>
-                <div className={e.salonFoto}><Foto {...ESCENAS[id]} alt={`${nombre}. ${d}`} sizes="(max-width: 900px) 160vw, 90vw" prioridad={i === 0} clase="foto-noche" /></div>
+                <div className={e.salonFoto}><Foto {...ESCENAS[id]} alt={`${nombre}. ${d}`} sizes="(max-width: 960px) 160vw, 90vw" prioridad={i === 0} clase="foto-noche" /></div>
                 <button type="button" className={e.abre} aria-expanded={on} aria-controls={`salon-${id}`} onClick={() => setAbierto(id)}><span>{nombre}</span></button>
                 <div id={`salon-${id}`} className={e.salonTexto}>
                   <h3 className="t-2xl">{nombre}</h3>

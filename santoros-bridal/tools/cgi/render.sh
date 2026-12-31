@@ -24,8 +24,8 @@ python night.py spin 40 1600 1000 14 fin/spin
 python layers.py 900 16 1 fin/lay
 
 # 5. Escenas de eventos
-for escena in "entrada 1200 1500" "arcos 2560 1600" "vals 1500 1500" "patio 1920 1200" "mesa 1920 1200" \
-  "corona 1600 1000" "pastel 1200 1500" "negro 1920 1200" "jardin 1920 1200"; do
+for escena in "entrada 1200 1500" "arcos 2560 1600" "vals 1500 1500" "patio 2560 1600" "mesa 1920 1200" \
+  "corona 1600 1000" "pastel 1200 1500" "negro 2560 1600" "jardin 2560 1600"; do
   read -r nombre ancho alto <<<"$escena"
   [ -f "fin/ev/$nombre.png" ] || python venues.py "$nombre" "$ancho" "$alto" 24 "fin/ev/$nombre.png"
 done

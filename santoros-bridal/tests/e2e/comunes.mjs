@@ -35,7 +35,7 @@ for (const lang of ['es', 'en']) for (const movil of [false, true]) {
 prueba('anchos de 320 a 1920 sin desbordes', async ({ p, ir }) => {
   for (const r of ['', '/vestidos', '/vestidos/castilla', '/atelier', '/eventos', '/paquetes', '/citas', '/panel', '/panel/pedidos', '/panel/citas', '/panel/inventario']) {
     await ir(`/es${r}`);
-    for (const w of [320, 360, 600, 768, 901, 1024, 1240, 1920]) {
+    for (const w of [320, 360, 600, 768, 932, 961, 1024, 1240, 1920]) {
       await p.setViewportSize({ width: w, height: 800 });
       await p.waitForTimeout(90);
       const d = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -118,6 +118,15 @@ prueba('menú móvil: abre, atrapa el foco, cierra con Escape y navega', async (
   await menu.getByRole('link', { name: 'Atelier' }).tap();
   await expect(p).toHaveURL(/\/es\/atelier$/);
   await expect(p.getByRole('heading', { level: 1, name: 'Atelier' })).toBeVisible();
+}, { movil: true });
+
+prueba('campos móviles: ninguno mide menos de 16 px, para que iOS no acerque la página', async ({ p, ir }) => {
+  for (const r of ['/es/vestidos', '/es/citas', '/es/paquetes', '/es/panel/pedidos']) {
+    await ir(r);
+    await p.locator('main').locator('input, select').first().waitFor();
+    const chicos = await p.locator('input:not([type=checkbox], [type=radio], [type=range]), select, textarea').evaluateAll((l) => l.filter((x) => parseFloat(getComputedStyle(x).fontSize) < 16).map((x) => x.getAttribute('aria-label') || x.name || x.id));
+    assert.deepEqual(chicos, [], r);
+  }
 }, { movil: true });
 
 prueba('teclado: el salto al contenido es lo primero', async ({ p, ir }) => {

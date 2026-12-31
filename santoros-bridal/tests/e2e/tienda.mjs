@@ -130,6 +130,22 @@ prueba('catálogo móvil: el botón de filtros y los avisos quedan centrados', a
   assert.ok(a.y + a.height < b.y, 'el aviso no tapa el botón de filtros');
 }, { movil: true });
 
+prueba('catálogo móvil: precio y colores caben en cada ficha sin tocar la vecina', async ({ p, ir }) => {
+  for (const [ancho, idioma] of [[320, 'es'], [390, 'es'], [390, 'en'], [430, 'en']]) {
+    await p.setViewportSize({ width: ancho, height: 844 });
+    await ir(`/${idioma}/vestidos`);
+    const malas = await p.locator('main article').evaluateAll((fichas) => fichas.flatMap((f) => {
+      const caja = f.getBoundingClientRect();
+      const colores = f.querySelector('[role=group]');
+      const nota = colores.previousElementSibling.lastElementChild;
+      const fuera = [...colores.querySelectorAll('button')].some((b) => { const r = b.getBoundingClientRect(); return r.left < caja.left - 8.5 || r.right > caja.right + 8.5; });
+      const partida = nota.getClientRects().length > 1 || nota.getBoundingClientRect().height > parseFloat(getComputedStyle(nota).fontSize) * 2;
+      return fuera || partida ? [`${f.querySelector('h3').textContent}: ${fuera ? 'colores fuera' : 'nota partida'}`] : [];
+    }));
+    assert.deepEqual(malas, [], `${ancho} px, ${idioma}`);
+  }
+}, { movil: true });
+
 prueba('catálogo móvil: los filtros se abren en un panel', async ({ p, ir }) => {
   await ir('/es/vestidos');
   await p.getByRole('button', { name: /^Filtros/ }).tap();
